@@ -1,0 +1,1022 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/* KFGQPC Uthmanic Script Hafs, Served Locally From Public Fonts, WOFF2 Preferred With TTF Fallback. */
+@font-face {
+  font-family: 'UthmanicHafs';
+  src: url('/fonts/UthmanicHafs1Ver18.woff2') format('woff2'),
+    url('/fonts/uthmanichafsv22.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Fredoka Display Font, Served Locally From Public Fonts, Reference Display Typeface. */
+@font-face {
+  font-family: 'Fredoka';
+  src: url('/fonts/fredokalatin.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Nunito Body Font, Served Locally From Public Fonts, Reference Body Typeface. */
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/nunitolatin.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme static {
+  --font-sans: 'Nunito', system-ui, sans-serif;
+  --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --font-quran: 'UthmanicHafs', serif;
+}
+
+/* Arabic Quran Text Rendered With The Local Uthmanic Hafs Font. */
+.font-quran {
+  font-family: var(--font-quran);
+  line-height: 2.2;
+}
+
+/* Reference Design Tokens From The Artimaedu Study, Light Theme Values. */
+:root {
+  --reference-canvas: #ebf7f2;
+  --reference-surface: #ffffff;
+  --reference-mushaf: #fffdf5;
+  --reference-ink: #102a22;
+  --reference-ink-muted: #3d5a50;
+  --reference-emerald: #157a4b;
+  --reference-emerald-dark: #0f623b;
+  --reference-emerald-accent: #10b981;
+  --reference-gold: #f5b82e;
+  --reference-gold-border: #b47a00;
+  --reference-gold-soft: #fef0c3;
+  --reference-border-subtle: #b7d2c6;
+  --reference-border-tile: #587368;
+  --reference-shadow-card: 0 6px 0 rgba(16, 42, 34, 0.1);
+}
+
+/* Reference Design Tokens, Dark Theme Values. */
+.dark {
+  --reference-canvas: #0c1f18;
+  --reference-surface: #1f2937;
+  --reference-mushaf: #182230;
+  --reference-ink: #f8fafc;
+  --reference-ink-muted: #94a3b8;
+  --reference-emerald: #10b981;
+  --reference-emerald-dark: #059669;
+  --reference-gold: #f5b82e;
+  --reference-gold-border: #b47a00;
+  --reference-gold-soft: #2e2616;
+  --reference-border-subtle: #334155;
+  --reference-border-tile: #475569;
+  --reference-shadow-card: 0 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* View Transition Layers, The New Theme Snapshot Paints Above The Old One
+   During The Circle Reveal, Ported From The KoperTrack Theme Module. */
+/* Disable The Browser Default Cross Fade, Otherwise The Colours Change Across The Whole Page Before The Circle Reveal Runs. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2147483646;
+}
+
+/* Smooth Colour Changes, Enabled Only While A Colour Is Being Applied Or
+   Previewed, Then Removed, So The Page Never Carries A Permanent Global
+   Transition Rule. Ported From The KoperTrack Theme Module. */
+.theme-color-animating,
+.theme-color-animating * {
+  transition-property: background-color, border-color, color, fill, stroke, text-decoration-color !important;
+  transition-duration: 300ms !important;
+  transition-timing-function: ease !important;
+}
+
+/* Tactile Button Base, Thick Bottom Border And Press Down Feedback.
+   Smaller Since D40, 40 Pixel Minimum Height, Except The Answer Chips
+   Which Keep 44 Pixels. */
+.arena-tactile-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 7px 16px;
+  border-radius: 14px;
+  border-style: solid;
+  border-width: 2px 2px 5px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease, filter 0.15s ease, border-bottom-width 0.1s ease;
+}
+.arena-tactile-button:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 3px;
+}
+.arena-tactile-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Tactile Button Emerald Variant, Primary Arena Action. */
+.arena-tactile-button-emerald {
+  background: var(--reference-emerald);
+  color: #ffffff;
+  border-color: var(--reference-emerald-dark);
+}
+.arena-tactile-button-emerald:hover:not(:disabled) {
+  background: var(--reference-emerald-dark);
+}
+
+/* Tactile Button Gold Variant, Active Level And Hint Action. */
+.arena-tactile-button-gold {
+  background: var(--reference-gold);
+  color: #111827;
+  border-color: var(--reference-gold-border);
+}
+.arena-tactile-button-gold:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+/* Tactile Button Secondary Variant, Inactive Mode And Level Choices. */
+.arena-tactile-button-secondary {
+  background: var(--reference-surface);
+  color: var(--reference-ink);
+  border-color: var(--reference-border-tile);
+}
+.arena-tactile-button-secondary:hover:not(:disabled) {
+  background: var(--reference-mushaf);
+}
+
+/* Tactile Card Base, White Surface With Hard Bottom Shadow. */
+.arena-tactile-card {
+  background: var(--reference-surface);
+  border: 2px solid var(--reference-border-subtle);
+  border-radius: 20px;
+  box-shadow: var(--reference-shadow-card);
+}
+
+/* Tactile Card Hover, Emerald Border On Every Tactile Card.
+   The Hover Border Utilities On Individual Cards Cannot Win Against
+   The Unlayered Card Border Above, So The Hover Lives Here Instead. */
+.arena-tactile-card:hover {
+  border-color: var(--reference-emerald-accent);
+}
+
+/* Tactile Card Featured Variant, Amber Border For The Highlighted Card. */
+.arena-tactile-card-featured {
+  border-color: #f59e0b;
+}
+
+/* Tactile Card Selected Variant, Emerald Border For The Chosen Card. */
+.arena-tactile-card-selected {
+  border-color: var(--reference-emerald-accent);
+}
+
+/* Tactile Input Base, Search And Text Fields With The Same Hard Bottom Shadow. */
+.arena-tactile-input {
+  background: var(--reference-surface);
+  border: 2px solid var(--reference-border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--reference-shadow-card);
+}
+
+/* Tactile Input Focus, Emerald Border Keeps The Focus Visible. */
+.arena-tactile-input:focus-within {
+  border-color: var(--reference-emerald-accent);
+  box-shadow: var(--reference-shadow-card);
+}
+
+/* Mushaf Sheet, Warm Cream Paper For The Ayah Board. */
+.arena-mushaf-board {
+  background: var(--reference-mushaf);
+  border: 2px solid var(--reference-border-tile);
+  border-radius: 20px;
+  box-shadow: var(--reference-shadow-card);
+  color: var(--reference-ink);
+}
+
+/* Ruled Line Under Each Mushaf Board Line, Reference Mushaf Style. */
+.arena-mushaf-line {
+  background-image: linear-gradient(to bottom, transparent calc(100% - 1px), var(--reference-border-subtle) calc(100% - 1px));
+}
+
+/* Word Chip Base, Tactile Tile With Thick Bottom Border. */
+.arena-word-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  width: 100%;
+  padding: 5px 6px;
+  border-radius: 14px;
+  border-style: solid;
+  border-width: 2.5px 2.5px 5px;
+  box-shadow: 0 3px 0 rgba(16, 42, 34, 0.08);
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.1s ease;
+}
+/* Answer Chip Arabic Text, Large Enough To Nearly Touch The Chip Edges.
+   Font 30 Pixels, 1.25 Times The Old 24 Pixels, With Line Height 1.76,
+   The KFGQPC Ink Height, So The Line Box Stays 52.8 Pixels And The
+   Button Size Does Not Change. Ellipsis Only Guards Very Long Words. */
+.arena-word-chip .arena-word-chip-text {
+  display: inline-block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.875rem;
+  line-height: 1.76;
+}
+.arena-word-chip:hover:not(:disabled) {
+  border-color: var(--reference-emerald);
+  box-shadow: 0 4px 0 rgba(21, 122, 75, 0.18);
+}
+.arena-word-chip:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+  box-shadow: none;
+}
+.arena-word-chip:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Word Chip Sky Variant, Reference Word Bank Color. */
+.arena-word-chip-sky {
+  background-color: #e3f2fd;
+  border-color: #6fafe6;
+  color: #102a22;
+}
+.dark .arena-word-chip-sky {
+  background-color: #172a3d;
+  border-color: #60a5fa;
+  color: #f8fafc;
+}
+
+/* Word Chip Pastel Rose Variant, Reference Word Bank Color. */
+.arena-word-chip-rose {
+  background-color: #fde8f0;
+  border-color: #d67e9f;
+  color: #102a22;
+}
+.dark .arena-word-chip-rose {
+  background-color: #2e1c28;
+  border-color: #f472b6;
+  color: #f8fafc;
+}
+
+/* Word Chip Pastel Aqua Variant, Reference Word Bank Color. */
+.arena-word-chip-aqua {
+  background-color: #e0f6f2;
+  border-color: #66c2b4;
+  color: #102a22;
+}
+.dark .arena-word-chip-aqua {
+  background-color: #152c30;
+  border-color: #2dd4bf;
+  color: #f8fafc;
+}
+
+/* Word Chip Pastel Honey Variant, Reference Word Bank Color. */
+.arena-word-chip-honey {
+  background-color: #fef7dc;
+  border-color: #cbb257;
+  color: #102a22;
+}
+.dark .arena-word-chip-honey {
+  background-color: #2d2618;
+  border-color: #b49b42;
+  color: #f8fafc;
+}
+
+/* Word Chip Pastel Sand Variant, Reference Word Bank Color. */
+.arena-word-chip-sand {
+  background-color: #f6f0e8;
+  border-color: #bca494;
+  color: #102a22;
+}
+.dark .arena-word-chip-sand {
+  background-color: #27282b;
+  border-color: #94a3b8;
+  color: #f8fafc;
+}
+
+/* Word Chip Pastel Mint Variant, Reference Word Bank Color. */
+.arena-word-chip-mint {
+  background-color: #e6f5e8;
+  border-color: #7cbf86;
+  color: #102a22;
+}
+.dark .arena-word-chip-mint {
+  background-color: #142823;
+  border-color: #4ade80;
+  color: #f8fafc;
+}
+
+/* Word Chip Wrong State, Red Tile With Shake Animation. */
+.arena-word-chip-wrong {
+  background-color: #fee2e2;
+  border-color: #dc2626;
+  color: #991b1b;
+}
+.dark .arena-word-chip-wrong {
+  background-color: #451a1a;
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+
+/* Empty Word Chip Slot, Invisible Placeholder That Holds The Grid Position. */
+.arena-word-chip-empty {
+  visibility: hidden;
+}
+
+/* Flying Word Text Clone, Text Only That Travels To The Gold Target Slot. */
+.arena-chip-fly-clone {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: transparent;
+  border: none;
+  color: var(--reference-ink);
+  font-size: 1.875rem;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+  transition: transform 450ms ease-out;
+  will-change: transform;
+}
+
+/* Flying Green Score Text Clone, Text Only That Travels To The Star Score Chip. */
+.arena-score-fly-clone {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: transparent;
+  border: none;
+  color: #16a34a;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+  translate: -50% -50%;
+  transition: transform 500ms ease-out;
+  will-change: transform;
+}
+
+/* Flying Fire Icon Clone, Text Only That Travels To The Perfect Ayah Fire Chip. */
+.arena-fire-fly-clone {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+  translate: -50% -50%;
+  transition: transform 500ms ease-out;
+  will-change: transform;
+}
+
+/* Flying Clones, Dark Theme Text Shadow And Score Colour. */
+.dark .arena-chip-fly-clone {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+.dark .arena-score-fly-clone {
+  color: #4ade80;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+.dark .arena-fire-fly-clone {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Score Chip Pulse, Brief Swell When A Flying Score Text Arrives. */
+.arena-score-pulse {
+  animation: arena-score-pulse-animation 600ms ease-out;
+}
+
+@keyframes arena-score-pulse-animation {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* Fire Chip Pulse, Brief Swell When A Flying Fire Icon Arrives. */
+.arena-fire-pulse {
+  animation: arena-fire-pulse-animation 600ms ease-out;
+}
+
+@keyframes arena-fire-pulse-animation {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* Tajweed Word Wrapper, One Inline Box So Arabic Letters Join Across Segments. */
+.tajweed-word {
+  display: inline;
+}
+
+/* Tajweed Segment Colours, Classic Quran.com Palette On The Light Board. */
+.tajweed-ham_wasl { color: #aaaaaa; }
+.tajweed-laam_shamsiyah { color: #aaaaaa; }
+.tajweed-slnt { color: #aaaaaa; }
+.tajweed-madda_normal { color: #537fff; }
+.tajweed-madda_permissible { color: #4050ff; }
+.tajweed-madda_obligatory { color: #2144c1; }
+.tajweed-madda_necessary { color: #000ebc; }
+.tajweed-qalaqah { color: #dd0008; }
+.tajweed-ikhafa { color: #9400a8; }
+.tajweed-ikhafa_shafawi { color: #d500b7; }
+.tajweed-idgham_ghunnah { color: #169200; }
+.tajweed-idgham_wo_ghunnah { color: #169200; }
+.tajweed-idgham_shafawi { color: #58b800; }
+.tajweed-idgham_mutajanisayn { color: #169200; }
+.tajweed-idgham_mutaqaribayn { color: #169200; }
+.tajweed-iqlab { color: #26bffd; }
+.tajweed-ghunnah { color: #ff7e1e; }
+.tajweed-plain { color: inherit; }
+
+/* Tajweed Segment Colours, Lightened Variants On The Dark Board. */
+.dark .tajweed-madda_permissible { color: #7a86ff; }
+.dark .tajweed-madda_obligatory { color: #6b7cff; }
+.dark .tajweed-madda_necessary { color: #8b95ff; }
+.dark .tajweed-qalaqah { color: #ff5252; }
+.dark .tajweed-ikhafa { color: #ce93d8; }
+.dark .tajweed-ikhafa_shafawi { color: #e040fb; }
+.dark .tajweed-idgham_ghunnah { color: #66bb6a; }
+.dark .tajweed-idgham_wo_ghunnah { color: #66bb6a; }
+.dark .tajweed-idgham_shafawi { color: #7ed321; }
+.dark .tajweed-idgham_mutajanisayn { color: #66bb6a; }
+.dark .tajweed-idgham_mutaqaribayn { color: #66bb6a; }
+
+/* Board Word Base, Shared Geometry For Placed Ghost Next And Empty Words. */
+.arena-board-word {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 2.4em;
+  padding: 0 0.5em;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  vertical-align: middle;
+  line-height: 2.2;
+}
+
+/* Gold Word Slot, Empty Box Waiting For The Next Word. */
+.arena-word-slot {
+  min-width: 3.5rem;
+  border: 2px dashed var(--reference-gold-border);
+  background: transparent;
+}
+
+/* Gold Word Slot Highlight, Marks The Next Expected Word. */
+.arena-word-slot-next {
+  border-style: solid;
+  background: var(--reference-gold-soft);
+  color: rgba(16, 42, 34, 0.16);
+  font-weight: 700;
+}
+
+/* Ghost Word Slot, Faint Word Shown As A Level One Hint. */
+.arena-word-slot-ghost {
+  border-bottom: 2px dashed var(--reference-border-subtle);
+  background: transparent;
+  color: rgba(16, 42, 34, 0.16);
+  font-weight: 700;
+  user-select: none;
+}
+
+/* Gold Target Slot Wrong State, Red Shake For Two Seconds After A Wrong Tap. */
+.arena-word-slot-next-wrong {
+  border-color: #ef4444;
+  background: #fee2e2;
+  color: rgba(153, 27, 27, 0.9);
+  animation: arena-slot-shake 0.5s ease-in-out;
+}
+
+/* Ghost And Wrong Slot Colours, Light Text On The Dark Board. */
+.dark .arena-word-slot-next {
+  color: rgba(248, 250, 252, 0.16);
+}
+.dark .arena-word-slot-ghost {
+  color: rgba(248, 250, 252, 0.16);
+}
+.dark .arena-word-slot-next-wrong {
+  background: #451a1a;
+  color: rgba(252, 165, 165, 0.9);
+}
+
+/* Short Horizontal Shake For The Gold Target Slot On A Wrong Tap. */
+@keyframes arena-slot-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* Arena Header Bar, Light Surface With Bottom Border. */
+.arena-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 4px;
+  border-bottom: 2px solid var(--reference-border-subtle);
+  max-height: 80px;
+  overflow: hidden;
+  transition: max-height 0.25s ease, opacity 0.25s ease, padding-top 0.25s ease, padding-bottom 0.25s ease, border-width 0.25s ease;
+}
+
+/* Arena Header Bar, Dark Navy Surface With Bottom Border. */
+.dark .arena-header-bar {
+  border-bottom-color: #334155;
+}
+
+/* Arena Header Bar Hidden, Collapses Away While The Board Scrolls Up. */
+.arena-header-bar-hidden {
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-bottom-width: 0;
+  opacity: 0;
+}
+
+/* The Header Bar Auto Hide Applies On Mobile Viewports Only, The Header
+   Always Shows On Desktop Even If The Hidden Class Is Still Attached. */
+@media (min-width: 640px) {
+  .arena-header-bar-hidden {
+    max-height: 80px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    border-bottom-width: 2px;
+    opacity: 1;
+  }
+}
+
+/* Arena Header Title, Surah Name And Number In Ink. */
+.arena-header-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--reference-ink);
+  line-height: 1.25;
+}
+
+/* Arena Header Subtitle, Mode And Level In Muted Ink. */
+.arena-header-subtitle {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--reference-ink-muted);
+}
+
+/* Arena Header Button, Light Secondary Tactile Button. */
+.arena-header-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 5px 9px;
+  border-radius: 12px;
+  border: 2px solid var(--reference-border-subtle);
+  background: var(--reference-surface);
+  color: var(--reference-ink);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Arena Header Button, Dark Secondary Tactile Button. */
+.dark .arena-header-button {
+  border-color: #334155;
+  background: #1f2937;
+  color: #f8fafc;
+}
+
+/* Arena Header Button Active State, Emerald Pressed Toggle. */
+.arena-header-button-active {
+  background: #10b981;
+  border-color: #059669;
+  color: #ffffff;
+}
+
+/* Arena Stats Row, Hearts Progress And Score In One Line. */
+.arena-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Introductory Guide Box, Mushaf Surface With Emerald Border. */
+.arena-guide-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--reference-mushaf);
+  border: 2px solid #10b981;
+  border-radius: 20px;
+  box-shadow: var(--reference-shadow-card);
+}
+
+/* Introductory Guide Box, Dark Surface With Hard Bottom Shadow. */
+.dark .arena-guide-box {
+  background: #182230;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Guide Step Label, Emerald Step Counter Line. */
+.arena-guide-step {
+  margin: 0 0 2px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #10b981;
+}
+
+/* Guide Step Title, Display Font In Ink. */
+.arena-guide-title {
+  margin: 0 0 2px;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--reference-ink);
+}
+
+/* Guide Step Text, Muted Instruction Line. */
+.arena-guide-text {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--reference-ink-muted);
+}
+
+/* Mushaf Board Banner, Emerald Strip With Surah Names. */
+.arena-board-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: #10b981;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* Basmalah Line, Large Uthmani Text Centered Above The Board. */
+.arena-basmalah {
+  margin: 18px 0 8px;
+  text-align: center;
+  font-size: 1.9rem;
+  color: var(--reference-ink);
+  line-height: 2;
+}
+
+/* Ayah Number Circle, Green Ring With Arabic Indic Numeral. */
+.arena-ayah-number-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 6px;
+  margin-inline: 4px;
+  border-radius: 50%;
+  background: #d1fae5;
+  border: 2.5px solid #10b981;
+  color: var(--reference-ink);
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+/* Ayah Number Circle, Dark Surface With White Numeral. */
+.dark .arena-ayah-number-circle {
+  background: #283548;
+  color: #f8fafc;
+}
+
+/* Translation Bar Below The Mushaf Board, Badge And Ayah Meaning. */
+.arena-translation-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 4px;
+  background: var(--reference-mushaf);
+  border: 2px solid var(--reference-border-subtle);
+  border-radius: 14px;
+}
+
+/* Translation Bar, Dark Surface With Slate Border. */
+.dark .arena-translation-bar {
+  background: #1f2937;
+  border-color: #334155;
+}
+
+/* Translation Bar Badge, Ayah Number Pill. */
+.arena-translation-badge {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #d1fae5;
+  border: 1.5px solid var(--reference-border-subtle);
+  color: var(--reference-ink);
+  font-size: 0.85rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Translation Bar Badge, Dark Surface With White Text. */
+.dark .arena-translation-badge {
+  background: #283548;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+/* Translation Bar Text, Semibold Ayah Meaning. */
+.arena-translation-text {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--reference-ink);
+  line-height: 1.4;
+}
+
+/* Translation Hidden Note, Muted Text For Level Three. */
+.arena-translation-hidden {
+  color: var(--reference-ink-muted);
+}
+
+/* Instruction Row, Instruction Text And Hint Button. */
+.arena-instruction-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Hint Button In The Instruction Row, Narrow Padding Only For This Button. */
+.arena-instruction-row .arena-tactile-button {
+  min-height: 40px;
+  padding: 5px 9px;
+}
+
+/* Hint Button, Icon Only With Remaining Count Badge. */
+.arena-hint-button {
+  position: relative;
+}
+
+/* Hint Count Badge, Small White Pill On The Button Corner. */
+.arena-hint-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #111827;
+  color: #111827;
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Instruction Text, Bold Muted Guidance Line. */
+.arena-instruction-text {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--reference-ink-muted);
+}
+
+/* Word Bank Grid, Two Columns On Phones And Three On Wide Screens. */
+.word-bank-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (min-width: 640px) {
+  .word-bank-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+/* Arena Layout, Fixed Top And Bottom With A Scrollable Board Middle. */
+.arena-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: 0.5rem;
+}
+
+/* Arena Top Panel, Light Surface With Rounded Bottom Corners Only.
+   The Panel Uses The Guide Box Surface So The Inner Boxes Read As A
+   Lighter Layer On Top, And The Middle Board Keeps The Page Background. */
+.arena-top {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 8px 12px 10px;
+  padding-top: calc(8px + env(safe-area-inset-top, 0px));
+  background: var(--reference-surface);
+  border-radius: 0 0 16px 16px;
+}
+
+/* Arena Top Panel, Dark Surface With Rounded Bottom Corners Only. */
+.dark .arena-top {
+  background: #182230;
+}
+
+/* Arena Middle Region, The Only Scrolling Area In The Arena. */
+.arena-middle {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 1rem;
+  padding-bottom: 0.5rem;
+  scrollbar-gutter: stable;
+}
+
+/* Guide Box Inside The Scrolling Middle, Scrolls Away With The Board. */
+.arena-middle > .arena-guide-box {
+  margin-bottom: 0.5rem;
+}
+
+/* Arena Scrollbar, KoperTrack Slim Auto Hiding Scrollbar Without Arrows.
+   Chromium And Safari Use The WebKit Rules Below, Firefox Ignores Them
+   Entirely And Uses The Standard Properties In The Moz Document Block.
+   The Two Engines Must Never Share One Rule: MDN Notes That A Non Auto
+   Scrollbar Color Makes Browsers Ignore The WebKit Scrollbar Rules,
+   Which Is Why The Native Arrow Buttons Appeared On Chromium. */
+.arena-middle::-webkit-scrollbar {
+  width: 6px;
+}
+.arena-middle::-webkit-scrollbar-track {
+  background: transparent;
+}
+.arena-middle::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+.arena-middle:hover::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+.arena-middle::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.arena-middle::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox Scrollbar, Standard Properties Only, Thin Width And Auto Hiding Thumb.
+   Firefox Accepts No Pixel Width, Thin Is About Eight Pixels, And The Thumb
+   Has No Border Radius, So It Stays Rectangular Unlike The WebKit Pill. */
+@-moz-document url-prefix() {
+  .arena-middle {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+  .arena-middle:hover {
+    scrollbar-color: #475569 transparent;
+  }
+}
+
+/* Arena Bottom Panel, Light Surface With Rounded Top Corners Only.
+   Same Surface And Radius As The Top Panel, Mirrored Corners. */
+.arena-bottom {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 10px 12px 8px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  background: var(--reference-surface);
+  border-radius: 16px 16px 0 0;
+}
+
+/* Arena Bottom Panel, Dark Surface With Rounded Top Corners Only. */
+.dark .arena-bottom {
+  background: #182230;
+}
+
+/* Wide Desktop Arena Panels, Wider Centered Slab, Never Full Bleed.
+   From 1024 Pixels Up The Arena Shell Widens To 1280 Pixels (See
+   arena.vue), And The Top And Bottom Panels Fill That Shell Width,
+   Centered, With The Shell Side Padding Keeping A Safe Gap From The
+   Viewport Edges. The Panels Never Touch The Screen Edges: They Stay
+   A Centered Slab. The Inner Content Stays On The 1040 Pixel Column:
+   The Side Padding Grows With The Panel Width So The Header, Stats,
+   Translation Bar, And Chips Keep The Same Centered Column As The
+   Middle Board. The Board Itself Is Capped At 1040 Pixels And Centered
+   So The Mushaf Lines And The Chip Grid Never Stretch Too Wide. The
+   Rounded Corners Stay, So Both Panels Keep Their Slab Shape.
+   Below 1024 Pixels Nothing Changes. */
+@media (min-width: 1024px) {
+  .arena-top,
+  .arena-bottom {
+    padding-left: max(16px, calc((100% - 1040px) / 2 + 16px));
+    padding-right: max(16px, calc((100% - 1040px) / 2 + 16px));
+  }
+  .arena-middle {
+    width: 100%;
+    max-width: 1040px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Mobile Arena Layout, Option One Compact Single Row Below 640 Pixels.
+   Desktop Keeps Labels And Roomy Spacing, These Rules Only Tighten The
+   Narrow Layout Where The Header And Guide Box Were Squeezed. */
+@media (max-width: 639px) {
+  /* Arena Header, Tighter Gaps And Icon Only Action Buttons. */
+  .arena-header-bar {
+    gap: 8px;
+    padding: 5px 0;
+  }
+  .arena-header-bar .arena-header-button {
+    padding: 5px;
+  }
+  .arena-header-bar .arena-header-button > span:not(.iconify) {
+    display: none;
+  }
+  .arena-header-title {
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* Arena Guide Box, Vertical Stack With Full Width Buttons. */
+  .arena-guide-box {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .arena-guide-box .arena-tactile-button {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+  /* Arena Stats Row, One Line Without Overflow. */
+  .arena-stats-row {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  /* Arena Translation And Instruction, Shrinkable Text Next To Fixed Controls. */
+  .arena-translation-text {
+    min-width: 0;
+  }
+  .arena-instruction-row {
+    flex-wrap: nowrap;
+  }
+  .arena-instruction-text {
+    min-width: 0;
+  }
+}

@@ -1,0 +1,512 @@
+{
+  "surah": 110,
+  "name_latin": "An-Nasr",
+  "name_arabic": "النصر",
+  "meaning_id": "Pertolongan",
+  "ayah_count": 3,
+  "word_count": 19,
+  "juz": 30,
+  "page_start": 603,
+  "audio_reciter": "Mishary Rashid Alafasy (Quran.com reciter 7)",
+  "ayahs": [
+    {
+      "number": 1,
+      "text_uthmani": "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ",
+      "text_uthmani_verse": "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ",
+      "translation_id": "Apabila telah datang pertolongan Allah dan kemenangan,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 603,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "إِذَا",
+          "audio_url": "wbw/110_001_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/110_001_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/110001.mp3",
+          "audio_from_ms": 200,
+          "audio_to_ms": 680,
+          "translation_id": "apabila",
+          "transliteration": "idhā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "جَآءَ",
+          "audio_url": "wbw/110_001_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/110_001_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/110001.mp3",
+          "audio_from_ms": 690,
+          "audio_to_ms": 3590,
+          "translation_id": "datang",
+          "transliteration": "jāa",
+          "tajweed": [
+            {
+              "text": "ج",
+              "tajweed_class": null
+            },
+            {
+              "text": "َآ",
+              "tajweed_class": "madda_obligatory"
+            },
+            {
+              "text": "ءَ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "نَصْرُ",
+          "audio_url": "wbw/110_001_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/110_001_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/110001.mp3",
+          "audio_from_ms": 3600,
+          "audio_to_ms": 4210,
+          "translation_id": "pertolongan",
+          "transliteration": "naṣru"
+        },
+        {
+          "position": 4,
+          "text_uthmani": "ٱللَّهِ",
+          "audio_url": "wbw/110_001_004.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/110_001_004.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/110001.mp3",
+          "audio_from_ms": 4220,
+          "audio_to_ms": 5140,
+          "translation_id": "Allah",
+          "transliteration": "l-lahi",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "للَّهِ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "text_uthmani": "وَٱلْفَتْحُ",
+          "audio_url": "wbw/110_001_005.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/110_001_005.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/110001.mp3",
+          "audio_from_ms": 5150,
+          "audio_to_ms": 6210,
+          "translation_id": "dan kemenangan",
+          "transliteration": "wal-fatḥu",
+          "tajweed": [
+            {
+              "text": "وَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لْفَتْحُ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "Apabila telah datang",
+        "pertolongan Allah dan",
+        "kemenangan,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/110001.mp3",
+      "audio_url_raw": "Alafasy/mp3/110001.mp3",
+      "audio_local_path": "/audio/alafasy/110001.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          200,
+          680
+        ],
+        [
+          1,
+          2,
+          690,
+          3590
+        ],
+        [
+          2,
+          3,
+          3600,
+          4210
+        ],
+        [
+          3,
+          4,
+          4220,
+          5140
+        ],
+        [
+          4,
+          5,
+          5150,
+          6210
+        ]
+      ]
+    },
+    {
+      "number": 2,
+      "text_uthmani": "وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًۭا",
+      "text_uthmani_verse": "وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًا",
+      "translation_id": "dan engkau melihat manusia berbondong-bondong masuk agama Allah.",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 603,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَرَأَيْتَ",
+          "audio_url": "wbw/110_002_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/110_002_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/110002.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 1070,
+          "translation_id": "dan kamu lihat",
+          "transliteration": "wara-ayta"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلنَّاسَ",
+          "audio_url": "wbw/110_002_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/110_002_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/110002.mp3",
+          "audio_from_ms": 1080,
+          "audio_to_ms": 2620,
+          "translation_id": "manusia",
+          "transliteration": "l-nāsa",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "ل",
+              "tajweed_class": "laam_shamsiyah"
+            },
+            {
+              "text": "نّ",
+              "tajweed_class": "ghunnah"
+            },
+            {
+              "text": "َاسَ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "يَدْخُلُونَ",
+          "audio_url": "wbw/110_002_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/110_002_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/110002.mp3",
+          "audio_from_ms": 2630,
+          "audio_to_ms": 3870,
+          "translation_id": "masuk",
+          "transliteration": "yadkhulūna",
+          "tajweed": [
+            {
+              "text": "يَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "دْ",
+              "tajweed_class": "qalaqah"
+            },
+            {
+              "text": "خُلُونَ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "text_uthmani": "فِى",
+          "audio_url": "wbw/110_002_004.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/110_002_004.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/110002.mp3",
+          "audio_from_ms": 3880,
+          "audio_to_ms": 4330,
+          "translation_id": "kedalam",
+          "transliteration": "fī"
+        },
+        {
+          "position": 5,
+          "text_uthmani": "دِينِ",
+          "audio_url": "wbw/110_002_005.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/110_002_005.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/110002.mp3",
+          "audio_from_ms": 4340,
+          "audio_to_ms": 5080,
+          "translation_id": "agama",
+          "transliteration": "dīni"
+        },
+        {
+          "position": 6,
+          "text_uthmani": "ٱللَّهِ",
+          "audio_url": "wbw/110_002_006.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/110_002_006.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/110002.mp3",
+          "audio_from_ms": 5090,
+          "audio_to_ms": 5920,
+          "translation_id": "Allah",
+          "transliteration": "l-lahi",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "للَّهِ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 7,
+          "text_uthmani": "أَفْوَاجًۭا",
+          "audio_url": "wbw/110_002_007.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/110_002_007.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/110002.mp3",
+          "audio_from_ms": 5930,
+          "audio_to_ms": 7430,
+          "translation_id": "berbondong-bondong",
+          "transliteration": "afwājan"
+        }
+      ],
+      "arti_chunks": [
+        "dan engkau melihat",
+        "manusia berbondong-bondong masuk",
+        "agama Allah."
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/110002.mp3",
+      "audio_url_raw": "Alafasy/mp3/110002.mp3",
+      "audio_local_path": "/audio/alafasy/110002.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          1070
+        ],
+        [
+          1,
+          2,
+          1080,
+          2620
+        ],
+        [
+          2,
+          3,
+          2630,
+          3870
+        ],
+        [
+          3,
+          4,
+          3880,
+          4330
+        ],
+        [
+          4,
+          5,
+          4340,
+          5080
+        ],
+        [
+          5,
+          6,
+          5090,
+          5920
+        ],
+        [
+          6,
+          7,
+          5930,
+          7430
+        ]
+      ]
+    },
+    {
+      "number": 3,
+      "text_uthmani": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا",
+      "text_uthmani_verse": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا",
+      "translation_id": "maka bertasbihlah dengan memuji Tuhanmu dan mohonlah ampunan kepada-Nya. Sungguh, Dia Maha Penerima tobat.",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 603,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "فَسَبِّحْ",
+          "audio_url": "wbw/110_003_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/110_003_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/110003.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 1010,
+          "translation_id": "maka bertasbihlah",
+          "transliteration": "fasabbiḥ"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "بِحَمْدِ",
+          "audio_url": "wbw/110_003_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/110_003_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/110003.mp3",
+          "audio_from_ms": 1020,
+          "audio_to_ms": 1790,
+          "translation_id": "dengan memuji",
+          "transliteration": "biḥamdi"
+        },
+        {
+          "position": 3,
+          "text_uthmani": "رَبِّكَ",
+          "audio_url": "wbw/110_003_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/110_003_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/110003.mp3",
+          "audio_from_ms": 1800,
+          "audio_to_ms": 2730,
+          "translation_id": "Tuhanmu",
+          "transliteration": "rabbika"
+        },
+        {
+          "position": 4,
+          "text_uthmani": "وَٱسْتَغْفِرْهُ ۚ",
+          "audio_url": "wbw/110_003_004.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/110_003_004.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/110003.mp3",
+          "audio_from_ms": 2740,
+          "audio_to_ms": 4570,
+          "translation_id": "dan mohonlah ampun",
+          "transliteration": "wa-is'taghfir'hu",
+          "tajweed": [
+            {
+              "text": "وَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "سْتَغْفِرْهُ ۚ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "text_uthmani": "إِنَّهُۥ",
+          "audio_url": "wbw/110_003_006.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/110_003_006.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/110003.mp3",
+          "audio_from_ms": 4580,
+          "audio_to_ms": 6350,
+          "translation_id": "sesungguhnya Dia",
+          "transliteration": "innahu",
+          "tajweed": [
+            {
+              "text": "إِ",
+              "tajweed_class": null
+            },
+            {
+              "text": "نّ",
+              "tajweed_class": "ghunnah"
+            },
+            {
+              "text": "َهُ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ۥ",
+              "tajweed_class": "madda_normal"
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "text_uthmani": "كَانَ",
+          "audio_url": "wbw/110_003_007.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/110_003_007.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/110003.mp3",
+          "audio_from_ms": 6360,
+          "audio_to_ms": 7070,
+          "translation_id": "adalah Dia",
+          "transliteration": "kāna"
+        },
+        {
+          "position": 7,
+          "text_uthmani": "تَوَّابًۢا",
+          "audio_url": "wbw/110_003_008.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/110_003_008.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/110003.mp3",
+          "audio_from_ms": 7080,
+          "audio_to_ms": 8750,
+          "translation_id": "Maha Penerima Taubat",
+          "transliteration": "tawwāban",
+          "wbw_missing": true
+        }
+      ],
+      "arti_chunks": [
+        "maka bertasbihlah dengan",
+        "memuji Tuhanmu dan",
+        "mohonlah ampunan kepada-Nya.",
+        "Sungguh,",
+        "Dia Maha Penerima",
+        "tobat."
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/110003.mp3",
+      "audio_url_raw": "Alafasy/mp3/110003.mp3",
+      "audio_local_path": "/audio/alafasy/110003.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          1010
+        ],
+        [
+          1,
+          2,
+          1020,
+          1790
+        ],
+        [
+          2,
+          3,
+          1800,
+          2730
+        ],
+        [
+          3,
+          4,
+          2740,
+          4570
+        ],
+        [
+          4,
+          5,
+          4580,
+          6350
+        ],
+        [
+          5,
+          6,
+          6360,
+          7070
+        ],
+        [
+          6,
+          7,
+          7080,
+          8750
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,768 @@
+{
+  "surah": 94,
+  "name_latin": "Ash-Sharh",
+  "name_arabic": "الشرح",
+  "meaning_id": "Melapangkan",
+  "ayah_count": 8,
+  "word_count": 27,
+  "juz": 30,
+  "page_start": 596,
+  "audio_reciter": "Mishary Rashid Alafasy (Quran.com reciter 7)",
+  "ayahs": [
+    {
+      "number": 1,
+      "text_uthmani": "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ",
+      "text_uthmani_verse": "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ",
+      "translation_id": "Bukankah kami telah melapangkan dadamu (Muhammad)?",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 596,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "أَلَمْ",
+          "audio_url": "wbw/094_001_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_001_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094001.mp3",
+          "audio_from_ms": 150,
+          "audio_to_ms": 600,
+          "translation_id": "apakah tidak/bukankah",
+          "transliteration": "alam"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "نَشْرَحْ",
+          "audio_url": "wbw/094_001_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_001_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094001.mp3",
+          "audio_from_ms": 610,
+          "audio_to_ms": 1460,
+          "translation_id": "Kami melapangkan",
+          "transliteration": "nashraḥ"
+        },
+        {
+          "position": 3,
+          "text_uthmani": "لَكَ",
+          "audio_url": "wbw/094_001_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_001_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094001.mp3",
+          "audio_from_ms": 1470,
+          "audio_to_ms": 1860,
+          "translation_id": "bagimu",
+          "transliteration": "laka"
+        },
+        {
+          "position": 4,
+          "text_uthmani": "صَدْرَكَ",
+          "audio_url": "wbw/094_001_004.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_001_004.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094001.mp3",
+          "audio_from_ms": 1870,
+          "audio_to_ms": 2890,
+          "translation_id": "dadamu",
+          "transliteration": "ṣadraka",
+          "tajweed": [
+            {
+              "text": "صَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "دْ",
+              "tajweed_class": "qalaqah"
+            },
+            {
+              "text": "رَكَ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "Bukankah kami telah",
+        "melapangkan dadamu (Muhammad)?"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/094001.mp3",
+      "audio_url_raw": "Alafasy/mp3/094001.mp3",
+      "audio_local_path": "/audio/alafasy/094001.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          150,
+          600
+        ],
+        [
+          1,
+          2,
+          610,
+          1460
+        ],
+        [
+          2,
+          3,
+          1470,
+          1860
+        ],
+        [
+          3,
+          4,
+          1870,
+          2890
+        ]
+      ]
+    },
+    {
+      "number": 2,
+      "text_uthmani": "وَوَضَعْنَا عَنكَ وِزْرَكَ",
+      "text_uthmani_verse": "وَوَضَعْنَا عَنكَ وِزْرَكَ",
+      "translation_id": "dan kami pun telah menurunkan beban darimu,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 596,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَوَضَعْنَا",
+          "audio_url": "wbw/094_002_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_002_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094002.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 1260,
+          "translation_id": "dan Kami letakkan/turunkan",
+          "transliteration": "wawaḍaʿnā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "عَنكَ",
+          "audio_url": "wbw/094_002_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_002_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094002.mp3",
+          "audio_from_ms": 1270,
+          "audio_to_ms": 2880,
+          "translation_id": "dari kamu",
+          "transliteration": "ʿanka",
+          "tajweed": [
+            {
+              "text": "عَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "نك",
+              "tajweed_class": "ikhafa"
+            },
+            {
+              "text": "َ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "وِزْرَكَ",
+          "audio_url": "wbw/094_002_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_002_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094002.mp3",
+          "audio_from_ms": 2890,
+          "audio_to_ms": 3830,
+          "translation_id": "bebanmu",
+          "transliteration": "wiz'raka"
+        }
+      ],
+      "arti_chunks": [
+        "dan kami pun",
+        "telah menurunkan beban",
+        "darimu,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/094002.mp3",
+      "audio_url_raw": "Alafasy/mp3/094002.mp3",
+      "audio_local_path": "/audio/alafasy/094002.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          1260
+        ],
+        [
+          1,
+          2,
+          1270,
+          2880
+        ],
+        [
+          2,
+          3,
+          2890,
+          3830
+        ]
+      ]
+    },
+    {
+      "number": 3,
+      "text_uthmani": "ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ",
+      "text_uthmani_verse": "ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ",
+      "translation_id": "yang memberatkan punggungmu,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 597,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "ٱلَّذِىٓ",
+          "audio_url": "wbw/094_003_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_003_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094003.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 2630,
+          "translation_id": "yang",
+          "transliteration": "alladhī",
+          "tajweed": [
+            {
+              "text": "ٱلَّذ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ِىٓ",
+              "tajweed_class": "madda_obligatory"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "text_uthmani": "أَنقَضَ",
+          "audio_url": "wbw/094_003_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_003_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094003.mp3",
+          "audio_from_ms": 2640,
+          "audio_to_ms": 4160,
+          "translation_id": "memberatkan",
+          "transliteration": "anqaḍa",
+          "tajweed": [
+            {
+              "text": "أَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "نق",
+              "tajweed_class": "ikhafa"
+            },
+            {
+              "text": "َضَ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "ظَهْرَكَ",
+          "audio_url": "wbw/094_003_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_003_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094003.mp3",
+          "audio_from_ms": 4170,
+          "audio_to_ms": 5030,
+          "translation_id": "punggungmu",
+          "transliteration": "ẓahraka"
+        }
+      ],
+      "arti_chunks": [
+        "yang memberatkan punggungmu,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/094003.mp3",
+      "audio_url_raw": "Alafasy/mp3/094003.mp3",
+      "audio_local_path": "/audio/alafasy/094003.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          2630
+        ],
+        [
+          1,
+          2,
+          2640,
+          4160
+        ],
+        [
+          2,
+          3,
+          4170,
+          5030
+        ]
+      ]
+    },
+    {
+      "number": 4,
+      "text_uthmani": "وَرَفَعْنَا لَكَ ذِكْرَكَ",
+      "text_uthmani_verse": "وَرَفَعْنَا لَكَ ذِكْرَكَ",
+      "translation_id": "dan kami tinggikan sebutan (nama)mu bagimu.",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 597,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَرَفَعْنَا",
+          "audio_url": "wbw/094_004_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_004_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094004.mp3",
+          "audio_from_ms": 40,
+          "audio_to_ms": 1360,
+          "translation_id": "dan Kami tinggikan",
+          "transliteration": "warafaʿnā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "لَكَ",
+          "audio_url": "wbw/094_004_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_004_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094004.mp3",
+          "audio_from_ms": 1370,
+          "audio_to_ms": 1770,
+          "translation_id": "bagimu",
+          "transliteration": "laka"
+        },
+        {
+          "position": 3,
+          "text_uthmani": "ذِكْرَكَ",
+          "audio_url": "wbw/094_004_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_004_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094004.mp3",
+          "audio_from_ms": 1780,
+          "audio_to_ms": 2700,
+          "translation_id": "sebutanmu",
+          "transliteration": "dhik'raka"
+        }
+      ],
+      "arti_chunks": [
+        "dan kami tinggikan",
+        "sebutan (nama)mu bagimu."
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/094004.mp3",
+      "audio_url_raw": "Alafasy/mp3/094004.mp3",
+      "audio_local_path": "/audio/alafasy/094004.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          40,
+          1360
+        ],
+        [
+          1,
+          2,
+          1370,
+          1770
+        ],
+        [
+          2,
+          3,
+          1780,
+          2700
+        ]
+      ]
+    },
+    {
+      "number": 5,
+      "text_uthmani": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+      "text_uthmani_verse": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+      "translation_id": "Maka sesungguhnya bersama kesulitan ada kemudahan,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 597,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "فَإِنَّ",
+          "audio_url": "wbw/094_005_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_005_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094005.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 1580,
+          "translation_id": "maka sesungguhnya",
+          "transliteration": "fa-inna",
+          "tajweed": [
+            {
+              "text": "فَإِ",
+              "tajweed_class": null
+            },
+            {
+              "text": "نّ",
+              "tajweed_class": "ghunnah"
+            },
+            {
+              "text": "َ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "text_uthmani": "مَعَ",
+          "audio_url": "wbw/094_005_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_005_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094005.mp3",
+          "audio_from_ms": 1590,
+          "audio_to_ms": 2030,
+          "translation_id": "beserta",
+          "transliteration": "maʿa"
+        },
+        {
+          "position": 3,
+          "text_uthmani": "ٱلْعُسْرِ",
+          "audio_url": "wbw/094_005_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_005_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094005.mp3",
+          "audio_from_ms": 2040,
+          "audio_to_ms": 2860,
+          "translation_id": "kesulitan",
+          "transliteration": "l-ʿus'ri",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لْعُسْرِ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "text_uthmani": "يُسْرًا",
+          "audio_url": "wbw/094_005_004.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_005_004.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094005.mp3",
+          "audio_from_ms": 2870,
+          "audio_to_ms": 3880,
+          "translation_id": "kemudahan",
+          "transliteration": "yus'ran"
+        }
+      ],
+      "arti_chunks": [
+        "Maka sesungguhnya bersama",
+        "kesulitan ada kemudahan,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/094005.mp3",
+      "audio_url_raw": "Alafasy/mp3/094005.mp3",
+      "audio_local_path": "/audio/alafasy/094005.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          1580
+        ],
+        [
+          1,
+          2,
+          1590,
+          2030
+        ],
+        [
+          2,
+          3,
+          2040,
+          2860
+        ],
+        [
+          3,
+          4,
+          2870,
+          3880
+        ]
+      ]
+    },
+    {
+      "number": 6,
+      "text_uthmani": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًۭا",
+      "text_uthmani_verse": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+      "translation_id": "sesungguhnya bersama kesulitan ada kemudahan.",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 597,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "إِنَّ",
+          "audio_url": "wbw/094_006_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_006_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094006.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 1330,
+          "translation_id": "sesungguhnya",
+          "transliteration": "inna",
+          "tajweed": [
+            {
+              "text": "إِ",
+              "tajweed_class": null
+            },
+            {
+              "text": "نّ",
+              "tajweed_class": "ghunnah"
+            },
+            {
+              "text": "َ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "text_uthmani": "مَعَ",
+          "audio_url": "wbw/094_006_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_006_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094006.mp3",
+          "audio_from_ms": 1340,
+          "audio_to_ms": 1730,
+          "translation_id": "beserta",
+          "transliteration": "maʿa"
+        },
+        {
+          "position": 3,
+          "text_uthmani": "ٱلْعُسْرِ",
+          "audio_url": "wbw/094_006_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_006_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094006.mp3",
+          "audio_from_ms": 1740,
+          "audio_to_ms": 2610,
+          "translation_id": "kesulitan",
+          "transliteration": "l-ʿus'ri",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لْعُسْرِ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "text_uthmani": "يُسْرًۭا",
+          "audio_url": "wbw/094_006_004.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_006_004.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094006.mp3",
+          "audio_from_ms": 2620,
+          "audio_to_ms": 3540,
+          "translation_id": "kemudahan",
+          "transliteration": "yus'ran"
+        }
+      ],
+      "arti_chunks": [
+        "sesungguhnya bersama kesulitan",
+        "ada kemudahan."
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/094006.mp3",
+      "audio_url_raw": "Alafasy/mp3/094006.mp3",
+      "audio_local_path": "/audio/alafasy/094006.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          1330
+        ],
+        [
+          1,
+          2,
+          1340,
+          1730
+        ],
+        [
+          2,
+          3,
+          1740,
+          2610
+        ],
+        [
+          3,
+          4,
+          2620,
+          3540
+        ]
+      ]
+    },
+    {
+      "number": 7,
+      "text_uthmani": "فَإِذَا فَرَغْتَ فَٱنصَبْ",
+      "text_uthmani_verse": "فَإِذَا فَرَغْتَ فَٱنصَبْ",
+      "translation_id": "Maka apabila engkau telah selesai (dari suatu urusan), tetaplah bekerja keras (untuk urusan yang lain),",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 597,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "فَإِذَا",
+          "audio_url": "wbw/094_007_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_007_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094007.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 790,
+          "translation_id": "maka apabila",
+          "transliteration": "fa-idhā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "فَرَغْتَ",
+          "audio_url": "wbw/094_007_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_007_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094007.mp3",
+          "audio_from_ms": 800,
+          "audio_to_ms": 1670,
+          "translation_id": "kamu telah selesai",
+          "transliteration": "faraghta"
+        },
+        {
+          "position": 3,
+          "text_uthmani": "فَٱنصَبْ",
+          "audio_url": "wbw/094_007_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_007_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094007.mp3",
+          "audio_from_ms": 1680,
+          "audio_to_ms": 3490,
+          "translation_id": "maka kerja keraslah kamu",
+          "transliteration": "fa-inṣab",
+          "tajweed": [
+            {
+              "text": "فَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "نص",
+              "tajweed_class": "ikhafa"
+            },
+            {
+              "text": "َ",
+              "tajweed_class": null
+            },
+            {
+              "text": "بْ",
+              "tajweed_class": "qalaqah"
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "Maka apabila engkau",
+        "telah selesai (dari",
+        "suatu urusan),",
+        "tetaplah bekerja keras",
+        "(untuk urusan yang",
+        "lain),"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/094007.mp3",
+      "audio_url_raw": "Alafasy/mp3/094007.mp3",
+      "audio_local_path": "/audio/alafasy/094007.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          790
+        ],
+        [
+          1,
+          2,
+          800,
+          1670
+        ],
+        [
+          2,
+          3,
+          1680,
+          3490
+        ]
+      ]
+    },
+    {
+      "number": 8,
+      "text_uthmani": "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
+      "text_uthmani_verse": "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
+      "translation_id": "dan hanya kepada Tuhanmulah engkau berharap.",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 597,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَإِلَىٰ",
+          "audio_url": "wbw/094_008_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_008_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094008.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 830,
+          "translation_id": "dan hanya",
+          "transliteration": "wa-ilā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "رَبِّكَ",
+          "audio_url": "wbw/094_008_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_008_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094008.mp3",
+          "audio_from_ms": 840,
+          "audio_to_ms": 1690,
+          "translation_id": "Tuhanmu",
+          "transliteration": "rabbika"
+        },
+        {
+          "position": 3,
+          "text_uthmani": "فَٱرْغَب",
+          "audio_url": "wbw/094_008_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/094_008_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/094008.mp3",
+          "audio_from_ms": 1700,
+          "audio_to_ms": 2580,
+          "translation_id": "maka kamu berharap",
+          "transliteration": "fa-ir'ghab",
+          "tajweed": [
+            {
+              "text": "فَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "رْغَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ب",
+              "tajweed_class": "qalaqah"
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "dan hanya kepada",
+        "Tuhanmulah engkau berharap."
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/094008.mp3",
+      "audio_url_raw": "Alafasy/mp3/094008.mp3",
+      "audio_local_path": "/audio/alafasy/094008.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          830
+        ],
+        [
+          1,
+          2,
+          840,
+          1690
+        ],
+        [
+          2,
+          3,
+          1700,
+          2580
+        ]
+      ]
+    }
+  ]
+}

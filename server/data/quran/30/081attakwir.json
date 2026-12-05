@@ -1,0 +1,3187 @@
+{
+  "surah": 81,
+  "name_latin": "At-Takwir",
+  "name_arabic": "التكوير",
+  "meaning_id": "Menggulung",
+  "ayah_count": 29,
+  "word_count": 104,
+  "juz": 30,
+  "page_start": 586,
+  "audio_reciter": "Mishary Rashid Alafasy (Quran.com reciter 7)",
+  "ayahs": [
+    {
+      "number": 1,
+      "text_uthmani": "إِذَا ٱلشَّمْسُ كُوِّرَتْ",
+      "text_uthmani_verse": "إِذَا ٱلشَّمْسُ كُوِّرَتْ",
+      "translation_id": "Apabila matahari digulung,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "إِذَا",
+          "audio_url": "wbw/081_001_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_001_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081001.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 370,
+          "translation_id": "apabila",
+          "transliteration": "idhā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلشَّمْسُ",
+          "audio_url": "wbw/081_001_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_001_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081001.mp3",
+          "audio_from_ms": 380,
+          "audio_to_ms": 1160,
+          "translation_id": "matahari",
+          "transliteration": "l-shamsu",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "ل",
+              "tajweed_class": "laam_shamsiyah"
+            },
+            {
+              "text": "شَّمْسُ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "كُوِّرَتْ",
+          "audio_url": "wbw/081_001_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_001_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081001.mp3",
+          "audio_from_ms": 1170,
+          "audio_to_ms": 2290,
+          "translation_id": "digulung",
+          "transliteration": "kuwwirat"
+        }
+      ],
+      "arti_chunks": [
+        "Apabila matahari digulung,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081001.mp3",
+      "audio_url_raw": "Alafasy/mp3/081001.mp3",
+      "audio_local_path": "/audio/alafasy/081001.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          370
+        ],
+        [
+          1,
+          2,
+          380,
+          1160
+        ],
+        [
+          2,
+          3,
+          1170,
+          2290
+        ]
+      ]
+    },
+    {
+      "number": 2,
+      "text_uthmani": "وَإِذَا ٱلنُّجُومُ ٱنكَدَرَتْ",
+      "text_uthmani_verse": "وَإِذَا ٱلنُّجُومُ ٱنكَدَرَتْ",
+      "translation_id": "dan apabila bintang-bintang berjatuhan,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَإِذَا",
+          "audio_url": "wbw/081_002_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_002_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081002.mp3",
+          "audio_from_ms": 110,
+          "audio_to_ms": 700,
+          "translation_id": "dan apabila",
+          "transliteration": "wa-idhā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلنُّجُومُ",
+          "audio_url": "wbw/081_002_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_002_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081002.mp3",
+          "audio_from_ms": 710,
+          "audio_to_ms": 2310,
+          "translation_id": "bintang-bintang",
+          "transliteration": "l-nujūmu",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "ل",
+              "tajweed_class": "laam_shamsiyah"
+            },
+            {
+              "text": "نّ",
+              "tajweed_class": "ghunnah"
+            },
+            {
+              "text": "ُجُومُ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "ٱنكَدَرَتْ",
+          "audio_url": "wbw/081_002_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_002_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081002.mp3",
+          "audio_from_ms": 2320,
+          "audio_to_ms": 3610,
+          "translation_id": "berjatuhan",
+          "transliteration": "inkadarat",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "نك",
+              "tajweed_class": "ikhafa"
+            },
+            {
+              "text": "َدَرَتْ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "dan apabila bintang-bintang",
+        "berjatuhan,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081002.mp3",
+      "audio_url_raw": "Alafasy/mp3/081002.mp3",
+      "audio_local_path": "/audio/alafasy/081002.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          110,
+          700
+        ],
+        [
+          1,
+          2,
+          710,
+          2310
+        ],
+        [
+          2,
+          3,
+          2320,
+          3610
+        ]
+      ]
+    },
+    {
+      "number": 3,
+      "text_uthmani": "وَإِذَا ٱلْجِبَالُ سُيِّرَتْ",
+      "text_uthmani_verse": "وَإِذَا ٱلْجِبَالُ سُيِّرَتْ",
+      "translation_id": "dan apabila gunung-gunung dihancurkan,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَإِذَا",
+          "audio_url": "wbw/081_003_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_003_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081003.mp3",
+          "audio_from_ms": 100,
+          "audio_to_ms": 590,
+          "translation_id": "dan apabila",
+          "transliteration": "wa-idhā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلْجِبَالُ",
+          "audio_url": "wbw/081_003_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_003_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081003.mp3",
+          "audio_from_ms": 600,
+          "audio_to_ms": 1610,
+          "translation_id": "gunung-gunung",
+          "transliteration": "l-jibālu",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لْجِبَالُ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "سُيِّرَتْ",
+          "audio_url": "wbw/081_003_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_003_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081003.mp3",
+          "audio_from_ms": 1620,
+          "audio_to_ms": 2650,
+          "translation_id": "dijalankan/dihancurkan",
+          "transliteration": "suyyirat"
+        }
+      ],
+      "arti_chunks": [
+        "dan apabila gunung-gunung",
+        "dihancurkan,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081003.mp3",
+      "audio_url_raw": "Alafasy/mp3/081003.mp3",
+      "audio_local_path": "/audio/alafasy/081003.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          100,
+          590
+        ],
+        [
+          1,
+          2,
+          600,
+          1610
+        ],
+        [
+          2,
+          3,
+          1620,
+          2650
+        ]
+      ]
+    },
+    {
+      "number": 4,
+      "text_uthmani": "وَإِذَا ٱلْعِشَارُ عُطِّلَتْ",
+      "text_uthmani_verse": "وَإِذَا ٱلْعِشَارُ عُطِّلَتْ",
+      "translation_id": "dan apabila unta-unta yang bunting ditinggalkan (tidak terurus),",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَإِذَا",
+          "audio_url": "wbw/081_004_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_004_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081004.mp3",
+          "audio_from_ms": 130,
+          "audio_to_ms": 630,
+          "translation_id": "dan apabila",
+          "transliteration": "wa-idhā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلْعِشَارُ",
+          "audio_url": "wbw/081_004_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_004_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081004.mp3",
+          "audio_from_ms": 640,
+          "audio_to_ms": 1720,
+          "translation_id": "unta-unta bunting",
+          "transliteration": "l-ʿishāru",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لْعِشَارُ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "عُطِّلَتْ",
+          "audio_url": "wbw/081_004_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_004_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081004.mp3",
+          "audio_from_ms": 1730,
+          "audio_to_ms": 2720,
+          "translation_id": "dibiarkan/ditinggalkan",
+          "transliteration": "ʿuṭṭilat"
+        }
+      ],
+      "arti_chunks": [
+        "dan apabila unta-unta",
+        "yang bunting ditinggalkan",
+        "(tidak terurus),"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081004.mp3",
+      "audio_url_raw": "Alafasy/mp3/081004.mp3",
+      "audio_local_path": "/audio/alafasy/081004.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          130,
+          630
+        ],
+        [
+          1,
+          2,
+          640,
+          1720
+        ],
+        [
+          2,
+          3,
+          1730,
+          2720
+        ]
+      ]
+    },
+    {
+      "number": 5,
+      "text_uthmani": "وَإِذَا ٱلْوُحُوشُ حُشِرَتْ",
+      "text_uthmani_verse": "وَإِذَا ٱلْوُحُوشُ حُشِرَتْ",
+      "translation_id": "dan apabila binatang-binatang liar dikumpulkan,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَإِذَا",
+          "audio_url": "wbw/081_005_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_005_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081005.mp3",
+          "audio_from_ms": 120,
+          "audio_to_ms": 640,
+          "translation_id": "dan apabila",
+          "transliteration": "wa-idhā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلْوُحُوشُ",
+          "audio_url": "wbw/081_005_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_005_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081005.mp3",
+          "audio_from_ms": 650,
+          "audio_to_ms": 1690,
+          "translation_id": "binatang-binatang liar/buas",
+          "transliteration": "l-wuḥūshu",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لْوُحُوشُ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "حُشِرَتْ",
+          "audio_url": "wbw/081_005_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_005_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081005.mp3",
+          "audio_from_ms": 1700,
+          "audio_to_ms": 2480,
+          "translation_id": "dikumpulkan",
+          "transliteration": "ḥushirat"
+        }
+      ],
+      "arti_chunks": [
+        "dan apabila binatang-binatang",
+        "liar dikumpulkan,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081005.mp3",
+      "audio_url_raw": "Alafasy/mp3/081005.mp3",
+      "audio_local_path": "/audio/alafasy/081005.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          120,
+          640
+        ],
+        [
+          1,
+          2,
+          650,
+          1690
+        ],
+        [
+          2,
+          3,
+          1700,
+          2480
+        ]
+      ]
+    },
+    {
+      "number": 6,
+      "text_uthmani": "وَإِذَا ٱلْبِحَارُ سُجِّرَتْ",
+      "text_uthmani_verse": "وَإِذَا ٱلْبِحَارُ سُجِّرَتْ",
+      "translation_id": "dan apabila lautan dipanaskan,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَإِذَا",
+          "audio_url": "wbw/081_006_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_006_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081006.mp3",
+          "audio_from_ms": 100,
+          "audio_to_ms": 640,
+          "translation_id": "dan apabila",
+          "transliteration": "wa-idhā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلْبِحَارُ",
+          "audio_url": "wbw/081_006_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_006_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081006.mp3",
+          "audio_from_ms": 650,
+          "audio_to_ms": 1680,
+          "translation_id": "lautan",
+          "transliteration": "l-biḥāru",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لْبِحَارُ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "سُجِّرَتْ",
+          "audio_url": "wbw/081_006_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_006_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081006.mp3",
+          "audio_from_ms": 1690,
+          "audio_to_ms": 2750,
+          "translation_id": "dijadikan meluap",
+          "transliteration": "sujjirat"
+        }
+      ],
+      "arti_chunks": [
+        "dan apabila lautan",
+        "dipanaskan,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081006.mp3",
+      "audio_url_raw": "Alafasy/mp3/081006.mp3",
+      "audio_local_path": "/audio/alafasy/081006.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          100,
+          640
+        ],
+        [
+          1,
+          2,
+          650,
+          1680
+        ],
+        [
+          2,
+          3,
+          1690,
+          2750
+        ]
+      ]
+    },
+    {
+      "number": 7,
+      "text_uthmani": "وَإِذَا ٱلنُّفُوسُ زُوِّجَتْ",
+      "text_uthmani_verse": "وَإِذَا ٱلنُّفُوسُ زُوِّجَتْ",
+      "translation_id": "dan apabila roh-roh dipertemukan (dengan tubuh),",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَإِذَا",
+          "audio_url": "wbw/081_007_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_007_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081007.mp3",
+          "audio_from_ms": 80,
+          "audio_to_ms": 1010,
+          "translation_id": "dan apabila",
+          "transliteration": "wa-idhā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلنُّفُوسُ",
+          "audio_url": "wbw/081_007_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_007_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081007.mp3",
+          "audio_from_ms": 1020,
+          "audio_to_ms": 1950,
+          "translation_id": "jiwa/ruh-ruh",
+          "transliteration": "l-nufūsu",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "ل",
+              "tajweed_class": "laam_shamsiyah"
+            },
+            {
+              "text": "نّ",
+              "tajweed_class": "ghunnah"
+            },
+            {
+              "text": "ُفُوسُ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "زُوِّجَتْ",
+          "audio_url": "wbw/081_007_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_007_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081007.mp3",
+          "audio_from_ms": 1960,
+          "audio_to_ms": 3020,
+          "translation_id": "dijodohkan/dipertemukan",
+          "transliteration": "zuwwijat"
+        }
+      ],
+      "arti_chunks": [
+        "dan apabila roh-roh",
+        "dipertemukan (dengan tubuh),"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081007.mp3",
+      "audio_url_raw": "Alafasy/mp3/081007.mp3",
+      "audio_local_path": "/audio/alafasy/081007.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          80,
+          1010
+        ],
+        [
+          1,
+          2,
+          1020,
+          1950
+        ],
+        [
+          2,
+          3,
+          1960,
+          3020
+        ]
+      ]
+    },
+    {
+      "number": 8,
+      "text_uthmani": "وَإِذَا ٱلْمَوْءُۥدَةُ سُئِلَتْ",
+      "text_uthmani_verse": "وَإِذَا ٱلْمَوْءُۥدَةُ سُئِلَتْ",
+      "translation_id": "dan apabila bayi-bayi perempuan yang dikubur hidup-hidup ditanya,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَإِذَا",
+          "audio_url": "wbw/081_008_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_008_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081008.mp3",
+          "audio_from_ms": 110,
+          "audio_to_ms": 590,
+          "translation_id": "dan apabila",
+          "transliteration": "wa-idhā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلْمَوْءُۥدَةُ",
+          "audio_url": "wbw/081_008_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_008_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081008.mp3",
+          "audio_from_ms": 600,
+          "audio_to_ms": 2010,
+          "translation_id": "bayi perempuan dikubur hidup-hidup",
+          "transliteration": "l-mawūdatu",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لْمَوْءُ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ۥ",
+              "tajweed_class": "madda_normal"
+            },
+            {
+              "text": "دَةُ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "سُئِلَتْ",
+          "audio_url": "wbw/081_008_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_008_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081008.mp3",
+          "audio_from_ms": 2020,
+          "audio_to_ms": 2850,
+          "translation_id": "ditanya",
+          "transliteration": "su-ilat"
+        }
+      ],
+      "arti_chunks": [
+        "dan apabila bayi-bayi",
+        "perempuan yang dikubur",
+        "hidup-hidup ditanya,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081008.mp3",
+      "audio_url_raw": "Alafasy/mp3/081008.mp3",
+      "audio_local_path": "/audio/alafasy/081008.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          110,
+          590
+        ],
+        [
+          1,
+          2,
+          600,
+          2010
+        ],
+        [
+          2,
+          3,
+          2020,
+          2850
+        ]
+      ]
+    },
+    {
+      "number": 9,
+      "text_uthmani": "بِأَىِّ ذَنۢبٍۢ قُتِلَتْ",
+      "text_uthmani_verse": "بِأَىِّ ذَنۢبٍ قُتِلَتْ",
+      "translation_id": "karena dosa apa dia dibunuh?",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "بِأَىِّ",
+          "audio_url": "wbw/081_009_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_009_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081009.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 790,
+          "translation_id": "karena",
+          "transliteration": "bi-ayyi"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ذَنۢبٍۢ",
+          "audio_url": "wbw/081_009_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_009_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081009.mp3",
+          "audio_from_ms": 800,
+          "audio_to_ms": 2630,
+          "translation_id": "dosa",
+          "transliteration": "dhanbin",
+          "tajweed": [
+            {
+              "text": "ذَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ن",
+              "tajweed_class": "iqlab"
+            },
+            {
+              "text": "ۢ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ب",
+              "tajweed_class": "iqlab"
+            },
+            {
+              "text": "ٍ",
+              "tajweed_class": "ikhafa"
+            },
+            {
+              "text": "ۢ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "قُتِلَتْ",
+          "audio_url": "wbw/081_009_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_009_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081009.mp3",
+          "audio_from_ms": 2640,
+          "audio_to_ms": 3560,
+          "translation_id": "ia dibunuh",
+          "transliteration": "qutilat",
+          "tajweed": [
+            {
+              "text": "ق",
+              "tajweed_class": "ikhafa"
+            },
+            {
+              "text": "ُتِلَتْ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "karena dosa apa",
+        "dia dibunuh?"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081009.mp3",
+      "audio_url_raw": "Alafasy/mp3/081009.mp3",
+      "audio_local_path": "/audio/alafasy/081009.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          790
+        ],
+        [
+          1,
+          2,
+          800,
+          2630
+        ],
+        [
+          2,
+          3,
+          2640,
+          3560
+        ]
+      ]
+    },
+    {
+      "number": 10,
+      "text_uthmani": "وَإِذَا ٱلصُّحُفُ نُشِرَتْ",
+      "text_uthmani_verse": "وَإِذَا ٱلصُّحُفُ نُشِرَتْ",
+      "translation_id": "Dan apabila lembaran-lembaran (catatan amal) telah dibuka lebar-lebar,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَإِذَا",
+          "audio_url": "wbw/081_010_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_010_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081010.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 520,
+          "translation_id": "dan apabila",
+          "transliteration": "wa-idhā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلصُّحُفُ",
+          "audio_url": "wbw/081_010_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_010_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081010.mp3",
+          "audio_from_ms": 530,
+          "audio_to_ms": 1380,
+          "translation_id": "lembaran-lembaran/catatan",
+          "transliteration": "l-ṣuḥufu",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "ل",
+              "tajweed_class": "laam_shamsiyah"
+            },
+            {
+              "text": "صُّحُفُ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "نُشِرَتْ",
+          "audio_url": "wbw/081_010_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_010_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081010.mp3",
+          "audio_from_ms": 1390,
+          "audio_to_ms": 2140,
+          "translation_id": "disebarkan/dibuka",
+          "transliteration": "nushirat"
+        }
+      ],
+      "arti_chunks": [
+        "Dan apabila lembaran-lembaran",
+        "(catatan amal) telah",
+        "dibuka lebar-lebar,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081010.mp3",
+      "audio_url_raw": "Alafasy/mp3/081010.mp3",
+      "audio_local_path": "/audio/alafasy/081010.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          520
+        ],
+        [
+          1,
+          2,
+          530,
+          1380
+        ],
+        [
+          2,
+          3,
+          1390,
+          2140
+        ]
+      ]
+    },
+    {
+      "number": 11,
+      "text_uthmani": "وَإِذَا ٱلسَّمَآءُ كُشِطَتْ",
+      "text_uthmani_verse": "وَإِذَا ٱلسَّمَآءُ كُشِطَتْ",
+      "translation_id": "dan apabila langit dilenyapkan,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَإِذَا",
+          "audio_url": "wbw/081_011_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_011_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081011.mp3",
+          "audio_from_ms": 80,
+          "audio_to_ms": 590,
+          "translation_id": "dan apabila",
+          "transliteration": "wa-idhā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلسَّمَآءُ",
+          "audio_url": "wbw/081_011_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_011_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081011.mp3",
+          "audio_from_ms": 600,
+          "audio_to_ms": 2890,
+          "translation_id": "langit",
+          "transliteration": "l-samāu",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "ل",
+              "tajweed_class": "laam_shamsiyah"
+            },
+            {
+              "text": "سَّم",
+              "tajweed_class": null
+            },
+            {
+              "text": "َآ",
+              "tajweed_class": "madda_obligatory"
+            },
+            {
+              "text": "ءُ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "كُشِطَتْ",
+          "audio_url": "wbw/081_011_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_011_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081011.mp3",
+          "audio_from_ms": 2900,
+          "audio_to_ms": 3730,
+          "translation_id": "dibuka/tabirnya/dilenyapkan",
+          "transliteration": "kushiṭat"
+        }
+      ],
+      "arti_chunks": [
+        "dan apabila langit",
+        "dilenyapkan,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081011.mp3",
+      "audio_url_raw": "Alafasy/mp3/081011.mp3",
+      "audio_local_path": "/audio/alafasy/081011.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          80,
+          590
+        ],
+        [
+          1,
+          2,
+          600,
+          2890
+        ],
+        [
+          2,
+          3,
+          2900,
+          3730
+        ]
+      ]
+    },
+    {
+      "number": 12,
+      "text_uthmani": "وَإِذَا ٱلْجَحِيمُ سُعِّرَتْ",
+      "text_uthmani_verse": "وَإِذَا ٱلْجَحِيمُ سُعِّرَتْ",
+      "translation_id": "dan apabila neraka Jahim dinyalakan,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَإِذَا",
+          "audio_url": "wbw/081_012_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_012_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081012.mp3",
+          "audio_from_ms": 130,
+          "audio_to_ms": 670,
+          "translation_id": "dan apabila",
+          "transliteration": "wa-idhā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلْجَحِيمُ",
+          "audio_url": "wbw/081_012_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_012_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081012.mp3",
+          "audio_from_ms": 680,
+          "audio_to_ms": 1680,
+          "translation_id": "neraka",
+          "transliteration": "l-jaḥīmu",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لْجَحِيمُ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "سُعِّرَتْ",
+          "audio_url": "wbw/081_012_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_012_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081012.mp3",
+          "audio_from_ms": 1690,
+          "audio_to_ms": 2680,
+          "translation_id": "dinyalakan",
+          "transliteration": "suʿʿirat"
+        }
+      ],
+      "arti_chunks": [
+        "dan apabila neraka",
+        "Jahim dinyalakan,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081012.mp3",
+      "audio_url_raw": "Alafasy/mp3/081012.mp3",
+      "audio_local_path": "/audio/alafasy/081012.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          130,
+          670
+        ],
+        [
+          1,
+          2,
+          680,
+          1680
+        ],
+        [
+          2,
+          3,
+          1690,
+          2680
+        ]
+      ]
+    },
+    {
+      "number": 13,
+      "text_uthmani": "وَإِذَا ٱلْجَنَّةُ أُزْلِفَتْ",
+      "text_uthmani_verse": "وَإِذَا ٱلْجَنَّةُ أُزْلِفَتْ",
+      "translation_id": "dan apabila surga didekatkan,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَإِذَا",
+          "audio_url": "wbw/081_013_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_013_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081013.mp3",
+          "audio_from_ms": 140,
+          "audio_to_ms": 630,
+          "translation_id": "dan apabila",
+          "transliteration": "wa-idhā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلْجَنَّةُ",
+          "audio_url": "wbw/081_013_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_013_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081013.mp3",
+          "audio_from_ms": 640,
+          "audio_to_ms": 2200,
+          "translation_id": "surga",
+          "transliteration": "l-janatu",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لْجَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "نّ",
+              "tajweed_class": "ghunnah"
+            },
+            {
+              "text": "َةُ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "أُزْلِفَتْ",
+          "audio_url": "wbw/081_013_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_013_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081013.mp3",
+          "audio_from_ms": 2210,
+          "audio_to_ms": 3220,
+          "translation_id": "didekatkan",
+          "transliteration": "uz'lifat"
+        }
+      ],
+      "arti_chunks": [
+        "dan apabila surga",
+        "didekatkan,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081013.mp3",
+      "audio_url_raw": "Alafasy/mp3/081013.mp3",
+      "audio_local_path": "/audio/alafasy/081013.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          140,
+          630
+        ],
+        [
+          1,
+          2,
+          640,
+          2200
+        ],
+        [
+          2,
+          3,
+          2210,
+          3220
+        ]
+      ]
+    },
+    {
+      "number": 14,
+      "text_uthmani": "عَلِمَتْ نَفْسٌۭ مَّآ أَحْضَرَتْ",
+      "text_uthmani_verse": "عَلِمَتْ نَفْسٌ مَّآ أَحْضَرَتْ",
+      "translation_id": "setiap jiwa akan mengetahui apa yang telah dikerjakannya.",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "عَلِمَتْ",
+          "audio_url": "wbw/081_014_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_014_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081014.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 840,
+          "translation_id": "mengetahu",
+          "transliteration": "ʿalimat"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "نَفْسٌۭ",
+          "audio_url": "wbw/081_014_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_014_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081014.mp3",
+          "audio_from_ms": 850,
+          "audio_to_ms": 2480,
+          "translation_id": "diri/jiwa",
+          "transliteration": "nafsun",
+          "tajweed": [
+            {
+              "text": "نَفْ",
+              "tajweed_class": null
+            },
+            {
+              "text": "سٌ",
+              "tajweed_class": "idgham_ghunnah"
+            },
+            {
+              "text": "ۭ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "مَّآ",
+          "audio_url": "wbw/081_014_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_014_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081014.mp3",
+          "audio_from_ms": 2490,
+          "audio_to_ms": 3480,
+          "translation_id": "apa",
+          "transliteration": "mā",
+          "tajweed": [
+            {
+              "text": "م",
+              "tajweed_class": "idgham_ghunnah"
+            },
+            {
+              "text": "ّ",
+              "tajweed_class": null
+            },
+            {
+              "text": "َآ",
+              "tajweed_class": "madda_obligatory"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "text_uthmani": "أَحْضَرَتْ",
+          "audio_url": "wbw/081_014_004.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_014_004.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081014.mp3",
+          "audio_from_ms": 3490,
+          "audio_to_ms": 4480,
+          "translation_id": "ia sediakan/kerjakan",
+          "transliteration": "aḥḍarat"
+        }
+      ],
+      "arti_chunks": [
+        "setiap jiwa akan",
+        "mengetahui apa yang",
+        "telah dikerjakannya."
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081014.mp3",
+      "audio_url_raw": "Alafasy/mp3/081014.mp3",
+      "audio_local_path": "/audio/alafasy/081014.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          840
+        ],
+        [
+          1,
+          2,
+          850,
+          2480
+        ],
+        [
+          2,
+          3,
+          2490,
+          3480
+        ],
+        [
+          3,
+          4,
+          3490,
+          4480
+        ]
+      ]
+    },
+    {
+      "number": 15,
+      "text_uthmani": "فَلَآ أُقْسِمُ بِٱلْخُنَّسِ",
+      "text_uthmani_verse": "فَلَآ أُقْسِمُ بِٱلْخُنَّسِ",
+      "translation_id": "Aku bersumpah demi bintang-bintang,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "فَلَآ",
+          "audio_url": "wbw/081_015_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_015_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081015.mp3",
+          "audio_from_ms": 40,
+          "audio_to_ms": 2230,
+          "translation_id": "maka sungguh",
+          "transliteration": "falā",
+          "tajweed": [
+            {
+              "text": "فَل",
+              "tajweed_class": null
+            },
+            {
+              "text": "َآ",
+              "tajweed_class": "madda_obligatory"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "text_uthmani": "أُقْسِمُ",
+          "audio_url": "wbw/081_015_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_015_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081015.mp3",
+          "audio_from_ms": 2240,
+          "audio_to_ms": 3300,
+          "translation_id": "Aku bersumpah",
+          "transliteration": "uq'simu",
+          "tajweed": [
+            {
+              "text": "أُ",
+              "tajweed_class": null
+            },
+            {
+              "text": "قْ",
+              "tajweed_class": "qalaqah"
+            },
+            {
+              "text": "سِمُ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "بِٱلْخُنَّسِ",
+          "audio_url": "wbw/081_015_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_015_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081015.mp3",
+          "audio_from_ms": 3310,
+          "audio_to_ms": 5580,
+          "translation_id": "dengan bintang-bintang",
+          "transliteration": "bil-khunasi",
+          "tajweed": [
+            {
+              "text": "بِ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لْخُ",
+              "tajweed_class": null
+            },
+            {
+              "text": "نّ",
+              "tajweed_class": "ghunnah"
+            },
+            {
+              "text": "َسِ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "Aku bersumpah demi",
+        "bintang-bintang,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081015.mp3",
+      "audio_url_raw": "Alafasy/mp3/081015.mp3",
+      "audio_local_path": "/audio/alafasy/081015.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          40,
+          2230
+        ],
+        [
+          1,
+          2,
+          2240,
+          3300
+        ],
+        [
+          2,
+          3,
+          3310,
+          5580
+        ]
+      ]
+    },
+    {
+      "number": 16,
+      "text_uthmani": "ٱلْجَوَارِ ٱلْكُنَّسِ",
+      "text_uthmani_verse": "ٱلْجَوَارِ ٱلْكُنَّسِ",
+      "translation_id": "yang beredar dan terbenam,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "ٱلْجَوَارِ",
+          "audio_url": "wbw/081_016_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_016_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081016.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 1210,
+          "translation_id": "beredar/terbit",
+          "transliteration": "al-jawāri"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلْكُنَّسِ",
+          "audio_url": "wbw/081_016_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_016_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081016.mp3",
+          "audio_from_ms": 1220,
+          "audio_to_ms": 3470,
+          "translation_id": "berlindung/terbenam",
+          "transliteration": "l-kunasi",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لْكُ",
+              "tajweed_class": null
+            },
+            {
+              "text": "نّ",
+              "tajweed_class": "ghunnah"
+            },
+            {
+              "text": "َسِ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "yang beredar dan",
+        "terbenam,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081016.mp3",
+      "audio_url_raw": "Alafasy/mp3/081016.mp3",
+      "audio_local_path": "/audio/alafasy/081016.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          1210
+        ],
+        [
+          1,
+          2,
+          1220,
+          3470
+        ]
+      ]
+    },
+    {
+      "number": 17,
+      "text_uthmani": "وَٱلَّيْلِ إِذَا عَسْعَسَ",
+      "text_uthmani_verse": "وَٱلَّيْلِ إِذَا عَسْعَسَ",
+      "translation_id": "demi malam apabila telah larut,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَٱلَّيْلِ",
+          "audio_url": "wbw/081_017_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_017_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081017.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 1110,
+          "translation_id": "dan malam",
+          "transliteration": "wa-al-layli",
+          "tajweed": [
+            {
+              "text": "وَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لَّيْلِ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "text_uthmani": "إِذَا",
+          "audio_url": "wbw/081_017_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_017_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081017.mp3",
+          "audio_from_ms": 1120,
+          "audio_to_ms": 1600,
+          "translation_id": "apabila",
+          "transliteration": "idhā"
+        },
+        {
+          "position": 3,
+          "text_uthmani": "عَسْعَسَ",
+          "audio_url": "wbw/081_017_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_017_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081017.mp3",
+          "audio_from_ms": 1610,
+          "audio_to_ms": 2800,
+          "translation_id": "hampir habis/pergi",
+          "transliteration": "ʿasʿasa"
+        }
+      ],
+      "arti_chunks": [
+        "demi malam apabila",
+        "telah larut,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081017.mp3",
+      "audio_url_raw": "Alafasy/mp3/081017.mp3",
+      "audio_local_path": "/audio/alafasy/081017.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          1110
+        ],
+        [
+          1,
+          2,
+          1120,
+          1600
+        ],
+        [
+          2,
+          3,
+          1610,
+          2800
+        ]
+      ]
+    },
+    {
+      "number": 18,
+      "text_uthmani": "وَٱلصُّبْحِ إِذَا تَنَفَّسَ",
+      "text_uthmani_verse": "وَٱلصُّبْحِ إِذَا تَنَفَّسَ",
+      "translation_id": "dan demi subuh apabila telah menyinsing,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَٱلصُّبْحِ",
+          "audio_url": "wbw/081_018_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_018_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081018.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 1090,
+          "translation_id": "dan pagi/subuh",
+          "transliteration": "wal-ṣub'ḥi",
+          "tajweed": [
+            {
+              "text": "وَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "ل",
+              "tajweed_class": "laam_shamsiyah"
+            },
+            {
+              "text": "صُّ",
+              "tajweed_class": null
+            },
+            {
+              "text": "بْ",
+              "tajweed_class": "qalaqah"
+            },
+            {
+              "text": "حِ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "text_uthmani": "إِذَا",
+          "audio_url": "wbw/081_018_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_018_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081018.mp3",
+          "audio_from_ms": 1100,
+          "audio_to_ms": 1650,
+          "translation_id": "apabila",
+          "transliteration": "idhā"
+        },
+        {
+          "position": 3,
+          "text_uthmani": "تَنَفَّسَ",
+          "audio_url": "wbw/081_018_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_018_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081018.mp3",
+          "audio_from_ms": 1660,
+          "audio_to_ms": 3080,
+          "translation_id": "menyingsing/mulai terang",
+          "transliteration": "tanaffasa"
+        }
+      ],
+      "arti_chunks": [
+        "dan demi subuh",
+        "apabila telah menyinsing,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081018.mp3",
+      "audio_url_raw": "Alafasy/mp3/081018.mp3",
+      "audio_local_path": "/audio/alafasy/081018.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          1090
+        ],
+        [
+          1,
+          2,
+          1100,
+          1650
+        ],
+        [
+          2,
+          3,
+          1660,
+          3080
+        ]
+      ]
+    },
+    {
+      "number": 19,
+      "text_uthmani": "إِنَّهُۥ لَقَوْلُ رَسُولٍۢ كَرِيمٍۢ",
+      "text_uthmani_verse": "إِنَّهُۥ لَقَوْلُ رَسُولٍ كَرِيمٍ",
+      "translation_id": "sesungguhnya (Alquran) itu benar-benar firman (Allah yang dibawa oleh) utusan yang mulia (Jibril),",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "إِنَّهُۥ",
+          "audio_url": "wbw/081_019_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_019_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081019.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 1610,
+          "translation_id": "sesungguhnya ia",
+          "transliteration": "innahu",
+          "tajweed": [
+            {
+              "text": "إِ",
+              "tajweed_class": null
+            },
+            {
+              "text": "نّ",
+              "tajweed_class": "ghunnah"
+            },
+            {
+              "text": "َهُ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ۥ",
+              "tajweed_class": "madda_normal"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "text_uthmani": "لَقَوْلُ",
+          "audio_url": "wbw/081_019_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_019_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081019.mp3",
+          "audio_from_ms": 1620,
+          "audio_to_ms": 2410,
+          "translation_id": "benar-benar firman",
+          "transliteration": "laqawlu"
+        },
+        {
+          "position": 3,
+          "text_uthmani": "رَسُولٍۢ",
+          "audio_url": "wbw/081_019_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_019_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081019.mp3",
+          "audio_from_ms": 2420,
+          "audio_to_ms": 3980,
+          "translation_id": "utusan",
+          "transliteration": "rasūlin",
+          "tajweed": [
+            {
+              "text": "رَسُو",
+              "tajweed_class": null
+            },
+            {
+              "text": "لٍ",
+              "tajweed_class": "ikhafa"
+            },
+            {
+              "text": "ۢ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "text_uthmani": "كَرِيمٍۢ",
+          "audio_url": "wbw/081_019_004.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_019_004.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081019.mp3",
+          "audio_from_ms": 3990,
+          "audio_to_ms": 5560,
+          "translation_id": "mulia",
+          "transliteration": "karīmin",
+          "tajweed": [
+            {
+              "text": "ك",
+              "tajweed_class": "ikhafa"
+            },
+            {
+              "text": "َر",
+              "tajweed_class": null
+            },
+            {
+              "text": "ِي",
+              "tajweed_class": "madda_permissible"
+            },
+            {
+              "text": "مٍۢ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "sesungguhnya (Alquran) itu",
+        "benar-benar firman (Allah",
+        "yang dibawa oleh)",
+        "utusan yang mulia",
+        "(Jibril),"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081019.mp3",
+      "audio_url_raw": "Alafasy/mp3/081019.mp3",
+      "audio_local_path": "/audio/alafasy/081019.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          1610
+        ],
+        [
+          1,
+          2,
+          1620,
+          2410
+        ],
+        [
+          2,
+          3,
+          2420,
+          3980
+        ],
+        [
+          3,
+          4,
+          3990,
+          5560
+        ]
+      ]
+    },
+    {
+      "number": 20,
+      "text_uthmani": "ذِى قُوَّةٍ عِندَ ذِى ٱلْعَرْشِ مَكِينٍۢ",
+      "text_uthmani_verse": "ذِى قُوَّةٍ عِندَ ذِى ٱلْعَرْشِ مَكِينٍ",
+      "translation_id": "yang memiliki kekuatan, memiliki kedudukan tinggi di sisi (Allah) yang memiliki Arasy,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "ذِى",
+          "audio_url": "wbw/081_020_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_020_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081020.mp3",
+          "audio_from_ms": 60,
+          "audio_to_ms": 360,
+          "translation_id": "mempunyai",
+          "transliteration": "dhī"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "قُوَّةٍ",
+          "audio_url": "wbw/081_020_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_020_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081020.mp3",
+          "audio_from_ms": 370,
+          "audio_to_ms": 1410,
+          "translation_id": "kekuatan",
+          "transliteration": "quwwatin"
+        },
+        {
+          "position": 3,
+          "text_uthmani": "عِندَ",
+          "audio_url": "wbw/081_020_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_020_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081020.mp3",
+          "audio_from_ms": 1420,
+          "audio_to_ms": 2370,
+          "translation_id": "disisi",
+          "transliteration": "ʿinda",
+          "tajweed": [
+            {
+              "text": "عِ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ند",
+              "tajweed_class": "ikhafa"
+            },
+            {
+              "text": "َ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "text_uthmani": "ذِى",
+          "audio_url": "wbw/081_020_004.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_020_004.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081020.mp3",
+          "audio_from_ms": 2380,
+          "audio_to_ms": 2520,
+          "translation_id": "mempunyai",
+          "transliteration": "dhī"
+        },
+        {
+          "position": 5,
+          "text_uthmani": "ٱلْعَرْشِ",
+          "audio_url": "wbw/081_020_005.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_020_005.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081020.mp3",
+          "audio_from_ms": 2530,
+          "audio_to_ms": 3440,
+          "translation_id": "'Arsy'",
+          "transliteration": "l-ʿarshi",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لْعَرْشِ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "text_uthmani": "مَكِينٍۢ",
+          "audio_url": "wbw/081_020_006.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_020_006.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081020.mp3",
+          "audio_from_ms": 3450,
+          "audio_to_ms": 5060,
+          "translation_id": "kedudukan tinggi",
+          "transliteration": "makīnin",
+          "tajweed": [
+            {
+              "text": "مَك",
+              "tajweed_class": null
+            },
+            {
+              "text": "ِي",
+              "tajweed_class": "madda_permissible"
+            },
+            {
+              "text": "نٍۢ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "yang memiliki kekuatan,",
+        "memiliki kedudukan tinggi",
+        "di sisi (Allah)",
+        "yang memiliki Arasy,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081020.mp3",
+      "audio_url_raw": "Alafasy/mp3/081020.mp3",
+      "audio_local_path": "/audio/alafasy/081020.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          60,
+          360
+        ],
+        [
+          1,
+          2,
+          370,
+          1410
+        ],
+        [
+          2,
+          3,
+          1420,
+          2370
+        ],
+        [
+          3,
+          4,
+          2380,
+          2520
+        ],
+        [
+          4,
+          5,
+          2530,
+          3440
+        ],
+        [
+          5,
+          6,
+          3450,
+          5060
+        ]
+      ]
+    },
+    {
+      "number": 21,
+      "text_uthmani": "مُّطَاعٍۢ ثَمَّ أَمِينٍۢ",
+      "text_uthmani_verse": "مُّطَاعٍ ثَمَّ أَمِينٍ",
+      "translation_id": "yang di sana (di alam malaikat) ditaati dan dipercaya.",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "مُّطَاعٍۢ",
+          "audio_url": "wbw/081_021_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_021_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081021.mp3",
+          "audio_from_ms": 90,
+          "audio_to_ms": 1950,
+          "translation_id": "ditaati",
+          "transliteration": "muṭāʿin",
+          "tajweed": [
+            {
+              "text": "مُّطَا",
+              "tajweed_class": null
+            },
+            {
+              "text": "عٍ",
+              "tajweed_class": "ikhafa"
+            },
+            {
+              "text": "ۢ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ثَمَّ",
+          "audio_url": "wbw/081_021_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_021_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081021.mp3",
+          "audio_from_ms": 1960,
+          "audio_to_ms": 2770,
+          "translation_id": "kemudian",
+          "transliteration": "thamma",
+          "tajweed": [
+            {
+              "text": "ث",
+              "tajweed_class": "ikhafa"
+            },
+            {
+              "text": "َ",
+              "tajweed_class": null
+            },
+            {
+              "text": "مّ",
+              "tajweed_class": "ghunnah"
+            },
+            {
+              "text": "َ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "أَمِينٍۢ",
+          "audio_url": "wbw/081_021_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_021_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081021.mp3",
+          "audio_from_ms": 2780,
+          "audio_to_ms": 4480,
+          "translation_id": "dipercaya",
+          "transliteration": "amīnin",
+          "tajweed": [
+            {
+              "text": "أَم",
+              "tajweed_class": null
+            },
+            {
+              "text": "ِي",
+              "tajweed_class": "madda_permissible"
+            },
+            {
+              "text": "نٍۢ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "yang di sana",
+        "(di alam malaikat)",
+        "ditaati dan dipercaya."
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081021.mp3",
+      "audio_url_raw": "Alafasy/mp3/081021.mp3",
+      "audio_local_path": "/audio/alafasy/081021.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          90,
+          1950
+        ],
+        [
+          1,
+          2,
+          1960,
+          2770
+        ],
+        [
+          2,
+          3,
+          2780,
+          4480
+        ]
+      ]
+    },
+    {
+      "number": 22,
+      "text_uthmani": "وَمَا صَاحِبُكُم بِمَجْنُونٍۢ",
+      "text_uthmani_verse": "وَمَا صَاحِبُكُم بِمَجْنُونٍ",
+      "translation_id": "Dan temanmu (Muhammad) itu bukanlah orang gila.",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَمَا",
+          "audio_url": "wbw/081_022_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_022_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081022.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 550,
+          "translation_id": "dan tidak/bukanlah",
+          "transliteration": "wamā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "صَاحِبُكُم",
+          "audio_url": "wbw/081_022_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_022_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081022.mp3",
+          "audio_from_ms": 560,
+          "audio_to_ms": 2400,
+          "translation_id": "temanmu",
+          "transliteration": "ṣāḥibukum",
+          "tajweed": [
+            {
+              "text": "صَاحِبُك",
+              "tajweed_class": null
+            },
+            {
+              "text": "ُم",
+              "tajweed_class": "ikhafa_shafawi"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "بِمَجْنُونٍۢ",
+          "audio_url": "wbw/081_022_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_022_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081022.mp3",
+          "audio_from_ms": 2410,
+          "audio_to_ms": 4760,
+          "translation_id": "orang gila",
+          "transliteration": "bimajnūnin",
+          "tajweed": [
+            {
+              "text": "ب",
+              "tajweed_class": "ikhafa_shafawi"
+            },
+            {
+              "text": "ِمَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "جْ",
+              "tajweed_class": "qalaqah"
+            },
+            {
+              "text": "ن",
+              "tajweed_class": null
+            },
+            {
+              "text": "ُو",
+              "tajweed_class": "madda_permissible"
+            },
+            {
+              "text": "نٍۢ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "Dan temanmu (Muhammad)",
+        "itu bukanlah orang",
+        "gila."
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081022.mp3",
+      "audio_url_raw": "Alafasy/mp3/081022.mp3",
+      "audio_local_path": "/audio/alafasy/081022.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          550
+        ],
+        [
+          1,
+          2,
+          560,
+          2400
+        ],
+        [
+          2,
+          3,
+          2410,
+          4760
+        ]
+      ]
+    },
+    {
+      "number": 23,
+      "text_uthmani": "وَلَقَدْ رَءَاهُ بِٱلْأُفُقِ ٱلْمُبِينِ",
+      "text_uthmani_verse": "وَلَقَدْ رَءَاهُ بِٱلْأُفُقِ ٱلْمُبِينِ",
+      "translation_id": "Dan sungguh, dia (Muhammad) telah melihatnya (Jibril) di ufuk yang terang.",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَلَقَدْ",
+          "audio_url": "wbw/081_023_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_023_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081023.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 750,
+          "translation_id": "dan sesungguhnya",
+          "transliteration": "walaqad",
+          "tajweed": [
+            {
+              "text": "وَلَقَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "دْ",
+              "tajweed_class": "qalaqah"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "text_uthmani": "رَءَاهُ",
+          "audio_url": "wbw/081_023_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_023_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081023.mp3",
+          "audio_from_ms": 760,
+          "audio_to_ms": 1660,
+          "translation_id": "dia telah melihat",
+          "transliteration": "raāhu"
+        },
+        {
+          "position": 3,
+          "text_uthmani": "بِٱلْأُفُقِ",
+          "audio_url": "wbw/081_023_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_023_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081023.mp3",
+          "audio_from_ms": 1670,
+          "audio_to_ms": 2700,
+          "translation_id": "di tepi langit/di ufuk",
+          "transliteration": "bil-ufuqi",
+          "tajweed": [
+            {
+              "text": "بِ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لْأُفُقِ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "text_uthmani": "ٱلْمُبِينِ",
+          "audio_url": "wbw/081_023_004.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_023_004.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081023.mp3",
+          "audio_from_ms": 2710,
+          "audio_to_ms": 4890,
+          "translation_id": "nyata/terang",
+          "transliteration": "l-mubīni",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لْمُب",
+              "tajweed_class": null
+            },
+            {
+              "text": "ِي",
+              "tajweed_class": "madda_permissible"
+            },
+            {
+              "text": "نِ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "Dan sungguh,",
+        "dia (Muhammad) telah",
+        "melihatnya (Jibril) di",
+        "ufuk yang terang."
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081023.mp3",
+      "audio_url_raw": "Alafasy/mp3/081023.mp3",
+      "audio_local_path": "/audio/alafasy/081023.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          750
+        ],
+        [
+          1,
+          2,
+          760,
+          1660
+        ],
+        [
+          2,
+          3,
+          1670,
+          2700
+        ],
+        [
+          3,
+          4,
+          2710,
+          4890
+        ]
+      ]
+    },
+    {
+      "number": 24,
+      "text_uthmani": "وَمَا هُوَ عَلَى ٱلْغَيْبِ بِضَنِينٍۢ",
+      "text_uthmani_verse": "وَمَا هُوَ عَلَى ٱلْغَيْبِ بِضَنِينٍ",
+      "translation_id": "Dan Dia (Muhammad) bukanlah seorang yang kikir (enggan) untuk menerangkan yang gaib.",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَمَا",
+          "audio_url": "wbw/081_024_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_024_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081024.mp3",
+          "audio_from_ms": 80,
+          "audio_to_ms": 550,
+          "translation_id": "dan tidak",
+          "transliteration": "wamā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "هُوَ",
+          "audio_url": "wbw/081_024_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_024_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081024.mp3",
+          "audio_from_ms": 560,
+          "audio_to_ms": 940,
+          "translation_id": "dia",
+          "transliteration": "huwa"
+        },
+        {
+          "position": 3,
+          "text_uthmani": "عَلَى",
+          "audio_url": "wbw/081_024_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_024_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081024.mp3",
+          "audio_from_ms": 950,
+          "audio_to_ms": 1390,
+          "translation_id": "atas",
+          "transliteration": "ʿalā"
+        },
+        {
+          "position": 4,
+          "text_uthmani": "ٱلْغَيْبِ",
+          "audio_url": "wbw/081_024_004.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_024_004.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081024.mp3",
+          "audio_from_ms": 1400,
+          "audio_to_ms": 2270,
+          "translation_id": "gaib",
+          "transliteration": "l-ghaybi",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لْغَيْبِ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "text_uthmani": "بِضَنِينٍۢ",
+          "audio_url": "wbw/081_024_005.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_024_005.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081024.mp3",
+          "audio_from_ms": 2280,
+          "audio_to_ms": 4720,
+          "translation_id": "dengan kikir",
+          "transliteration": "biḍanīnin",
+          "tajweed": [
+            {
+              "text": "بِضَن",
+              "tajweed_class": null
+            },
+            {
+              "text": "ِي",
+              "tajweed_class": "madda_permissible"
+            },
+            {
+              "text": "نٍۢ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "Dan Dia (Muhammad)",
+        "bukanlah seorang yang",
+        "kikir (enggan) untuk",
+        "menerangkan yang gaib."
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081024.mp3",
+      "audio_url_raw": "Alafasy/mp3/081024.mp3",
+      "audio_local_path": "/audio/alafasy/081024.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          80,
+          550
+        ],
+        [
+          1,
+          2,
+          560,
+          940
+        ],
+        [
+          2,
+          3,
+          950,
+          1390
+        ],
+        [
+          3,
+          4,
+          1400,
+          2270
+        ],
+        [
+          4,
+          5,
+          2280,
+          4720
+        ]
+      ]
+    },
+    {
+      "number": 25,
+      "text_uthmani": "وَمَا هُوَ بِقَوْلِ شَيْطَـٰنٍۢ رَّجِيمٍۢ",
+      "text_uthmani_verse": "وَمَا هُوَ بِقَوْلِ شَيْطَـٰنٍ رَّجِيمٍ",
+      "translation_id": "Dan (Alquran) itu bukanlah perkataan setan yang terkutuk,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَمَا",
+          "audio_url": "wbw/081_025_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_025_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081025.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 560,
+          "translation_id": "dan tidak",
+          "transliteration": "wamā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "هُوَ",
+          "audio_url": "wbw/081_025_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_025_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081025.mp3",
+          "audio_from_ms": 570,
+          "audio_to_ms": 990,
+          "translation_id": "ia",
+          "transliteration": "huwa"
+        },
+        {
+          "position": 3,
+          "text_uthmani": "بِقَوْلِ",
+          "audio_url": "wbw/081_025_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_025_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081025.mp3",
+          "audio_from_ms": 1000,
+          "audio_to_ms": 1750,
+          "translation_id": "perkataan",
+          "transliteration": "biqawli"
+        },
+        {
+          "position": 4,
+          "text_uthmani": "شَيْطَـٰنٍۢ",
+          "audio_url": "wbw/081_025_004.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_025_004.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081025.mp3",
+          "audio_from_ms": 1760,
+          "audio_to_ms": 2900,
+          "translation_id": "syaitan",
+          "transliteration": "shayṭānin",
+          "tajweed": [
+            {
+              "text": "شَيْطَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ـٰ",
+              "tajweed_class": "madda_normal"
+            },
+            {
+              "text": "نٍ",
+              "tajweed_class": "idgham_wo_ghunnah"
+            },
+            {
+              "text": "ۢ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "text_uthmani": "رَّجِيمٍۢ",
+          "audio_url": "wbw/081_025_005.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_025_005.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081025.mp3",
+          "audio_from_ms": 2910,
+          "audio_to_ms": 3720,
+          "translation_id": "terkutuk",
+          "transliteration": "rajīmin",
+          "tajweed": [
+            {
+              "text": "ر",
+              "tajweed_class": "idgham_wo_ghunnah"
+            },
+            {
+              "text": "َّج",
+              "tajweed_class": null
+            },
+            {
+              "text": "ِي",
+              "tajweed_class": "madda_permissible"
+            },
+            {
+              "text": "مٍۢ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "Dan (Alquran) itu",
+        "bukanlah perkataan setan",
+        "yang terkutuk,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081025.mp3",
+      "audio_url_raw": "Alafasy/mp3/081025.mp3",
+      "audio_local_path": "/audio/alafasy/081025.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          560
+        ],
+        [
+          1,
+          2,
+          570,
+          990
+        ],
+        [
+          2,
+          3,
+          1000,
+          1750
+        ],
+        [
+          3,
+          4,
+          1760,
+          2900
+        ],
+        [
+          4,
+          5,
+          2910,
+          3720
+        ]
+      ]
+    },
+    {
+      "number": 26,
+      "text_uthmani": "فَأَيْنَ تَذْهَبُونَ",
+      "text_uthmani_verse": "فَأَيْنَ تَذْهَبُونَ",
+      "translation_id": "maka ke manakah kamu akan pergi?",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "فَأَيْنَ",
+          "audio_url": "wbw/081_026_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_026_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081026.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 730,
+          "translation_id": "maka kemana",
+          "transliteration": "fa-ayna"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "تَذْهَبُونَ",
+          "audio_url": "wbw/081_026_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_026_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081026.mp3",
+          "audio_from_ms": 740,
+          "audio_to_ms": 2760,
+          "translation_id": "kamu pergi",
+          "transliteration": "tadhhabūna",
+          "tajweed": [
+            {
+              "text": "تَذْهَب",
+              "tajweed_class": null
+            },
+            {
+              "text": "ُو",
+              "tajweed_class": "madda_permissible"
+            },
+            {
+              "text": "نَ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "maka ke manakah",
+        "kamu akan pergi?"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081026.mp3",
+      "audio_url_raw": "Alafasy/mp3/081026.mp3",
+      "audio_local_path": "/audio/alafasy/081026.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          730
+        ],
+        [
+          1,
+          2,
+          740,
+          2760
+        ]
+      ]
+    },
+    {
+      "number": 27,
+      "text_uthmani": "إِنْ هُوَ إِلَّا ذِكْرٌۭ لِّلْعَـٰلَمِينَ",
+      "text_uthmani_verse": "إِنْ هُوَ إِلَّا ذِكْرٌ لِّلْعَـٰلَمِينَ",
+      "translation_id": "(Alquran) itu tidak lain adalah peringatan bagi seluruh alam,",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "إِنْ",
+          "audio_url": "wbw/081_027_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_027_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081027.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 410,
+          "translation_id": "sesungguhnya",
+          "transliteration": "in"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "هُوَ",
+          "audio_url": "wbw/081_027_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_027_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081027.mp3",
+          "audio_from_ms": 420,
+          "audio_to_ms": 850,
+          "translation_id": "ia",
+          "transliteration": "huwa"
+        },
+        {
+          "position": 3,
+          "text_uthmani": "إِلَّا",
+          "audio_url": "wbw/081_027_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_027_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081027.mp3",
+          "audio_from_ms": 860,
+          "audio_to_ms": 1620,
+          "translation_id": "kecuali",
+          "transliteration": "illā"
+        },
+        {
+          "position": 4,
+          "text_uthmani": "ذِكْرٌۭ",
+          "audio_url": "wbw/081_027_004.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_027_004.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081027.mp3",
+          "audio_from_ms": 1630,
+          "audio_to_ms": 2320,
+          "translation_id": "peringatan",
+          "transliteration": "dhik'run",
+          "tajweed": [
+            {
+              "text": "ذِكْ",
+              "tajweed_class": null
+            },
+            {
+              "text": "رٌ",
+              "tajweed_class": "idgham_wo_ghunnah"
+            },
+            {
+              "text": "ۭ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "text_uthmani": "لِّلْعَـٰلَمِينَ",
+          "audio_url": "wbw/081_027_005.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_027_005.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081027.mp3",
+          "audio_from_ms": 2330,
+          "audio_to_ms": 4930,
+          "translation_id": "bagi semesta alam",
+          "transliteration": "lil'ʿālamīna",
+          "tajweed": [
+            {
+              "text": "ل",
+              "tajweed_class": "idgham_wo_ghunnah"
+            },
+            {
+              "text": "ِّلْعَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ـٰ",
+              "tajweed_class": "madda_normal"
+            },
+            {
+              "text": "لَم",
+              "tajweed_class": null
+            },
+            {
+              "text": "ِي",
+              "tajweed_class": "madda_permissible"
+            },
+            {
+              "text": "نَ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "(Alquran) itu tidak",
+        "lain adalah peringatan",
+        "bagi seluruh alam,"
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081027.mp3",
+      "audio_url_raw": "Alafasy/mp3/081027.mp3",
+      "audio_local_path": "/audio/alafasy/081027.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          410
+        ],
+        [
+          1,
+          2,
+          420,
+          850
+        ],
+        [
+          2,
+          3,
+          860,
+          1620
+        ],
+        [
+          3,
+          4,
+          1630,
+          2320
+        ],
+        [
+          4,
+          5,
+          2330,
+          4930
+        ]
+      ]
+    },
+    {
+      "number": 28,
+      "text_uthmani": "لِمَن شَآءَ مِنكُمْ أَن يَسْتَقِيمَ",
+      "text_uthmani_verse": "لِمَن شَآءَ مِنكُمْ أَن يَسْتَقِيمَ",
+      "translation_id": "(yaitu) bagi siapa di antara kamu yang menghendaki menempuh jalan yang lurus.",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "لِمَن",
+          "audio_url": "wbw/081_028_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_028_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081028.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 1450,
+          "translation_id": "bagi siapa",
+          "transliteration": "liman",
+          "tajweed": [
+            {
+              "text": "لِمَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ن",
+              "tajweed_class": "ikhafa"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "text_uthmani": "شَآءَ",
+          "audio_url": "wbw/081_028_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_028_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081028.mp3",
+          "audio_from_ms": 1460,
+          "audio_to_ms": 3090,
+          "translation_id": "menghendaki",
+          "transliteration": "shāa",
+          "tajweed": [
+            {
+              "text": "ش",
+              "tajweed_class": "ikhafa"
+            },
+            {
+              "text": "َآ",
+              "tajweed_class": "madda_obligatory"
+            },
+            {
+              "text": "ءَ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "مِنكُمْ",
+          "audio_url": "wbw/081_028_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_028_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081028.mp3",
+          "audio_from_ms": 3100,
+          "audio_to_ms": 4300,
+          "translation_id": "diantara kamu",
+          "transliteration": "minkum",
+          "tajweed": [
+            {
+              "text": "مِ",
+              "tajweed_class": null
+            },
+            {
+              "text": "نك",
+              "tajweed_class": "ikhafa"
+            },
+            {
+              "text": "ُمْ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "text_uthmani": "أَن",
+          "audio_url": "wbw/081_028_004.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_028_004.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081028.mp3",
+          "audio_from_ms": 4310,
+          "audio_to_ms": 5390,
+          "translation_id": "untuk",
+          "transliteration": "an",
+          "tajweed": [
+            {
+              "text": "أ",
+              "tajweed_class": null
+            },
+            {
+              "text": "َن",
+              "tajweed_class": "idgham_ghunnah"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "text_uthmani": "يَسْتَقِيمَ",
+          "audio_url": "wbw/081_028_005.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_028_005.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081028.mp3",
+          "audio_from_ms": 5400,
+          "audio_to_ms": 7710,
+          "translation_id": "menempuh jalan yang lurus",
+          "transliteration": "yastaqīma",
+          "tajweed": [
+            {
+              "text": "ي",
+              "tajweed_class": "idgham_ghunnah"
+            },
+            {
+              "text": "َسْتَق",
+              "tajweed_class": null
+            },
+            {
+              "text": "ِي",
+              "tajweed_class": "madda_permissible"
+            },
+            {
+              "text": "مَ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "(yaitu) bagi siapa",
+        "di antara kamu",
+        "yang menghendaki menempuh",
+        "jalan yang lurus."
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081028.mp3",
+      "audio_url_raw": "Alafasy/mp3/081028.mp3",
+      "audio_local_path": "/audio/alafasy/081028.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          1450
+        ],
+        [
+          1,
+          2,
+          1460,
+          3090
+        ],
+        [
+          2,
+          3,
+          3100,
+          4300
+        ],
+        [
+          3,
+          4,
+          4310,
+          5390
+        ],
+        [
+          4,
+          5,
+          5400,
+          7710
+        ]
+      ]
+    },
+    {
+      "number": 29,
+      "text_uthmani": "وَمَا تَشَآءُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُ رَبُّ ٱلْعَـٰلَمِينَ",
+      "text_uthmani_verse": "وَمَا تَشَآءُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُ رَبُّ ٱلْعَـٰلَمِينَ",
+      "translation_id": "Dan kamu tidak dapat menghendaki (menempuh jalan itu) kecuali apabila dikehendaki Allah, Tuhan seluruh alam.",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 586,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَمَا",
+          "audio_url": "wbw/081_029_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_029_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081029.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 580,
+          "translation_id": "dan tidak",
+          "transliteration": "wamā"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "تَشَآءُونَ",
+          "audio_url": "wbw/081_029_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_029_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081029.mp3",
+          "audio_from_ms": 590,
+          "audio_to_ms": 3070,
+          "translation_id": "kamu menghendaki",
+          "transliteration": "tashāūna",
+          "tajweed": [
+            {
+              "text": "تَش",
+              "tajweed_class": null
+            },
+            {
+              "text": "َآ",
+              "tajweed_class": "madda_obligatory"
+            },
+            {
+              "text": "ءُونَ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "إِلَّآ",
+          "audio_url": "wbw/081_029_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_029_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081029.mp3",
+          "audio_from_ms": 3080,
+          "audio_to_ms": 4530,
+          "translation_id": "kecuali",
+          "transliteration": "illā",
+          "tajweed": [
+            {
+              "text": "إِلّ",
+              "tajweed_class": null
+            },
+            {
+              "text": "َآ",
+              "tajweed_class": "madda_obligatory"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "text_uthmani": "أَن",
+          "audio_url": "wbw/081_029_004.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_029_004.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081029.mp3",
+          "audio_from_ms": 4540,
+          "audio_to_ms": 5250,
+          "translation_id": "bahwa",
+          "transliteration": "an",
+          "tajweed": [
+            {
+              "text": "أ",
+              "tajweed_class": null
+            },
+            {
+              "text": "َن",
+              "tajweed_class": "idgham_ghunnah"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "text_uthmani": "يَشَآءَ",
+          "audio_url": "wbw/081_029_005.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_029_005.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081029.mp3",
+          "audio_from_ms": 5260,
+          "audio_to_ms": 6930,
+          "translation_id": "menghendaki",
+          "transliteration": "yashāa",
+          "tajweed": [
+            {
+              "text": "ي",
+              "tajweed_class": "idgham_ghunnah"
+            },
+            {
+              "text": "َش",
+              "tajweed_class": null
+            },
+            {
+              "text": "َآ",
+              "tajweed_class": "madda_obligatory"
+            },
+            {
+              "text": "ءَ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "text_uthmani": "ٱللَّهُ",
+          "audio_url": "wbw/081_029_006.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_029_006.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081029.mp3",
+          "audio_from_ms": 6940,
+          "audio_to_ms": 7290,
+          "translation_id": "Allah",
+          "transliteration": "l-lahu",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "للَّهُ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 7,
+          "text_uthmani": "رَبُّ",
+          "audio_url": "wbw/081_029_007.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_029_007.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081029.mp3",
+          "audio_from_ms": 7300,
+          "audio_to_ms": 8730,
+          "translation_id": "Tuhan/Pemelihara",
+          "transliteration": "rabbu"
+        },
+        {
+          "position": 8,
+          "text_uthmani": "ٱلْعَـٰلَمِينَ",
+          "audio_url": "wbw/081_029_008.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/081_029_008.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/081029.mp3",
+          "audio_from_ms": 8740,
+          "audio_to_ms": 12190,
+          "translation_id": "semesta alam",
+          "transliteration": "l-ʿālamīna",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لْعَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ـٰ",
+              "tajweed_class": "madda_normal"
+            },
+            {
+              "text": "لَم",
+              "tajweed_class": null
+            },
+            {
+              "text": "ِي",
+              "tajweed_class": "madda_permissible"
+            },
+            {
+              "text": "نَ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "Dan kamu tidak",
+        "dapat menghendaki (menempuh",
+        "jalan itu) kecuali",
+        "apabila dikehendaki Allah,",
+        "Tuhan seluruh alam."
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/081029.mp3",
+      "audio_url_raw": "Alafasy/mp3/081029.mp3",
+      "audio_local_path": "/audio/alafasy/081029.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          580
+        ],
+        [
+          1,
+          2,
+          590,
+          3070
+        ],
+        [
+          2,
+          3,
+          3080,
+          4530
+        ],
+        [
+          3,
+          4,
+          4540,
+          5250
+        ],
+        [
+          4,
+          5,
+          5260,
+          6930
+        ],
+        [
+          5,
+          6,
+          6940,
+          7290
+        ],
+        [
+          6,
+          7,
+          7300,
+          8730
+        ],
+        [
+          7,
+          8,
+          8740,
+          12190
+        ]
+      ]
+    }
+  ]
+}

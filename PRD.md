@@ -1,0 +1,630 @@
+# PRD Murojaah — v0.1
+
+> **Status dokumen:** v0.1, 2026-12-05
+> **Produk:** Murojaah — game susun kata Al-Quran untuk anak (Gen Alpha)
+> **Referensi:** Artimaedu Qur'an Play — https://quran.artimaedu.web.id/
+> **Prinsip utama (instruksi user, 2026-12-05):** semua fitur referensi harus sama persis, jangan ada yang dibuang.
+> **Aturan penulisan dokumen ini:** angka, harga, dan aturan yang tertulis di sini hanya yang terverifikasi dari studi browser referensi (2026-12-05, 00:37–00:44 WIB) atau dari pekerjaan yang sudah selesai di proyek ini. Yang belum diketahui ditulis eksplisit sebagai "belum diketahui / keputusan terbuka", bukan ditebak.
+
+---
+
+## 1. Ringkasan & tujuan
+
+### 1.1. Apa itu Murojaah
+
+Murojaah adalah aplikasi web belajar menghafal Al-Quran dengan cara bermain. Anak mengetuk kata-kata ayat secara berurutan (mode Susun Ayat) atau menyusun potongan terjemahan (mode Susun Arti), mengumpulkan combo, poin, bintang, dan nyawa, dengan pendamping bot yang bisa dikustomisasi.
+
+### 1.2. Tujuan v0.1
+
+Membangun ulang **seluruh fitur** Artimaedu Qur'an Play sebagai produk sendiri bernama **Murojaah**, dengan data Quran, audio, dan font yang disimpan lokal (CDN sendiri), dimulai dari Juz 30 yang gratis, dengan fondasi teknis yang memungkinkan:
+
+- Semua juz terbuka dimainkan di mode pengembangan (D39); mekanisme unlock token donasi diputuskan setelah aplikasi jadi,
+- aplikasi mobile belakangan memakai API yang sama,
+- distribusi Android / Windows / Linux / macOS belakangan.
+
+### 1.3. Yang bukan tujuan v0.1
+
+- Bukan aplikasi mobile (deferred — lihat §3.3).
+- Bukan konten di luar Juz 30 + Iqro' untuk konten gratis di referensi (Juz 1–29 berbayar di referensi; di Murojaah semua juz terbuka di mode pengembangan, lihat D39).
+- Bukan meniru bug referensi — lihat §8.
+
+---
+
+## 2. Keputusan yang sudah dikunci
+
+| # | Keputusan | Nilai | Tanggal | Keterangan |
+| --- | --- | --- | --- | --- |
+| D1 | Nama produk | **Murojaah** (bukan "Murojaah Play") | 2026-12-05 00:49 WIB | User mengonfirmasi dua kali |
+| D2 | Backend | **NodeJS + Nuxt fullstack** (satu repo, `pages/` = frontend, `server/api/` = backend Nitro) | 2026-12-05 00:52 WIB | Menggantikan proposal awal Flutter + Laravel |
+| D3 | Frontend | **Vue 3 + Nuxt UI v4 + Tailwind v4** | 2026-12-05 01:26 WIB | Pola yang sama dengan LayarMasjid |
+| D4 | Database | **SQLite + Drizzle ORM + better-sqlite3, mode WAL (MVP)** | 2026-12-05 00:54 WIB | Pindah ke PostgreSQL nanti hanya ganti driver, bukan remodel (skema Drizzle) |
+| D5 | Sumber teks Arab | **Tanzil Project, tipe `uthmani`** | 2026-12-05 00:55 WIB | Jangan scrape Artimaedu |
+| D6 | Sumber kata / terjemahan / audio | **Quran.com API v4** (gratis, tanpa auth) | 2026-12-05 00:55 WIB | Diunduh sekali saat seed, disimpan lokal; gameplay tidak memanggil API online |
+| D7 | Terjemahan per ayat | **Kemenag — Quran.com translation ID 33** ("Indonesian Islamic Affairs Ministry") | 2026-12-05 | Terverifikasi dari daftar resource API |
+| D8 | Audio per ayat | **Mishary Rashid Alafasy saja** (Quran.com reciter 7), 128 kbps | 2026-12-05 | Sama seperti referensi |
+| D9 | Audio per kata | **Potongan audio ayat Alafasy via `segments`** (`audio_from_ms` / `audio_to_ms`) — BUKAN file `wbw/` | 2026-12-05 01:18 WIB | File `wbw/` Quran.com adalah reciter word-by-word lain, bukan Alafasy; suaranya beda dengan audio ayat |
+| D10 | Font tampilan Arab | **KFGQPC Uthmanic Script Hafs**, disimpan lokal di `public/fonts/` | 2026-12-05 | Font hanya untuk tampilan, bukan sumber teks |
+| D11 | Aset lokal / CDN sendiri | Audio, teks, dan font diunduh ke folder terpisah di proyek | 2026-12-05 01:24 WIB | Supaya Murojaah bisa menyediakan CDN sendiri nanti |
+| D12 | Penyimpanan data seed | **JSON per surah** sebagai source of truth, di `server/data/quran/01/` … `30/` (satu folder per juz) | 2026-12-05 00:58 WIB | Revisi = edit satu file JSON surah, lalu re-seed; aplikasi jalan membaca SQLite, bukan JSON |
+| D13 | Data Juz 30 selesai | 37 surah, 564 ayat, 2308 kata — validator 0 error | 2026-12-05 01:15 WIB | Lihat §6 |
+| D14 | Revisi audio per kata selesai | 2308/2308 kata punya timing Alafasy, 0 string `wbw` di JSON | 2026-12-05 01:20 WIB | Lihat §6 |
+| D15 | Aset lokal Juz 30 selesai | 564 MP3 (53 MB), font WOFF2 + TTF | 2026-12-05 01:31 WIB | Lihat §6 |
+| D16 | Scaffold Nuxt selesai | Dev server HTTP 200, Hub 37 surah tampil | 2026-12-05 01:33 WIB | Lihat §7 |
+| D17 | Data Juz 1–29 selesai (seed) | 77 surah, 5672 ayat, 75121 kata — validator 0 error | 2026-12-05 | Lihat §6; audio Juz 1–29 sedang diunduh di PC |
+| D18 | Audio per kata kembali ke wbw | **File `wbw/` Quran.com per kata** (`audio_url` relatif + `audio_url_full` CDN), potongan segmen Alafasy tetap sebagai fallback untuk kata yang file wbw-nya 404 (ditandai `wbw_missing: true`) | 2026-12-05 | Membalikkan D9 (dan D14): potongan segmen tetap terasa aneh di tengah ayat; timer slice tetap ada sebagai fallback. Juz 30: 2288/2308 kata ber-audio wbw, 20 kata 404 |
+| D19 | Skor 10 flat per kata | **10 poin FLAT per kata/frasa benar, tanpa bonus combo.** Combo tetap dihitung untuk statistik (combo maks di layar hasil), hanya tidak menambah poin. An-Nas sempurna = 200 poin di Murojaah (20 kata × 10), bukan 374 seperti di referensi | 2026-12-05 07:06 WIB | Keputusan user; selisih dari referensi disadari, bukan bug |
+| D20 | Api ayat sempurna + nyawa per ayat sempurna | **Api 🔥 = total ayat sempurna dalam sesi (mulai 0, tidak reset). Nyawa +1 per ayat sempurna, maksimal 5.** Ayat sempurna = selesai tanpa satu pun ketukan salah; ayat dengan kesalahan tidak menambah api dan tidak me-reset api. Berlaku di Susun Ayat dan Susun Arti | 2026-12-05 07:09 WIB | Keputusan user |
+| D21 | Warna tajwid di arena | **Kata yang sudah terpasang di papan dan chip jawaban menampilkan warna tajwid per huruf/segmen** (Susun Ayat + Susun Arti). Sumber: Quran.com API v4 `quran/verses/uthmani_tajweed`, dipetakan ke tiap kata saat build (`scripts/tajweedmapping.mjs`, `scripts/addtajweedtoquran.mjs`), disimpan per kata sebagai `tajweed: [{text, tajweed_class}]` bila ada ≥1 segmen berwarna. **Tombol toggle "Tajwid" di header arena, default MENYALA; saat dimatikan semua kata kembali polos putih.** **Kata ghost (belum dimainkan) tetap ghost transparan, tidak diwarnai.** Warna mengikuti palet klasik Quran.com, biru gelapnya diterangkan supaya terbaca di arena gelap (tabel lengkap di `server/data/quran/README.md`). Cakupan: 77424/77429 kata terpetakan (99,99%), 49790 berwarna (64,3%), 5 kata fallback polos (varian upstream) | 2026-12-05 07:19 WIB | Keputusan user; tidak mengubah logika game, skor, api, nyawa, animasi, atau perilaku chip |
+| D22 | Banner nama surah di papan Mushaf dihapus | **Strip hijau `.arena-board-banner` di atas papan Mushaf (nomor + nama Latin surah di kiri, nama Arab di kanan) DIHAPUS di arena Susun Ayat dan Susun Arti; papan langsung dimulai dari basmalah / kata ayat pertama.** Nama surah tetap tampil di judul header arena ("Ash-Shams · Surat 91"). Banner yang sama di halaman Uji Hafalan (`/tahfiz/`) TIDAK dihapus (bukan arena). Class CSS `.arena-board-banner` dipertahankan karena masih dipakai Tahfiz | 2026-12-05 08:48 WIB | Keputusan user (dari screenshot) |
+| D23 | Semua bar alert feedback di arena dihapus (revisi) | **Seluruh bar notifikasi feedback di arena Susun Ayat dan Susun Arti DIHAPUS** — "Benar, lanjutkan" (D23 awal), bar hijau "Ayat selesai — Lanjut ke ayat berikutnya", "Kata belum tepat" / "Frasa belum tepat", dan "Bantuan mengisi kata/frasa berikutnya". Komponen UAlert feedback beserta state `feedbackMessage` / `feedbackMessageTone` dan semua assignment-nya dihapus dari kedua arena (tidak ada kode mati tersisa). **Sinyal jawaban salah kini hanya goyang merah kotak emas** (kotak target goyang 0,5 detik + merah 2 detik). Nyawa tetap berkurang saat salah, combo tetap di-reset, Bantuan tetap menaruh kata, transisi antar ayat tetap 1,5 detik tanpa notifikasi. Yang TIDAK dihapus: layar gagal/selesai sesi, dan UAlert status muat ("Surah gagal dimuat") + pemberitahuan mode | 2026-12-05 08:55 WIB | Keputusan user ("semua alert hapus deh"); menggantikan D23 awal dan catatan "Ayat selesai" |
+| D24 | Animasi skor "+10" hijau terbang | **Tiap ketukan benar menampilkan teks "+10" hijau (teks saja, tanpa kotak) yang terbang dari slot kata/frasa yang baru terpasang menuju chip skor ★ di header** (~500ms ease-out, pola FLIP yang sama seperti animasi terbang kata; tiap ketukan membuat clone sendiri). Chip skor berdenyut kecil saat teks tiba. Bantuan yang menaruh kata TIDAK memicu animasi ini (skor +10-nya tetap masuk). Berlaku di Susun Ayat (dari slot emas) dan Susun Arti (dari slot frasa kosong pertama, atau badge "Ayat N" bila tidak ada slot) | 2026-12-05 08:51 WIB | Keputusan user; skor tetap +10 flat (D19), animasi tidak mengubah logika skor |
+| D25 | Animasi api 🔥 terbang ke chip 🔥 | **Saat satu ayat selesai sempurna (tanpa ketukan salah, momen `perfectFireCount` naik), ikon 🔥 (teks saja, tanpa kotak) terbang dari badge nomor ayat "Ayat N" di translation bar menuju chip 🔥 ayat sempurna di header** (~500ms ease-out, pola FLIP yang sama). Chip 🔥 berdenyut kecil saat ikon tiba. Bila badge "Ayat N" sedang tidak tampil (tombol Arti dimatikan sehingga translation bar hilang), titik awal memakai kata terakhir ayat itu di papan (Susun Ayat) atau span ayat berjalan (Susun Arti). Ayat yang tidak sempurna: tidak ada animasi api | 2026-12-05 08:54 WIB | Keputusan user (tujuan dipilih: "Ke chip 🔥 ayat sempurna"); api, nyawa, dan logika game tidak berubah (D20) |
+| D26 | Judul header arena rata kiri | **Judul header arena (nama surah "Ash-Shams · Surat 91" + subjudul mode/level "Susun Ayat · Level 2") RATA KIRI di arena Susun Ayat dan Susun Arti** (sebelumnya rata tengah). Tombol tutup × tetap di kiri, tombol aksi (Qari/Arti/Tajwid/speaker) tetap di kanan; hanya perataan blok teks judul yang berubah | 2026-12-05 09:08 WIB | Keputusan user |
+| D27 | Layout mobile arena opsi 1, rapat satu baris | **Di bawah 640px, header arena tetap satu baris dengan tombol aksi IKON SAJA** (label Qari/Arti/Tajwid/Dengarkan disembunyikan — class `hidden sm:inline` di template plus aturan CSS `@media (max-width: 639px)` yang menyembunyikan span label; padding tombol 6px, gap header 8px, tinggi sentuh tetap 44px). **Judul truncate satu baris dengan ellipsis** bila tidak muat; subjudul tetap rata kiri. **Kotak "Panduan Awal" vertikal** (teks di atas, tombol "Lewati panduan" / "Lanjut" di bawah berbagi lebar). **Baris stats satu baris tanpa overflow** (hati dan ikon skor/api mengecil di bawah 640px, progress `min-width: 0` sehingga bisa menyusut). Translation bar dan baris instruksi menyesuaikan (teks bisa menyusut). Semua perubahan hanya di bawah 640px; tampilan desktop tidak berubah | 2026-12-05 09:12 WIB | Keputusan user (opsi 1 dari dua saran: "Rapat satu baris, tombol jadi ikon saja"); tampilan mobile sebelumnya rusak di ~360px (judul patah baris, panduan jadi kolom sempit) |
+| D28 | Tombol Bantuan icon-only + badge sisa | **Tombol "Bantuan (N)" di arena Susun Ayat dan Susun Arti diubah menjadi IKON SAJA** (ikon lampu, tanpa teks "Bantuan"), dengan **badge bulat kecil di sudut kanan atas tombol yang menampilkan sisa Bantuan** (angka; putih dengan border gelap di atas tombol kuning). Perilaku tetap: klik memakai satu Bantuan (+10, menaruh kata/frasa berikutnya), badge berkurang mengikuti sisa (3 → 2 → 1 → 0), sisa 0 tombol nonaktif seperti sebelumnya, tinggi sentuh tetap 44px, warna kuning tetap. Aksesibilitas: `aria-label` "Bantuan, sisa N". Berlaku di semua ukuran layar, bukan hanya mobile | 2026-12-05 09:14 WIB | Keputusan user |
+| D29 | Header arena auto-hide saat scroll | **HANYA bar header (`.arena-header-bar`: tombol × + judul + tombol aksi Qari/Arti/Tajwid/speaker) yang otomatis HIDE saat papan Mushaf di-scroll ke atas (konten naik) melewati ambang 10px, dan MUNCUL lagi saat di-scroll ke bawah sedikit saja; di posisi paling atas (`scrollTop` 0) header SELALU tampil. Baris stats (`.arena-stats-row`: hati, progress bar, chip ★ skor, chip 🔥) SELALU tampil, tidak pernah ikut hide.** Hide memakai collapse halus pada bar header (transisi `max-height` + `opacity` ~250ms), bukan hilang instan; stats row naik dengan halus ke posisi header. Area bawah (translation bar + instruksi/Bantuan) tetap terlihat, kotak panduan (di dalam `.arena-middle`) tidak ikut hide. **Auto-scroll programatik ke kata/ayat target TIDAK membuat header berkedip**: tiap `scrollIntoView` mengatur jendela abaikan 700ms (`PROGRAMMATIC_SCROLL_IGNORE_DURATION_MILLISECONDS`) yang dilewati handler scroll, dan posisi `scrollTop` terakhir tetap diperbarui selama jendela itu. **Hanya berlaku di tampilan mobile (di bawah 640px); di desktop header selalu tampil** — handler scroll mengabaikan hide di lebar 640px ke atas (`MOBILE_VIEWPORT_MAXIMUM_WIDTH_PIXELS`), listener resize membersihkan class hide saat viewport membesar, dan aturan CSS `@media (min-width: 640px)` memaksa header tampil walau class hide masih menempel. Berlaku di Susun Ayat dan Susun Arti | 2026-12-05 09:16 WIB | Keputusan user (revisi 09:22–09:23 WIB: hanya bar header yang hide, stats row selalu tampil; hanya mobile) |
+| D30 | Panduan Awal otomatis hilang setelah 1 ayat selesai | **Kotak "Panduan Awal: Langkah 1 dari 3" otomatis HILANG begitu ayat pertama sesi selesai (tanpa perlu menekan "Lewati panduan" atau "Lanjut"); bila sudah ditutup manual sebelumnya, tetap tertutup. Saat panduan hilang otomatis, papan langsung di-scroll ke kata/ayat target lewat jalur yang sama seperti penutupan manual (penjaga auto-scroll: scroll hanya jalan setelah panduan tidak tampil). Sesi baru (surah baru) menampilkan panduan lagi seperti sebelumnya.** Langkah panduan (1–3), tombol "Lewati panduan"/"Lanjut", dan seluruh logika game tidak berubah. Berlaku di Susun Ayat dan Susun Arti | 2026-12-05 09:22 WIB | Keputusan user |
+| D31 | Teks chip jawaban dibesarkan, ukuran tombol tetap | **Teks Arab di chip jawaban Susun Ayat dibesarkan dari 24px (`text-2xl`) menjadi 30px (1,25x), supaya teks hampir menyentuh tepi atas-bawah chip ("mepet"). Ukuran tombol TIDAK berubah** (padding chip 5px 6px, min-height 44px, lebar chip, gap grid tetap) — caranya: `line-height` teks chip diturunkan dari 2,2 menjadi 1,76 (tinggi tinta KFGQPC), sehingga kotak baris tetap 52,8px (24 × 2,2 = 30 × 1,76) dan tinggi tombol sama persis. Class baru `.arena-word-chip-text` (di `main.css`); teks animasi terbang (`.arena-chip-fly-clone`) ikut dibesarkan ke 30px supaya sama. **Chip frasa Indonesia di Susun Arti TIDAK diubah** (tetap `text-lg`): frasa multi-kata berbahasa Latin yang membungkus dua baris akan overflow bila dibesarkan di tombol yang sama besar. Ellipsis hanya pengaman terakhir untuk kata Arab yang sangat panjang. Berlaku di Susun Ayat saja (teks chip + clone terbang); chip frasa Indonesia Susun Arti tidak berubah | 2026-12-05 09:25 WIB | Keputusan user |
+| D32 | Panel atas rounded bawah, panel bawah rounded atas | **Area ATAS arena (`.arena-top`: baris header judul + baris stats hati/progres/skor) diberi background permukaan gelap `#182230` (warna yang sama dengan kotak panduan) dengan sudut melengkung HANYA DI BAWAH (`border-radius: 0 0 16px 16px`, sudut atas tetap siku); area BAWAH arena (`.arena-bottom`: translation bar + baris instruksi/Bantuan + grid chip jawaban) diberi background yang sama dengan sudut melengkung HANYA DI ATAS (`border-radius: 16px 16px 0 0`, sudut bawah tetap siku).** Panel atas dan bawah masing-masing mendapat padding dalam 12px horizontal supaya isi tidak menempel ke tepi panel; area tengah (`.arena-middle`, papan Mushaf) tetap tanpa background dan tetap scroll di antara kedua panel. Berlaku di Susun Ayat dan Susun Arti (hanya CSS di `main.css`, tanpa perubahan template). Header auto-hide (D29), panduan, dan perilaku chip tidak berubah | 2026-12-05 09:28 WIB | Keputusan user (dari screenshot) |
+| D33 | Panel arena diperlebar di layar desktop (revisi: bukan full width) | **KHUSUS di layar lebar/desktop (dari lebar 1024px ke atas), panel atas (`.arena-top`) dan panel bawah (`.arena-bottom`) DIPERLEBAR ke lebar 1280px, rata tengah, BUKAN full width** — shell arena (`main` di `arena.vue`) melebar dari 1040px ke 1280px (`lg:max-w-[1280px]`), panel mengisi lebar shell itu, dan padding horizontal shell menjaga jarak aman dari tepi layar. **Isi di dalam panel TIDAK ikut meregang**: padding kiri-kanan panel membesar mengikuti lebar panel (`max(16px, calc((100% - 1040px) / 2 + 16px))`) sehingga header, stats, translation bar, dan chip tetap pada kolom 1040px yang sama dengan papan, rata tengah. **Papan tengah (`.arena-middle`) TIDAK ikut diperlebar** (dibatasi `max-width: 1040px` + rata tengah) supaya baris teks Mushaf dan grid chip tidak terlalu lebar. **Sudut melengkung tetap dipertahankan** (atas rounded bawah 16px, bawah rounded atas 16px) — kini masuk akal lagi karena panel tidak lagi menyentuh tepi layar. Di layar mobile (<640px) dan tablet tidak berubah: panel tetap selebar container seperti sebelumnya. Berlaku di Susun Ayat dan Susun Arti (CSS di `main.css` + satu class lebar di `arena.vue`) | 2026-12-05 09:40 WIB, direvisi 2026-12-05 09:57 WIB | Keputusan user; revisi atas "bukan full width brow" — `width: 100vw` + margin negatif full-bleed dihapus |
+| D34 | Switch tema di header arena + tema terang arena | **Tombol switch tema di bar header KEDUA arena (Susun Ayat dan Susun Arti), di samping tombol speaker (paling kanan deretan tombol aksi): ikon matahari saat tema gelap (klik → terang), ikon bulan saat tema terang (klik → gelap).** Tombol icon-only di semua ukuran layar (sama seperti tombol speaker), tinggi sentuh 44px tetap, memakai class `.arena-header-button` yang sama. **Arena kini punya tema TERANG** (sebelumnya hanya gelap): memakai mekanisme color mode yang sama dengan toggle global (preferensi `useColorMode`, tersimpan persisten sehingga masuk arena dari Hub tidak balik gelap lagi); tema terang: kanvas mint `#ebf7f2`, panel atas/bawah putih, papan Mushaf krem `#fffdf5`, teks Arab gelap `#102a22`, chip jawaban pastel terang dengan border berwarna, warna tajwid memakai palet klasik Quran.com (sudah ada), dan semua permukaan arena (translation bar, guide box, tombol header, lingkaran nomor ayat, slot ghost) punya varian terang yang tetap terbaca. Tema gelap arena tidak berubah | 2026-12-05 09:42 WIB | Keputusan user (memilih opsi header arena) |
+| D35 | Efek transisi tema seperti KoperTrack | **Pergantian tema (dark ↔ light) di arena memakai efek View Transitions ala KoperTrack, di-port secara identik dari `useTheme.ts` KoperTrack**: tema baru mengembang sebagai lingkaran (circle reveal) **700ms** `ease-in-out` dari posisi pointerdown terakhir (posisi klik tombol), dihitung sampai menutupi seluruh viewport (`Math.hypot` dari titik asal). **Fallback instan** bila browser tidak mendukung View Transitions API atau bila user memakai `prefers-reduced-motion`. **Jendela transisi warna 300ms** (class `.theme-color-animating`) dipakai pada jalur fallback instan supaya pergantian tetap memudar halus. Efek yang sama dipakai juga oleh toggle tema global di layout default (sebelumnya instan). Implementasi di `app/composables/useThemeTransition.ts` + CSS `::view-transition-old/new` dan `.theme-color-animating` di `main.css`. Penyesuaian dari aslinya: KoperTrack memakai VueUse `useDark` + penyimpanan `kopertrack~theme`, Murojaah memakai Nuxt `useColorMode` (preferensi yang sama dengan toggle global); KoperTrack memakai jendela 300ms hanya untuk ganti warna primer/netral (tidak ada di Murojaah), di Murojaah jendela itu dipakai pada jalur fallback instan | 2026-12-05 09:42 WIB | Keputusan user |
+| D35a | Perbaikan urutan transisi tema | **Port awal melewatkan aturan `animation: none` + `mix-blend-mode: normal` KoperTrack pada `::view-transition-old/new(root)`**, sehingga cross-fade bawaan browser mengubah warna seluruh halaman dulu sebelum circle reveal 700ms berjalan (gejala yang dilaporkan user 2026-12-05 10:00 WIB). Aturan itu ditambahkan ke `main.css`. Selain itu class `dark` kini juga dibalik secara sinkron di dalam callback `startViewTransition`, karena preferensi `useColorMode` sendiri baru membalik class itu lewat dua watcher Vue async — tanpa pembalikan sinkron, snapshot baru berisiko masih bertema lama. Jendela warna 300ms (`.theme-color-animating`) terbukti hanya aktif di jalur fallback instan, bukan penyebab gejala ini | 2026-12-05 10:00 WIB | Perbaikan atas laporan user |
+| D36 | Nama file/folder berbahasa Inggris, tanpa hyphen | **Semua nama file dan folder proyek memakai Bahasa Inggris, tanpa pemisah hyphen (`-`)** — nama yang panjang digabung jadi satu kata (atau diringkas jadi satu kata bila memungkinkan). Yang diganti: `app/pages/pengingat/` → `app/pages/reminders/` (rute `/pengingat` → `/reminders`); `app/pages/play/susun-arti.vue` → `app/pages/play/arrangemeaning.vue` (rute `/play/susun-arti` → `/play/arrangemeaning`). **Yang DIPERTAHANKAN:** `juz`, `iqro`, dan `tahfiz` adalah istilah Arab/nama proper yang dipakai juga dalam Bahasa Inggris (seperti "Quran" itu sendiri — rute referensi pun `/juz/` dan `/tahfiz/`), jadi bukan "bahasa Indonesia" dan tidak diganti. Sisa dari pass ini (nama script ber-hyphen, nilai query mode, nama file JSON surah, nama font) diganti seluruhnya pada 2026-12-05 10:05 WIB atas instruksi user (lihat D38) | 2026-12-05 09:56 WIB, dikoreksi 09:58 WIB | Keputusan user (dari screenshot VS Code) |
+| D37 | Data Quran satu folder per juz (`01`–`30`) | **Struktur `server/data/quran/` diubah dari folder `juz1-29/` + `juz30/` menjadi satu folder per juz bernomor dua digit (`01/` … `30/`); tiap folder berisi file JSON surah yang DIMULAI di juz itu** (nama file JSON surah tidak berubah, hanya pindah folder). Aturan penempatan: folder = nilai field `juz` di JSON (= juz tempat surah dimulai, `juz_number` ayat pertama dari Quran.com) — mis. surah 2 di `01/`, surah 3 di `03/`, surah 5 di `06/`, surah 78–114 di `30/`. **Folder `02/` dan `05/` kosong** (tidak ada surah yang dimulai di juz 2 atau 5) dan tetap dibuat supaya struktur `01`–`30` lengkap. Folder `raw/` tetap di tempatnya. Isi data (teks, kata, timing, tajwid) tidak berubah — hanya pindah file; loader (`server/utils/qurandata.ts`), validator, build, tajwid, dan script download audio diperbarui membaca folder per juz; validator Juz 1–29 kini juga memeriksa `juz` file sama dengan nomor foldernya | 2026-12-05 09:56 WIB | Keputusan user (dari screenshot VS Code) |
+| D38 | Ganti semua sisa nama Indonesia + hyphen | **Atas instruksi user 2026-12-05 10:05 WIB ("ganti semua toh"), semua sisa dari D36 diganti:** nilai query mode `mode=susun_ayat` → `mode=arrangeayah` dan `mode=susun_arti` → `mode=arrangemeaning` (konsisten dengan file `arrangemeaning.vue`; URL mode lama sudah tidak berlaku); 12 file `scripts/*.mjs` digabung jadi satu kata tanpa hyphen (`addaudiolocalpath.mjs`, `addtajweedtoquran.mjs`, `buildquranjuz129.mjs`, `buildquranjuz30.mjs`, `buildsurahsmeta.mjs`, `downloadassetsjuz129.mjs`, `downloadassetsjuz30.mjs`, `downloadaudiowbwjuz129.mjs`, `downloadaudiowbwjuz30.mjs`, `seedquranjuz129.mjs`, `seedquranjuz30.mjs`, `tajweedmapping.mjs`); `app/utils/juz-metadata.ts` → `juzmetadata.ts`; `server/utils/quran-data.ts` → `qurandata.ts`; `raw/quran-uthmani.txt` → `quranuthmani.txt`; `surahs-meta.json` → `surahsmeta.json`; `validation-juz1-29.json` → `validationjuz129.json`, `validation-juz30.json` → `validationjuz30.json`, `validation-tajweed.json` → `validationtajweed.json`; 114 file JSON surah `NNN-nama-surah.json` → `NNNnamasurah.json` (mis. `001alfatihah.json`) — slug build diubah tanpa hyphen, isi data tidak berubah; font `fredoka-latin.woff2` → `fredokalatin.woff2`, `nunito-latin.woff2` → `nunitolatin.woff2`, `uthmanic-hafs-v22.ttf` → `uthmanichafsv22.ttf` (URL upstream fonts.quran.ws tidak diubah). **Yang DIPERTAHANKAN:** `juz`, `iqro`, `tahfiz`, endpoint `/api/quran/juz30` + `server/api/quran/juz30.get.ts`, teks UI Indonesia, dan kunci localStorage `'murojaah.pengingat.waktu'` (menggantinya akan menghapus pengaturan pengingat yang sudah tersimpan di perangkat pemain) | 2026-12-05 10:05 WIB | Keputusan user |
+| D39 | Semua juz dibuka di development + rencana token unlock donasi | **Selama mode pengembangan, SEMUA juz dan surah terbuka dimainkan (114 surah, 30 juz)** — flag `DEVELOPMENT_UNLOCK_ALL = true` di `app/utils/developmentunlock.ts`, dipakai `HubContent.vue`, `JuzCardGrid.vue`, `juz/index.vue`; dialog upsell tidak muncul; komponen `JuzUpsellModal` tetap ada untuk nanti. **Rencana (BELUM diimplementasikan, diputuskan setelah aplikasi jadi): Murojaah TIDAK dijual, melainkan DONASI. Akses dibuka lewat TOKEN UNLOCK per user: 1 user = 1 token; token menyimpan kolom array apa yang di-unlock — `surah=[*]` berarti semua surah, contoh `juz=[30,20]`, `iqro=[1,2,3]`, `full=true` berarti unlock semua. Token didapat dari donasi atau dikasih cuma-cuma oleh pemilik.** Harga katalog referensi (§4.12: Rp49.000/Rp50.000/Rp79.000/Rp15.000) berstatus DITUNDA, bukan harga final | 2026-12-05 10:12 WIB | Keputusan user |
+| D40 | Semua tombol diperkecil sedikit, kecuali tombol jawaban | **Semua tombol diperkecil sedikit (~10%): `.arena-tactile-button` dari `min-height: 44px` + padding `9px 18px` menjadi `min-height: 40px` + padding `7px 16px`; tombol header arena dan tombol Bantuan sudah 40px sebelumnya. KECUALI tombol jawaban (`.arena-word-chip`): tetap `min-height: 44px`, teks Arab 30px, tinggi 52,8px** | 2026-12-05 10:13 WIB | Keputusan user |
+| D41 | Padding kotak panduan ditambah sedikit | **Kotak panduan (`.arena-guide-box`) dari padding `7px 8px` menjadi `10px 12px`** (naik sedikit setelah perampingan sebelumnya) | 2026-12-05 10:14 WIB | Keputusan user (dari screenshot) |
+| D42 | Gaya 3D taktil konsisten ke semua komponen | **Semua kartu, tombol, dan kolom search memakai gaya 3D taktil yang sama** (contoh gambar tombol emas referensi): definisi sekali di `main.css` — `.arena-tactile-button` + varian (emerald/gold/secondary) untuk semua tombol, `.arena-tactile-card` untuk semua kartu (UCard + class), `.arena-tactile-input` untuk kolom search; bayangan memakai token bersama `--reference-shadow-card`, tanpa nilai bayangan berbeda-beda; varian `.arena-tactile-card-featured` (border amber, kartu unggulan toko) dan `.arena-tactile-card-selected` (border emerald, kartu terpilih); hover kartu memakai border emerald. **Yang TIDAK diubah:** chip jawaban arena (`.arena-word-chip`, sudah taktil sendiri), tombol header arena (`.arena-header-button`), tombol rekam mikrofon Tahfiz (`.tahfiz-microphone-button`, tombol bulat besar khas), dan tab pill Hub (segmented control). Aturan ini dicatat di AGENTS.md §21.1 dan menggantikan larangan bayangan lama untuk komponen-komponen ini | 2026-12-05 10:17 WIB | Keputusan user ("konsisten ya") |
+
+---
+
+## 3. Persona & ruang lingkup
+
+### 3.1. Persona
+
+| Persona | Deskripsi |
+| --- | --- |
+| **Anak (pemain utama, Gen Alpha)** | Mengetuk kata ayat secara berurutan, mengejar combo dan bintang, mengoleksi kartu hadiah, mengustomisasi bot. Butuh umpan balik instan (benar/salah), tanpa timer yang menekan. |
+| **Orang tua / pendamping** | Melihat progres (streak, bintang, surah yang tuntas), mengatur pengingat, membeli paket di toko. |
+| **Pemilik (user)** | Mengelola konten, harga toko, dan distribusi; butuh data progres yang benar (bukan yang salah catat seperti referensi — lihat §8). |
+
+### 3.2. Ruang lingkup v0.1 — web dulu
+
+- Platform pertama: **web** (Nuxt, dibuka di browser desktop/mobile).
+- Semua fitur §4 harus ada di web.
+- Login / akun: **belum diputuskan** (lihat §9) — progres di v0.1 awal bersifat lokal per perangkat sampai auth diputuskan; sinkronisasi antar-perangkat mengikuti keputusan auth.
+
+### 3.3. Mobile — nanti, tanpa tulis ulang backend
+
+Mobile ditunda atas keputusan user ("untuk mobile-nya nanti belakangan"). Saat dibangun, aplikasi mobile **memanggil API Nuxt yang sama** (`/api/quran/...` dan API progres/toko yang akan dibuat). Karena itu semua logika game, skor, nyawa, dan toko harus hidup di server/API, bukan hanya di frontend web.
+
+---
+
+## 4. Inventaris fitur 1:1
+
+Seluruh modul di bawah ini berasal dari studi browser referensi 2026-12-05 dan **wajib ada** di Murojaah. Rute yang dicantumkan adalah rute referensi (target); pemetaan ke rute Murojaah yang sudah ada dicatat di §7.3.
+
+### 4.1. Header global (tampil di semua halaman)
+
+| Elemen | Aturan (referensi) |
+| --- | --- |
+| Streak (istiqomah) | Tampil di header; dihitung dari hari aktif berturut-turut (lihat §4.6). |
+| Bintang | Total bintang yang dikumpulkan pemain; tampil di header. |
+| Nyawa | **Mulai dari 5.** Tampil di header (format `n/5`). |
+| Menu | 11 item (lihat §4.1.1). |
+| Dark mode | Saklar mode Terang / Malam di header. |
+| Efek suara (SFX) | Saklar SFX di header. |
+
+#### 4.1.1. Menu (11 item)
+
+1. Murojaah 30 Juz (`/hub/`)
+2. Uji Hafalan (`/tahfiz/`)
+3. Toko & Power-ups (`/shop/`)
+4. Iqro'
+5. Marka & Progres
+6. Peringkat & Statistik (`/ranking/`)
+7. Pengingat
+8. Koleksi Kartu Hadiah (`/cards/`)
+9. Riwayat Transaksi (`/transactions/`)
+10. Profil & Pengaturan (`/profile/`)
+11. Juz 30 Tersimpan Offline (status)
+
+### 4.2. Hub — 4 tab (`/hub/`)
+
+| Tab | Isi (referensi) |
+| --- | --- |
+| Surat | 114 surah. |
+| Juz | 30 juz. |
+| Iqro' | 6 jilid, **181 halaman total**: Jilid 1 = 31 halaman, Jilid 2–6 = 30 halaman tiap jilid. |
+| Marka & Progres | Progres per surah/juz yang sudah ditandai. |
+
+### 4.3. Daftar Juz 30 (halaman daftar surah Juz 30)
+
+- **37 surah** (78 An-Naba' s.d. 114 An-Nas), **564 ayat total**.
+- Pemilih mode: **Susun Ayat** / **Susun Arti**.
+- Pemilih level (1 / 2 / 3, lihat §4.4).
+- Pencarian surah.
+- Kartu per surah dengan **3 bintang kosong** (belum diperoleh) sebagai indikator progres; bintang terisi sesuai hasil arena.
+
+### 4.4. Arena (`/play/?surah={n}&sub_session=1&mode=arrangeayah|arrangemeaning&level=1|2|3`)
+
+Arena adalah inti game. Satu sesi = satu surah, satu `sub_session`.
+
+#### 4.4.1. Level
+
+| Level | Nama (referensi) | Aturan tampilan |
+| --- | --- | --- |
+| 1 | Bayangan Tipis | Kata bayangan (ghost words) terlihat di papan sebagai petunjuk. |
+| 2 | Tanpa Bayangan / Polos | Kotak kosong, tanpa bayangan kata; **terjemahan masih terlihat**. |
+| 3 | Buta Hafalan / Hafalan | **Terjemahan disembunyikan.** |
+
+#### 4.4.2. Mode Susun Ayat
+
+- Papan menampilkan ayat dalam bentuk kata-kata yang harus diketuk **secara berurutan**.
+- Chip kata yang tersedia adalah kata-kata ayat itu (teks Utsmani).
+- Audio per kata tersedia (potongan Alafasy, lihat §6.4); audio per ayat tersedia sebagai contoh.
+
+#### 4.4.3. Mode Susun Arti
+
+- Papan menampilkan **ayat Arab utuh**.
+- Chip yang disusun adalah **potongan frasa terjemahan** (bukan kata per kata), contoh: "Katakanlah," / "Aku berlindung" / "kepada Tuhannya" / "manusia,".
+- Sumber chip: `arti_chunks` dari terjemahan per ayat Kemenag (lihat §6.3).
+
+#### 4.4.4. Yang tidak ada di arena (sesuai referensi)
+
+- **Tidak ada timer.**
+- **Tidak ada pilihan qari di arena** (qari tunggal: Mishary Rashid Alafasy).
+
+### 4.5. Aturan main di arena (detail di §5)
+
+- Combo naik per ketukan benar; ketukan salah: pesan "Kata belum tepat", nyawa −1, combo reset, poin tidak berubah.
+- Bantuan: 3x per sesi; tiap bantuan mengisi kata benar berikutnya dan +10 poin.
+- Nyawa yang hilang **terbawa antar sesi** (level akun, bukan per sesi).
+- Contoh hasil terverifikasi (An-Nas, Susun Ayat, Level 1, 20 kata, sempurna): **374 poin, combo maks x20, +3 bintang, +1 nyawa, akurasi 100%.**
+
+### 4.6. Bot & Profil (`/profile/`)
+
+- **Bot yang bisa dikustomisasi** (nama bot di video referensi: "Jaki"; nama default di Murojaah belum diputuskan — lihat §9).
+- **8 warna bot:** Zamrud, Biru Langit, Merah Muda, Kuning Cerah, Ungu Muda, Toska, Merah Delima, Oranye.
+- **7 penutup kepala:** Tanpa, Peci Putih, Kopyah, Hijab, Topi Cap, Koboi, Bucket.
+- **Nickname bot terkunci** di balik "Buka Kunci" (cara membukanya belum diketahui dari referensi — lihat §9).
+- **Mode tampilan:** "Mode Terang (Taman Cahaya)" / "Mode Malam (Tenang di Mata)".
+- Pengaturan: checkbox SFX, checkbox audio per kata (butuh internet — di Murojaah: audio sudah lokal, lihat §6.4).
+- Tombol "Sinkron Sekarang" dan "Kelola Unduhan Offline" (perilaku keduanya belum teruji di referensi — lihat §9).
+
+### 4.7. Peringkat & Statistik (`/ranking/`)
+
+- Menampilkan **statistik pribadi** pemain (riwayat sesi, poin, combo).
+- **Tidak terlihat** adanya papan peringkat global di referensi — jangan klaim ada leaderboard global sampai diverifikasi.
+- Streak dengan **kalender 7 hari**.
+- Riwayat sesi tercatat per sesi (surah, poin, combo) — dan **harus mencatat surah yang benar** (lihat §8, bug #1).
+
+### 4.8. Pengingat (reminder)
+
+- Dialog pengingat menawarkan 4 waktu: **Ba'da Subuh 05:30, Ba'da Dzuhur 12:30, Ba'da Ashar 15:30, Ba'da Maghrib 18:30**.
+- Di referensi, Ba'da Maghrib 18:30 dalam keadaan aktif.
+- Perilaku tombol "Simpan Pengingat" belum teruji di referensi.
+
+### 4.9. Koleksi Kartu Hadiah (`/cards/`)
+
+6 target kartu:
+
+1. Langkah Pertama
+2. Hafalan Tanpa Salah
+3. Tuntas Surah Al-Ikhlas
+4. Tuntas Surah Al-Falaq
+5. Tuntas Surah An-Nas
+6. Bintang 5
+
+- Kartu yang sudah terkumpul berstatus terkumpul; kartu yang belum berstatus terkunci/belum tercapai.
+- Syarat persis tiap kartu mengikuti nama targetnya; kondisi tepi (misalnya apakah "Hafalan Tanpa Salah" mensyaratkan satu sesi tanpa salah di surah mana pun) belum diketahui dari referensi — tulis sebagai aturan di fase implementasi kartu, jangan ditebak di sini.
+
+### 4.10. Riwayat Transaksi (`/transactions/`)
+
+- Daftar transaksi toko pemain (pembelian paket dan penukaran bintang).
+- Detail kolom/tampilan mengikuti implementasi toko (§4.12); belum ada contoh transaksi terverifikasi dari referensi karena checkout tidak diuji.
+
+### 4.11. Uji Hafalan (`/tahfiz/`)
+
+- **Berbasis suara:** pemain melafalkan hafalan, dinilai oleh model tartil.
+- Model tartil **diunduh sekali dan diproses on-device**, bisa bekerja offline.
+- **"Juz Amma Bebas Nyawa"** — Uji Hafalan Juz 30 tidak memakan nyawa.
+- **+1 nyawa per surah Juz 30 yang selesai** di Uji Hafalan.
+- Mode Tikrar (pengulangan): **3x / 5x / 10x / Loop**.
+- Kecepatan: **0.85x / 1.0x**.
+- Qari referensi: **Mishary (Rashid Alafasy)**.
+- Tombol **"Intip 3 Detik"** dan tombol rekam mikrofon besar.
+- Perilaku perekaman suara **belum teruji** di referensi (tombol tidak ditekan saat studi); model tartil yang dipakai dan ukurannya belum diketahui — lihat §9.
+
+### 4.12. Toko & Power-ups (`/shop/`)
+
+Semua pembayaran di referensi memakai **QRIS, sekali bayar** (bukan langganan), kecuali dinyatakan lain. Harga di bawah ini adalah harga referensi, dalam Rupiah. **Status di Murojaah: DITUNDA — model jualan diganti rencana token unlock donasi (lihat D39); harga-harga ini bukan harga final dan belum diberlakukan.**
+
+#### 4.12.1. Paket berbayar (sekali bayar)
+
+| Paket | Harga | Isi (referensi) |
+| --- | --- | --- |
+| Hafidz Pro VIP | **Rp49.000** | Lifetime, nyawa unlimited |
+| Buka Seluruh 30 Juz | **Rp50.000** | Membuka Juz 1–29 |
+| Paket Komplit | **Rp79.000** | Paket gabungan (rincian isi gabungan belum diketahui dari referensi — lihat §9) |
+| Kantong 300 Bintang | **Rp15.000** | 300 bintang |
+
+#### 4.12.2. Isi ulang nyawa instan
+
+- Isi ulang **5 nyawa via QRIS** tersedia di toko; harga Rupiah-nya **tidak tampil di referensi** (belum diketahui).
+
+#### 4.12.3. Penukaran bintang (tanpa uang)
+
+| Penukaran | Harga |
+| --- | --- |
+| Isi Penuh Nyawa | 150 bintang |
+| Bekukan Istiqomah (Streak Freeze) | 250 bintang |
+| Paket 5x Petunjuk Kata | 80 bintang |
+| Peci Emas | 100 bintang |
+| Kacamata Keren | 120 bintang |
+
+#### 4.12.4. Gratis vs berbayar
+
+| Gratis | Berbayar |
+| --- | --- |
+| Iqro' 1–6 | Juz 1–29 |
+| Seluruh Juz 30 | (dibuka via "Buka Seluruh 30 Juz" Rp50.000 atau "Paket Komplit" Rp79.000 — DITUNDA, lihat D39) |
+| Kedua mode (Susun Ayat & Susun Arti) | |
+| Semua 3 level | |
+| Uji Hafalan Juz 30 | |
+| Kartu hadiah | |
+| Pengingat | |
+| Sinkronisasi | |
+
+### 4.13. Iqro'
+
+- 6 jilid, 181 halaman (Jilid 1 = 31 halaman, Jilid 2–6 = 30 halaman tiap jilid).
+- Tombol "Tandai Selesai" per halaman (perilakunya belum teruji di referensi).
+- Gratis, termasuk dalam konten gratis (§4.12.4).
+
+### 4.14. Offline & sinkronisasi
+
+- **Juz 30 tersimpan offline** (status tampil di menu).
+- Audio per kata di referensi membutuhkan internet; di Murojaah audio sudah lokal (§6.4), sehingga Juz 30 sepenuhnya bisa offline.
+- Sinkronisasi progres antar-perangkat mengikuti keputusan auth (§9); tombol "Sinkron Sekarang" ada di profil (§4.6).
+
+### 4.15. Distribusi (target, bukan janji v0.1)
+
+Referensi menyediakan unduhan:
+
+| Platform | Ukuran file (referensi) |
+| --- | --- |
+| Android APK (Universal ARM64) | 26 MB |
+| Windows .exe | 46 MB |
+| Linux AppImage | (ukuran tidak tercatat dari referensi) |
+| macOS .dmg | 28 MB |
+
+Ini dicatat sebagai **target distribusi** Murojaah. v0.1 adalah web; build native/desktop adalah fase tersendiri (§10) dan ukurannya akan berbeda.
+
+---
+
+## 5. Aturan game & ekonomi
+
+### 5.1. Nyawa
+
+| Aturan | Nilai / status |
+| --- | --- |
+| Nyawa awal | **5** |
+| Nyawa hilang per ketukan salah | **−1** |
+| Nyawa hilang terbawa antar sesi | Ya (level akun) |
+| Nyawa bertambah saat sesi arena selesai (contoh An-Nas sempurna) | **+1** |
+| Nyawa bertambah saat surah Juz 30 selesai di Uji Hafalan | **+1 per surah** |
+| **Nyawa bertambah per ayat sempurna di arena (keputusan user 2026-12-05 07:09 WIB, D20)** | **+1 per ayat yang diselesaikan tanpa satu pun ketukan salah, maksimal 5 nyawa** — berlaku di Susun Ayat dan Susun Arti |
+| Nyawa di Uji Hafalan Juz 30 | Tidak berkurang ("Juz Amma Bebas Nyawa") |
+| Nyawa unlimited | Hanya dengan Hafidz Pro VIP Rp49.000 (lifetime) |
+| Isi ulang instan | 5 nyawa via QRIS (harga belum diketahui — §4.12.2) |
+| Isi Penuh Nyawa (tukar bintang) | 150 bintang |
+| **Regenerasi nyawa** (misalnya +1 per X menit) | **Belum diketahui dari referensi — keputusan terbuka (§9). Jangan ditebak.** |
+
+### 5.2. Bintang
+
+| Aturan | Nilai / status |
+| --- | --- |
+| Bintang per surah (maks) | **3** (kartu surah menampilkan 3 bintang) |
+| Bintang dari sesi An-Nas L1 sempurna | **+3** |
+| Bintang dipakai untuk | Penukaran di toko (§4.12.3) dan target kartu hadiah "Bintang 5" |
+| Bintang dibeli | Kantong 300 Bintang Rp15.000 |
+| Rumus persis perolehan bintang (misalnya ambang 1/2/3 bintang) | **Belum diketahui dari referensi — keputusan terbuka.** Hanya contoh sempurna = 3 bintang yang terverifikasi. |
+
+### 5.3. Combo & skor
+
+| Aturan | Nilai / status |
+| --- | --- |
+| Combo | Naik per ketukan benar; reset ke 0 saat ketukan salah; combo maks tetap dicatat untuk statistik layar hasil |
+| Combo maks (contoh An-Nas L1 sempurna, 20 kata) | **x20** |
+| Skor (contoh An-Nas L1 sempurna, 20 kata, di referensi) | **374 poin, akurasi 100%** |
+| Poin ketukan salah | **Tidak berubah** (tidak berkurang, tidak bertambah) |
+| Pesan ketukan salah | **"Kata belum tepat"** |
+| Bantuan (maks 3x per sesi) | Mengisi kata benar berikutnya, **+10 poin** per pemakaian |
+| **Rumus skor per ketukan (keputusan user 2026-12-05 07:06 WIB, D19)** | **10 poin FLAT per kata/frasa benar, tanpa bonus combo.** Tiap ketukan benar selalu +10, tidak peduli combo. An-Nas sempurna (20 kata) = 200 poin di Murojaah, bukan 374 poin seperti di referensi — selisih ini keputusan yang disadari, bukan bug. |
+| **Api 🔥 (keputusan user 2026-12-05 07:09 WIB, D20)** | **Total ayat sempurna dalam satu sesi, mulai dari 0, TIDAK pernah di-reset selama sesi.** Satu ayat dihitung sempurna bila diselesaikan tanpa satu pun ketukan salah; ayat dengan kesalahan tidak menambah api dan tidak me-reset api. Tampil di header arena sebagai chip kuning 🔥 xN dan di layar hasil sebagai "Ayat Sempurna". |
+
+### 5.4. Streak (istiqomah)
+
+- Streak tampil di header dan di halaman Peringkat & Statistik dengan kalender 7 hari.
+- "Bekukan Istiqomah" (Streak Freeze) tersedia seharga 250 bintang (§4.12.3).
+- Aturan persis kapan streak bertambah (misalnya minimal satu sesi per hari) **belum diketahui dari referensi — keputusan terbuka.**
+
+### 5.5. Ekonomi toko — ringkasan
+
+Harga tercantum lengkap di §4.12. Yang belum diketahui: harga isi ulang 5 nyawa, rincian isi "Paket Komplit" Rp79.000, dan provider QRIS (lihat §9). **Model jualan ini DITUNDA dan diganti rencana token unlock donasi (D39).**
+
+---
+
+## 6. Data & aset
+
+### 6.1. Ringkasan data yang sudah jadi
+
+| Data | Jumlah / status |
+| --- | --- |
+| Surah Juz 30 | **37** (78 An-Naba s.d. 114 An-Nas) |
+| Ayat Juz 30 | **564** |
+| Kata Juz 30 | **2308** |
+| An-Nas | 20 kata; Al-Ikhlas 15 kata (sesuai hitungan yang dikenal) |
+| `arti_chunks` | **1824 frasa** (potongan otomatis — perlu review manusia, lihat §6.3) |
+| Validator seed (`node scripts/seedquranjuz30.mjs`) | **0 error, 20 peringatan** (terakhir — 20 kata wbw 404, fallback segmen) |
+| Audio per kata wbw (Juz 30) | **2288/2308 kata** ber-audio wbw; 20 kata 404 fallback segmen Alafasy |
+| Audio per kata wbw (Juz 1–29) | **70685/75121 kata** ber-audio wbw; 4436 kata 404 fallback segmen (1 kata tanpa `audio_url` dari API: 36:52 posisi 7) |
+| File JSON per surah | `server/data/quran/30/078-an-naba.json` … `114-an-nas.json` |
+
+### 6.2. Sumber & lisensi
+
+| Data | Sumber | Lisensi / keterangan |
+| --- | --- | --- |
+| Teks Arab Utsmani | Tanzil Project, tipe `uthmani`; file mentah `server/data/quran/raw/quranuthmani.txt` (6236 baris) | CC BY 3.0, kredit tanzil.net. Diunduh via POST `https://tanzil.net/pub/download/index.php`; endpoint lama `download.php` sudah 404. |
+| Kata, arti, audio, segments | Quran.com API v4 legacy (`api.quran.com/api/v4`, gratis, tanpa auth) | Panggilan: `verses/by_chapter/{n}?words=true&word_fields=text_uthmani,translation&translations=33&fields=text_uthmani&audio=7&language=id&per_page=300` |
+| Terjemahan per ayat | Quran.com translation ID 33 — Indonesian Islamic Affairs Ministry (Kemenag) | Disimpan di `ayahs[].translation_id`; sumber dicatat per ayat: `translation_source = "quran.com:33 Kemenag"`. |
+| Terjemahan per kata | Quran.com `words[].translation.text` (`language=id`) | **Kontekstual per kata di ayat itu** — kadang 2–4 kata Indonesia per kata Arab (contoh: "kelak mereka akan mengetahui"). Disimpan apa adanya, jangan disingkat. |
+| Audio per ayat | Mishary Rashid Alafasy (Quran.com reciter 7), 128 kbps | Rekaman **tidak berlisensi terbuka penuh**; kredit ke qari & sumber wajib; jangan dijual terpisah. |
+| Font | KFGQPC Uthmanic Script Hafs | Lisensi KFGQPC: distribusi gratis tanpa diubah, tidak boleh dijual/dimodifikasi. Font hanya untuk tampilan, bukan sumber teks. |
+
+**Jangan scrape Artimaedu.** Semua data berasal dari sumber terbuka di atas.
+
+### 6.3. Struktur JSON per surah
+
+Satu file per surah, format (contoh: `114-an-nas.json` — nilai teks Arab di sini diganti placeholder, bukan teks lengkap):
+
+```json
+{
+  "surah": 114, "name_latin": "An-Nas", "name_arabic": "الناس",
+  "meaning_id": "Umat Manusia", "ayah_count": 6, "word_count": 20,
+  "juz": 30, "page_start": 604,
+  "audio_reciter": "Mishary Rashid Alafasy (Quran.com reciter 7)",
+  "ayahs": [
+    {
+      "number": 1,
+      "text_uthmani": "<gabungan kata-kata, kanonik untuk game>",
+      "text_uthmani_verse": "<teks per-ayat Quran.com, untuk audit>",
+      "translation_id": "<terjemahan Kemenag ID 33>",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 604,
+      "words": [
+        { "position": 1, "text_uthmani": "<kata>",
+          "audio_url": "wbw/114_001_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/114_001_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/114001.mp3",
+          "audio_from_ms": 30, "audio_to_ms": 330,
+          "translation_id": "katakanlah", "transliteration": "qul" }
+      ],
+      "arti_chunks": ["Katakanlah,", "Aku berlindung kepada", "Tuhannya manusia,"],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/114001.mp3",
+      "audio_url_raw": "Alafasy/mp3/114001.mp3",
+      "audio_local_path": "/audio/alafasy/114001.mp3",
+      "segments": [[0, 1, 30, 330], [1, 2, 340, 1150]]
+    }
+  ]
+}
+```
+
+Aturan-aturan yang harus dijaga:
+
+- `text_uthmani` per ayat = **gabungan `words[].text_uthmani`** (dipisah spasi). Invarian utama game: papan mushaf harus sama persis dengan chip kata. Teks per-ayat asli Quran.com disimpan terpisah di `text_uthmani_verse`.
+- Item `char_type_name = "end"` (angka ayat, `audio_url: null`) **disaring** — bukan kata.
+- Tanda waqf menempel pada kata, tidak dipisah.
+- `audio_url` per kata diambil **apa adanya dari API** — JANGAN diturunkan dari `position` (nomor file bisa melompat, mis. 19:6 posisi 6 -> `wbw/019_006_007.mp3`). Kata yang file wbw-nya 404 ditandai `wbw_missing: true` dan memakai fallback potongan audio ayat Alafasy (`audio_source` dari `audio_from_ms` s.d. `audio_to_ms`). Verifikasi 404 memakai HEAD via HTTP/2 saat build (lihat `scripts/buildquranjuz30.mjs`).
+- `arti_chunks` dipotong **dari terjemahan per ayat (ID 33)**, bukan dari gabungan terjemahan per kata (nuansanya beda). Aturan potong saat ini: buang tanda kutip, kelompokkan maksimal 3 kata, potong lebih awal di `,` `;` `:`. Gabungan kembali chunks == terjemahan ayat di semua 564 ayat (0 kehilangan kata).
+- **`arti_chunks` masih perlu review manusia** (1824 frasa, potongan otomatis). Koreksi hasil review jangan diedit langsung di JSON tanpa mekanisme `overrides/` — `buildquranjuz30.mjs` membangun ulang semua file dari API dan akan menimpa edit manual (lihat `server/data/quran/README.md`).
+- File mentah Tanzil (`raw/`) jangan pernah diedit; itu pembanding.
+
+#### Perbedaan data yang diketahui (bukan bug Murojaah — jangan "diperbaiki" membabi buta)
+
+1. **80:25 — varian upstream Quran.com.** Kata 1 di data kata tertulis dengan alif polos, sedangkan teks per-ayat tertulis dengan alif ber-hamzah. JSON menyimpan bentuk kata (papan == chip).
+2. **Basmalah Tanzil di surah 95 & 97** ditempel dengan syaddah ekstra pada huruf ba. Build script menangani kedua varian.
+3. **Tanzil menempelkan basmalah** di depan ayat 1 tiap surah (kecuali surah 1 dan 9). Saat membandingkan, basmalah dibuang dulu — ayat 1 di JSON tidak mengandung basmalah.
+
+### 6.4. Audio
+
+| Aset | Detail |
+| --- | --- |
+| Audio per ayat | 564 MP3 Alafasy 128 kbps, lokal di `public/audio/alafasy/` (**53 MB** total Juz 30), nama file `SSSAAA.mp3` (contoh `114001.mp3` = surah 114 ayat 1). Tiap ayat mencatat `audio_local_path` (contoh `"/audio/alafasy/114001.mp3"`); `audio_url` CDN tetap ada sebagai fallback. 0 file berukuran 0 byte (terverifikasi). |
+| Audio per kata | **File `wbw/` Quran.com per kata** (qari kata-per-kata), lokal di `public/audio/wbw/` (**2288 file Juz 30**, 126.172.301 byte, nama `SSS_AAA_PPP.mp3`), tiap kata mencatat `audio_url` (relatif) + `audio_url_full` (CDN); CDN tetap jadi fallback bila file lokal tidak ada. **20 kata Juz 30 file wbw-nya 404** (ditandai `wbw_missing: true`) — kata itu diputar sebagai potongan audio ayat: putar `words[].audio_source` (= `audio_url` ayat) dari `audio_from_ms` s.d. `audio_to_ms`. Semua 2308 kata punya timing fallback (2308/2308). Juz 1–29: 70685/75121 kata ber-audio wbw, 4436 kata 404 (unduh di PC, lihat `scripts/downloadaudiowbwjuz129.mjs`). |
+| `segments` | Quran.com `verse.audio.segments`, format `[index_0_based, position_1_based, from_ms, to_ms]`, mencakup semua kata. Dipakai untuk highlight kata saat audio jalan DAN untuk memotong audio per kata. |
+| Pemutaran di aplikasi | Ketuk kata benar → putar file wbw kata itu (lokal `/audio/wbw/...` dulu, fallback CDN `audio_url_full` bila gagal, lalu potongan audio ayat bila keduanya gagal). Potongan: set `currentTime = from_ms/1000`, putar, pause saat mencapai `to_ms/1000` (timer + pengaman `timeupdate` +0,25 dtk). Tombol Qari tetap memutar audio ayat penuh Alafasy. **Pemutaran nyata wajib diuji di browser sebelum final** — di VM file wbw lokal tidak ada, jadi dev memakai fallback CDN. |
+| Full Quran | Perkiraan **~1,6 GB** pada 128 kbps (set EveryAyah ~1.644 MiB untuk 6.348 file). **Belum diunduh** — putuskan hosting/CDN dulu (§9). |
+
+### 6.5. Font
+
+| File | Detail |
+| --- | --- |
+| `public/fonts/UthmanicHafs1Ver18.woff2` | 86 KB (87.760 byte), dari Quran Foundation (resmi Quran.com), Ver18 — font utama yang dipakai aplikasi. |
+| `public/fonts/uthmanichafsv22.ttf` | 291 KB (297.688 byte), dari fonts.quran.ws — fallback. |
+| Catatan | URL WOFF2 v22 dari fonts.quran.ws **rusak di sumber** (mengembalikan halaman HTML "Page not found", dicek 2026-12-05), sehingga WOFF2 diambil dari Quran Foundation (keluarga font yang sama). |
+
+### 6.6. CDN sendiri
+
+- `public/` disajikan Nuxt apa adanya di root situs, jadi `public/audio/alafasy/114001.mp3` bisa diakses sebagai `/audio/alafasy/114001.mp3`.
+- Aset diunduh ulang di tiap lingkungan (dev/CI/server) dengan `node scripts/downloadassetsjuz30.mjs` (idempotent, retry 2x, skip file yang sudah ada dengan ukuran cocok, verifikasi header MP3 dan magic bytes font).
+- **MP3 dan font jangan di-commit ke git** (besar + lisensi pihak ketiga). `.gitignore` sudah mengecualikan `public/audio/alafasy/`, `public/audio/wbw/`, dan `public/fonts/`. Yang di-commit: skrip download, JSON data, dan README aset.
+- Skrip terkait: `scripts/buildquranjuz30.mjs` (bangun JSON), `scripts/seedquranjuz30.mjs` (validator), `scripts/downloadassetsjuz30.mjs` (unduh aset), `scripts/downloadaudiowbwjuz30.mjs` (unduh audio wbw), `scripts/downloadaudiowbwjuz129.mjs` (unduh audio wbw Juz 1–29, di PC saja), `scripts/addaudiolocalpath.mjs` (tambah `audio_local_path`).
+
+---
+
+## 7. Arsitektur teknis
+
+### 7.1. Stack (terpasang)
+
+| Komponen | Versi |
+| --- | --- |
+| Nuxt | 4.6.4 |
+| Vue | 3.5.44 |
+| @nuxt/ui | 4.12.0 |
+| Tailwind CSS | 4.3.5 |
+| drizzle-orm | 0.45.4 |
+| better-sqlite3 | 13.1.1 |
+| drizzle-kit | 0.31.11 |
+| TypeScript | 6.0.3 |
+
+Catatan instalasi (diperbarui 2026-12-05): package manager **pnpm** — `pnpm install` lalu `pnpm dev`. Sebelumnya npm, diganti karena `npm install` perlu `--legacy-peer-deps` akibat bug arborist npm 10.9.4 (`Cannot read properties of null (reading 'edgesOut')` saat resolusi peer dep Nuxt). pnpm di VM: 10.34.9; lockfile `pnpm-lock.yaml` (disalin dari PC, lalu `pnpm install --frozen-lockfile`).
+
+### 7.2. Struktur repo (scaffold, sudah jadi)
+
+```
+app/
+  app.vue, app.config.ts     # UApp, lang="id", primary emerald
+  assets/css/main.css        # Tailwind v4 + Nuxt UI + @font-face UthmanicHafs lokal
+  layouts/default.vue        # Header: logo, bintang/nyawa/streak (placeholder 0), toggle tema
+  pages/index.vue            # Hub Juz 30: kartu 37 surah
+  pages/juz/30.vue           # Detail surah: daftar ayat + arti per kata
+server/
+  api/quran/juz30.get.ts     # GET /api/quran/juz30 — ringkasan 37 surah
+  api/quran/surah/[n].get.ts # GET /api/quran/surah/{78..114} — 1 surah lengkap; 404 di luar Juz 30
+  utils/qurandata.ts        # Baca + petakan JSON Juz 30 (dengan cache)
+  utils/database.ts          # Koneksi Drizzle + better-sqlite3 WAL (server/data/murojaah.db)
+  database/schema.ts         # Tabel surahs, ayahs, words (termasuk audio_local_path + timing per kata)
+  data/quran/                # JSON seed (bukan dari DB — lihat §6)
+drizzle.config.ts, nuxt.config.ts, package.json
+```
+
+Status terverifikasi (2026-12-05 01:33 WIB): dev server `http://localhost:3000/` HTTP 200, Hub menampilkan 37 surah Juz 30, `/api/quran/juz30` mengembalikan 37 surah, `/api/quran/surah/114` lengkap (words + timing + `arti_chunks` + `audio_local_path`), `/api/quran/surah/50` = 404, font dan audio lokal HTTP 200.
+
+### 7.3. Pemetaan rute
+
+| Rute referensi (target, §4) | Status di Murojaah saat ini |
+| --- | --- |
+| `/hub/` | Belum ada — Hub Juz 30 saat ini di `/` (`app/pages/index.vue`) |
+| `/play/?surah=N&sub_session=1&mode=...&level=...` | Belum dibuat (fase arena, §10) |
+| `/tahfiz/`, `/shop/`, `/cards/`, `/transactions/`, `/profile/`, `/ranking/` | Belum dibuat (fase masing-masing, §10) |
+| `/juz/30?surah=N` | Sudah ada sebagai `app/pages/juz/30.vue` (detail surah) |
+| `/api/quran/juz30`, `/api/quran/surah/{n}` | Sudah ada dan terverifikasi |
+
+Keputusan penamaan rute final (apakah mengikuti persis rute referensi atau pola Nuxt Murojaah) diambil saat fase arena; yang wajib sama adalah **fitur dan perilakunya**, bukan harus karakter-per-karakter URL-nya — kecuali user memutuskan lain.
+
+### 7.4. Database
+
+- SQLite + Drizzle, file `server/data/murojaah.db` (WAL).
+- Skema awal sudah ada (`server/database/schema.ts`): tabel `surahs`, `ayahs`, `words` mengikuti JSON (§6.3).
+- **Belum dibuat:** migrasi dan `server/database/seed.ts` (`pnpm db:seed` mengarah ke file yang belum ada). Import JSON → SQLite adalah langkah berikutnya setelah PRD ini.
+- `pnpm build` penuh **belum dijalankan** (baru dev yang terverifikasi).
+
+### 7.5. Prinsip arsitektur
+
+- Satu repo Nuxt; logika game/skor/nyawa/toko hidup di server/API agar bisa dipakai ulang oleh mobile nanti (§3.3).
+- Gameplay Juz 30 tidak bergantung internet (data + audio + font lokal); API online hanya dipakai saat seed/build, bukan saat main.
+
+---
+
+## 8. Yang TIDAK ditiru dari referensi (bug — harus benar di Murojaah)
+
+Bug-bug ini diamati langsung saat studi browser referensi 2026-12-05 dan **wajib tidak terjadi** di Murojaah. Setiap bug di bawah ini menjadi kriteria penerimaan (acceptance test) di fasenya.
+
+| # | Bug referensi | Yang harus benar di Murojaah |
+| --- | --- | --- |
+| B1 | Sesi An-Nas tercatat sebagai **Al-Ikhlas** di riwayat ranking (374 poin, combo 20x), dan total kata tertulis **25 padahal 20**. | Riwayat sesi mencatat **surah yang benar** (id + nama) dan jumlah kata **sesuai data seed** (An-Nas = 20 kata). Test: mainkan An-Nas sampai selesai, cek riwayat menampilkan An-Nas, 20 kata. |
+| B2 | Kartu hadiah **Al-Ikhlas dan Al-Falaq ikut terbuka** bersamaan dengan An-Nas (padahal hanya An-Nas yang dimainkan). | Kartu hadiah hanya terbuka saat **syarat kartu itu sendiri** terpenuhi. Test: mainkan hanya An-Nas, kartu Al-Ikhlas dan Al-Falaq tetap terkunci. |
+| B3 | Kartu Al-Ikhlas berubah menjadi "Murojaah Ulang" sementara kartu An-Nas **tidak** (tidak konsisten). | Status kartu konsisten: surah yang sudah tuntas menampilkan status yang sama ("Murojaah Ulang" / selesai) untuk semua surah yang tuntas. |
+| B4 | Nyawa di header **4/5** sementara hero toko menampilkan **5/5** di saat yang sama. | Nyawa adalah **satu sumber kebenaran** (single source of truth): header, toko, dan arena membaca nilai yang sama di saat yang sama. |
+| B5 | Preview bot di beranda menampilkan **Peci Putih** aktif, sementara profil menampilkan **Tanpa** aktif. | Pilihan bot (warna + penutup kepala) konsisten di semua tempat yang menampilkannya (beranda, profil, arena). |
+
+---
+
+## 9. Keputusan yang MASIH TERBUKA
+
+Daftar ini adalah pertanyaan yang harus dijawab user sebelum / selama implementasi. Tidak ada satu pun yang boleh ditebak diam-diam.
+
+| # | Pertanyaan | Konteks / opsi yang diketahui |
+| --- | --- | --- |
+| O1 | **Auth — bagaimana pemain masuk?** | Apakah perlu akun/login sama sekali, atau progres lokal per perangkat dulu? Kalau ada akun: email, Google, atau tanpa password? Ini menentukan sinkronisasi, nyawa antar-perangkat, dan toko. |
+| O2 | **Provider QRIS untuk toko** | Pembayaran referensi memakai QRIS sekali bayar. Provider mana (misalnya Midtrans, Xendit, atau lainnya)? Belum ada provider yang dipilih; harga isi ulang 5 nyawa juga belum diketahui (tidak tampil di referensi). **DITUNDA — model jualan diganti rencana token unlock donasi (D39); provider QRIS diputuskan nanti bila masih dibutuhkan.** |
+| O3 | **Cara unlock nickname bot** | Nickname bot terkunci di balik "Buka Kunci" di referensi; syarat membukanya belum diketahui (berbayar? bintang? level?). |
+| O4 | **Aturan regenerasi nyawa** | Referensi tidak menyatakan apakah nyawa pulih sendiri seiring waktu. Opsi: tidak ada regenerasi (hanya +1 dari sesi/tukar bintang/isi ulang), atau regenerasi berkala — perlu diputuskan. |
+| O5 | **Nama / domain / package yang membedakan** | "Murojaah" adalah kata generik yang ramai dipakai. Perlu diputuskan nama domain, nama paket aplikasi (Android/iOS), dan pembeda merek agar tidak tertukar dengan produk lain. (Pengecekan indeks pencarian bukan jaminan merek/paket.) |
+| O6 | **Rumus skor & ambang bintang** | **Rumus skor SUDAH diputuskan (D19, 2026-12-05 07:06 WIB): 10 poin flat per kata/frasa benar, tanpa bonus combo.** Ambang 1/2/3 bintang masih belum diketahui — perlu diputuskan. Hanya contoh total akhir referensi yang terverifikasi (An-Nas L1 sempurna = 374 poin, combo x20, +3 bintang). |
+| O7 | **Aturan streak** | Kapan streak bertambah (minimal satu sesi per hari? surah tuntas?) belum diketahui dari referensi. |
+| O8 | **Rincian "Paket Komplit" Rp79.000** | Isi gabungan paket ini tidak diketahui dari referensi. **DITUNDA (D39) — model jualan diganti rencana token unlock donasi.** |
+| O9 | **Model tartil Uji Hafalan** | Model suara apa, seberapa besar unduhannya, dan bagaimana penilaiannya — belum diketahui dari referensi (perekaman tidak teruji). Perlu riset/pemilihan model sebelum fase Uji Hafalan. |
+| O10 | **Hosting / CDN untuk Juz 1–29** | Full Quran ~1,6 GB audio. Opsi belum dipilih: object storage (misalnya R2/S3 + CDN), file statis di VPS yang sama dengan Nuxt, atau tetap memakai CDN Quran.com sebagai fallback permanen. Putuskan sebelum mengunduh Juz 1–29. |
+| O11 | **Nama default bot** | Referensi menamai bot "Jaki" di video. Nama default bot Murojaah belum diputuskan. |
+| O12 | **Syarat persis kartu hadiah** | Kondisi tepi tiap kartu (misalnya "Hafalan Tanpa Salah": satu sesi tanpa salah di surah mana pun?) belum diketahui dari referensi. |
+| O13 | **Perilaku tombol yang belum teruji di referensi** | "Simpan Pengaturan", "Sinkron Sekarang", "Kelola Unduhan Offline", "Tandai Selesai" (Iqro'), "Simpan Pengingat", FAQ 3–6, halaman Privacy/Terms/WhatsApp, dan perilaku saat belum login — semuanya belum teruji karena tidak ditekan / tidak bisa diuji saat studi. Perilakunya perlu diputuskan saat implementasi, bukan diasumsikan sama dengan referensi. |
+
+---
+
+## 10. Roadmap v0.1
+
+### Fase 0 — Data ✓ SELESAI
+
+- Seed Juz 30 (37 surah, 564 ayat, 2308 kata), validator 0 error.
+- Revisi audio per kata jadi Alafasy saja (potongan via segments).
+- Aset lokal: 564 MP3 + font KFGQPC.
+- **Kriteria selesai:** validator `node scripts/seedquranjuz30.mjs` exit 0; 0 string `wbw` di JSON; 564 file audio lokal, 0 file kosong. ✓ Terpenuhi 2026-12-05.
+
+### Fase 1 — Scaffold ✓ SELESAI
+
+- Nuxt 4 + Vue 3 + Nuxt UI v4 + Tailwind v4, Hub Juz 30, detail surah, API Quran, skema Drizzle.
+- **Kriteria selesai:** dev server HTTP 200; Hub menampilkan 37 surah; `/api/quran/juz30` dan `/api/quran/surah/114` benar; font + audio lokal HTTP 200. ✓ Terpenuhi 2026-12-05 01:33 WIB.
+- Sisa dari fase ini: `pnpm build` penuh (belum dijalankan).
+
+### Fase 2 — Import seed ke SQLite
+
+- Buat `server/database/seed.ts`; import 37 JSON ke tabel `surahs` / `ayahs` / `words`; migrasi via `drizzle-kit push`.
+- **Kriteria selesai:** isi DB sama dengan JSON (37/564/2308); API membaca dari DB (bukan JSON langsung) dan hasilnya identik.
+
+### Fase 3 — Arena playable (Susun Ayat & Susun Arti)
+
+- Arena `/play/` dengan mode Susun Ayat / Susun Arti, level 1–3, combo, skor, nyawa, bantuan 3x, pesan "Kata belum tepat", audio per kata (potongan Alafasy) + highlight kata via `segments`.
+- **Kriteria selesai:** satu sesi An-Nas L1 sempurna menghasilkan 3 bintang dan tercatat sebagai An-Nas (bukan Al-Ikhlas — bug B1); ketukan salah mengurangi nyawa 1 dan mereset combo; Bantuan 3x per sesi, +10 poin per pemakaian; pemutaran potongan kata teruji di browser dan terasa pas.
+
+### Fase 4 — Auth & progres (bergantung O1)
+
+- Auth (sesuai keputusan O1), penyimpanan progres: bintang per surah, nyawa, streak + kalender 7 hari, Marka & Progres, riwayat sesi.
+- **Kriteria selesai:** nyawa konsisten di semua tempat (bug B4 tidak terjadi); kartu hadiah hanya terbuka saat syaratnya terpenuhi (bug B2); status kartu konsisten (bug B3); bot konsisten di semua tempat (bug B5).
+
+### Fase 5 — Toko & kartu hadiah
+
+- Toko + penukaran bintang + Riwayat Transaksi; provider QRIS sesuai O2; harga sesuai §4.12.
+- Kartu hadiah 6 target (§4.9) dengan syarat sesuai O12.
+- **Kriteria selesai:** pembelian paket dan penukaran bintang tercatat di Riwayat Transaksi; harga sama dengan §4.12.
+
+### Fase 6 — Uji Hafalan
+
+- Uji Hafalan suara (model tartil on-device, Tikrar, kecepatan, "Intip 3 Detik", "Juz Amma Bebas Nyawa", +1 nyawa per surah Juz 30 selesai).
+- **Kriteria selesai:** bergantung keputusan O9 (pemilihan model); penilaian suara berfungsi untuk minimal satu surah Juz 30.
+
+### Fase 7 — Iqro' & pengingat
+
+- Iqro' 6 jilid / 181 halaman; pengingat 4 waktu (§4.8).
+- **Kriteria selesai:** semua halaman Iqro' bisa dibuka dan ditandai selesai; pengingat tersimpan dan aktif di waktu yang dipilih.
+
+### Fase 8 — Distribusi
+
+- `pnpm build` penuh + preview produksi; putuskan hosting/CDN (O10); target unduhan Android / Windows / Linux / macOS (§4.15).
+- **Kriteria selesai:** build produksi lolos; aplikasi bisa dibuka dari URL produksi; Juz 30 bisa dimainkan offline penuh (data + audio + font lokal).
+
+---
+
+## Lampiran — sumber dokumen ini
+
+- Studi browser referensi (Artimaedu Qur'an Play), 2026-12-05 00:37–00:44 WIB — inventaris lengkap §4, §5, §8.
+- `server/data/quran/README.md` — data & validasi Juz 30 (§6).
+- `public/README.md` — aset lokal / CDN sendiri (§6.4–6.6).
+- `README.md` (root proyek) — arsitektur & cara menjalankan (§7).
+- `~/MEMORY.md` — keputusan D1–D16 (§2).
+
+> Catatan: dokumen ini adalah spesifikasi v0.1. Jika referensi berubah atau ada keputusan baru dari user, ubah PRD ini dulu (naikkan versi) sebelum mengubah kode.

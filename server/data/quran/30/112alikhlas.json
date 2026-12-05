@@ -1,0 +1,451 @@
+{
+  "surah": 112,
+  "name_latin": "Al-Ikhlas",
+  "name_arabic": "الإخلاص",
+  "meaning_id": "Ikhlash",
+  "ayah_count": 4,
+  "word_count": 15,
+  "juz": 30,
+  "page_start": 604,
+  "audio_reciter": "Mishary Rashid Alafasy (Quran.com reciter 7)",
+  "ayahs": [
+    {
+      "number": 1,
+      "text_uthmani": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+      "text_uthmani_verse": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+      "translation_id": "Katakanlah (Muhammad), \"Dialah Allah, Yang Maha Esa.",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 604,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "قُلْ",
+          "audio_url": "wbw/112_001_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/112_001_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/112001.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 390,
+          "translation_id": "katakanlah",
+          "transliteration": "qul"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "هُوَ",
+          "audio_url": "wbw/112_001_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/112_001_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/112001.mp3",
+          "audio_from_ms": 400,
+          "audio_to_ms": 790,
+          "translation_id": "Dia",
+          "transliteration": "huwa"
+        },
+        {
+          "position": 3,
+          "text_uthmani": "ٱللَّهُ",
+          "audio_url": "wbw/112_001_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/112_001_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/112001.mp3",
+          "audio_from_ms": 800,
+          "audio_to_ms": 1640,
+          "translation_id": "Allah",
+          "transliteration": "l-lahu",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "للَّهُ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "text_uthmani": "أَحَدٌ",
+          "audio_url": "wbw/112_001_004.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/112_001_004.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/112001.mp3",
+          "audio_from_ms": 1650,
+          "audio_to_ms": 2300,
+          "translation_id": "Esa",
+          "transliteration": "aḥadun",
+          "tajweed": [
+            {
+              "text": "أَحَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "د",
+              "tajweed_class": "qalaqah"
+            },
+            {
+              "text": "ٌ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "Katakanlah (Muhammad),",
+        "Dialah Allah,",
+        "Yang Maha Esa."
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/112001.mp3",
+      "audio_url_raw": "Alafasy/mp3/112001.mp3",
+      "audio_local_path": "/audio/alafasy/112001.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          390
+        ],
+        [
+          1,
+          2,
+          400,
+          790
+        ],
+        [
+          2,
+          3,
+          800,
+          1640
+        ],
+        [
+          3,
+          4,
+          1650,
+          2300
+        ]
+      ]
+    },
+    {
+      "number": 2,
+      "text_uthmani": "ٱللَّهُ ٱلصَّمَدُ",
+      "text_uthmani_verse": "ٱللَّهُ ٱلصَّمَدُ",
+      "translation_id": "Allah tempat meminta segala sesuatu.",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 604,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "ٱللَّهُ",
+          "audio_url": "wbw/112_002_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/112_002_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/112002.mp3",
+          "audio_from_ms": 40,
+          "audio_to_ms": 980,
+          "translation_id": "Allah",
+          "transliteration": "al-lahu"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلصَّمَدُ",
+          "audio_url": "wbw/112_002_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/112_002_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/112002.mp3",
+          "audio_from_ms": 990,
+          "audio_to_ms": 1850,
+          "translation_id": "tempat bergantung",
+          "transliteration": "l-ṣamadu",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "ل",
+              "tajweed_class": "laam_shamsiyah"
+            },
+            {
+              "text": "صَّمَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "د",
+              "tajweed_class": "qalaqah"
+            },
+            {
+              "text": "ُ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "Allah tempat meminta",
+        "segala sesuatu."
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/112002.mp3",
+      "audio_url_raw": "Alafasy/mp3/112002.mp3",
+      "audio_local_path": "/audio/alafasy/112002.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          40,
+          980
+        ],
+        [
+          1,
+          2,
+          990,
+          1850
+        ]
+      ]
+    },
+    {
+      "number": 3,
+      "text_uthmani": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+      "text_uthmani_verse": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+      "translation_id": "(Allah) tidak beranak dan tidak pula diperanakkan.",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 604,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "لَمْ",
+          "audio_url": "wbw/112_003_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/112_003_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/112003.mp3",
+          "audio_from_ms": 60,
+          "audio_to_ms": 390,
+          "translation_id": "tidak",
+          "transliteration": "lam"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "يَلِدْ",
+          "audio_url": "wbw/112_003_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/112_003_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/112003.mp3",
+          "audio_from_ms": 400,
+          "audio_to_ms": 1000,
+          "translation_id": "beranak",
+          "transliteration": "yalid",
+          "tajweed": [
+            {
+              "text": "يَلِ",
+              "tajweed_class": null
+            },
+            {
+              "text": "دْ",
+              "tajweed_class": "qalaqah"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "وَلَمْ",
+          "audio_url": "wbw/112_003_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/112_003_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/112003.mp3",
+          "audio_from_ms": 1010,
+          "audio_to_ms": 1720,
+          "translation_id": "dan tidak",
+          "transliteration": "walam"
+        },
+        {
+          "position": 4,
+          "text_uthmani": "يُولَدْ",
+          "audio_url": "wbw/112_003_004.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/112_003_004.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/112003.mp3",
+          "audio_from_ms": 1730,
+          "audio_to_ms": 2490,
+          "translation_id": "diperanakkan",
+          "transliteration": "yūlad",
+          "tajweed": [
+            {
+              "text": "يُولَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "دْ",
+              "tajweed_class": "qalaqah"
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "(Allah) tidak beranak",
+        "dan tidak pula",
+        "diperanakkan."
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/112003.mp3",
+      "audio_url_raw": "Alafasy/mp3/112003.mp3",
+      "audio_local_path": "/audio/alafasy/112003.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          60,
+          390
+        ],
+        [
+          1,
+          2,
+          400,
+          1000
+        ],
+        [
+          2,
+          3,
+          1010,
+          1720
+        ],
+        [
+          3,
+          4,
+          1730,
+          2490
+        ]
+      ]
+    },
+    {
+      "number": 4,
+      "text_uthmani": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+      "text_uthmani_verse": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+      "translation_id": "Dan tidak ada sesuatu yang setara dengan Dia.\"",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 604,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَلَمْ",
+          "audio_url": "wbw/112_004_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/112_004_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/112004.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 650,
+          "translation_id": "dan tidak",
+          "transliteration": "walam"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "يَكُن",
+          "audio_url": "wbw/112_004_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/112_004_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/112004.mp3",
+          "audio_from_ms": 660,
+          "audio_to_ms": 1130,
+          "translation_id": "ada",
+          "transliteration": "yakun",
+          "tajweed": [
+            {
+              "text": "يَك",
+              "tajweed_class": null
+            },
+            {
+              "text": "ُن",
+              "tajweed_class": "idgham_wo_ghunnah"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "لَّهُۥ",
+          "audio_url": "wbw/112_004_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/112_004_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/112004.mp3",
+          "audio_from_ms": 1140,
+          "audio_to_ms": 2040,
+          "translation_id": "baginya",
+          "transliteration": "lahu",
+          "tajweed": [
+            {
+              "text": "ل",
+              "tajweed_class": "idgham_wo_ghunnah"
+            },
+            {
+              "text": "َّهُ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ۥ",
+              "tajweed_class": "madda_normal"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "text_uthmani": "كُفُوًا",
+          "audio_url": "wbw/112_004_004.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/112_004_004.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/112004.mp3",
+          "audio_from_ms": 2050,
+          "audio_to_ms": 2950,
+          "translation_id": "menyamai/setara",
+          "transliteration": "kufuwan"
+        },
+        {
+          "position": 5,
+          "text_uthmani": "أَحَدٌۢ",
+          "audio_url": "wbw/112_004_005.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/112_004_005.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/112004.mp3",
+          "audio_from_ms": 2960,
+          "audio_to_ms": 3570,
+          "translation_id": "seorang",
+          "transliteration": "aḥadun",
+          "tajweed": [
+            {
+              "text": "أَحَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "د",
+              "tajweed_class": "qalaqah"
+            },
+            {
+              "text": "ٌۢ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "Dan tidak ada",
+        "sesuatu yang setara",
+        "dengan Dia."
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/112004.mp3",
+      "audio_url_raw": "Alafasy/mp3/112004.mp3",
+      "audio_local_path": "/audio/alafasy/112004.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          650
+        ],
+        [
+          1,
+          2,
+          660,
+          1130
+        ],
+        [
+          2,
+          3,
+          1140,
+          2040
+        ],
+        [
+          3,
+          4,
+          2050,
+          2950
+        ],
+        [
+          4,
+          5,
+          2960,
+          3570
+        ]
+      ]
+    }
+  ]
+}

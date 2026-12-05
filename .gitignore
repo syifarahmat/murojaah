@@ -1,0 +1,28 @@
+# Audio per ayat dan per kata (total sekitar 5,5 GB, 79 ribu file) — jangan commit.
+# Terlalu besar untuk GitHub; diunduh terpisah dengan script di scripts/
+# (lihat public/README.md). Font di public/fonts IKUT di-commit
+# (4 file kecil, sekitar 450 KB) atas permintaan user 2026-12-05.
+public/audio/alafasy/
+public/audio/wbw/
+
+# Nuxt
+node_modules/
+.nuxt/
+.output/
+.nitro/
+.cache/
+dist/
+
+# SQLite database (dibuat lokal oleh aplikasi, seed dari JSON)
+*.db
+*.db-wal
+*.db-shm
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Bukan bagian proyek: save HTML SingleFile user di root + log download
+/*.html
+*.log

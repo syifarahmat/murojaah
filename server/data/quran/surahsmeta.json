@@ -1,0 +1,1032 @@
+{
+  "source": "Quran.com API v4 chapters endpoint, language id, ayah counts verified against Tanzil uthmani text",
+  "surahCount": 114,
+  "surahs": [
+    {
+      "number": 1,
+      "nameArabic": "الفاتحة",
+      "nameLatin": "Al-Fatihah",
+      "meaningId": "Pembukaan",
+      "ayahCount": 7,
+      "revelationPlace": "makkah",
+      "juz": 1
+    },
+    {
+      "number": 2,
+      "nameArabic": "البقرة",
+      "nameLatin": "Al-Baqarah",
+      "meaningId": "Sapi Betina",
+      "ayahCount": 286,
+      "revelationPlace": "madinah",
+      "juz": 1
+    },
+    {
+      "number": 3,
+      "nameArabic": "آل عمران",
+      "nameLatin": "Ali 'Imran",
+      "meaningId": "Keluarga Imran",
+      "ayahCount": 200,
+      "revelationPlace": "madinah",
+      "juz": 3
+    },
+    {
+      "number": 4,
+      "nameArabic": "النساء",
+      "nameLatin": "An-Nisa",
+      "meaningId": "Wanita",
+      "ayahCount": 176,
+      "revelationPlace": "madinah",
+      "juz": 4
+    },
+    {
+      "number": 5,
+      "nameArabic": "المائدة",
+      "nameLatin": "Al-Ma'idah",
+      "meaningId": "Jamuan (Hidangan Makanan)",
+      "ayahCount": 120,
+      "revelationPlace": "madinah",
+      "juz": 6
+    },
+    {
+      "number": 6,
+      "nameArabic": "الأنعام",
+      "nameLatin": "Al-An'am",
+      "meaningId": "Binatang Ternak",
+      "ayahCount": 165,
+      "revelationPlace": "makkah",
+      "juz": 7
+    },
+    {
+      "number": 7,
+      "nameArabic": "الأعراف",
+      "nameLatin": "Al-A'raf",
+      "meaningId": "Tempat-tempat Tinggi",
+      "ayahCount": 206,
+      "revelationPlace": "makkah",
+      "juz": 8
+    },
+    {
+      "number": 8,
+      "nameArabic": "الأنفال",
+      "nameLatin": "Al-Anfal",
+      "meaningId": "Rampasan Perang",
+      "ayahCount": 75,
+      "revelationPlace": "madinah",
+      "juz": 9
+    },
+    {
+      "number": 9,
+      "nameArabic": "التوبة",
+      "nameLatin": "At-Tawbah",
+      "meaningId": "Pengampunan",
+      "ayahCount": 129,
+      "revelationPlace": "madinah",
+      "juz": 10
+    },
+    {
+      "number": 10,
+      "nameArabic": "يونس",
+      "nameLatin": "Yunus",
+      "meaningId": "Yunus",
+      "ayahCount": 109,
+      "revelationPlace": "makkah",
+      "juz": 11
+    },
+    {
+      "number": 11,
+      "nameArabic": "هود",
+      "nameLatin": "Hud",
+      "meaningId": "Hud",
+      "ayahCount": 123,
+      "revelationPlace": "makkah",
+      "juz": 11
+    },
+    {
+      "number": 12,
+      "nameArabic": "يوسف",
+      "nameLatin": "Yusuf",
+      "meaningId": "Yusuf",
+      "ayahCount": 111,
+      "revelationPlace": "makkah",
+      "juz": 12
+    },
+    {
+      "number": 13,
+      "nameArabic": "الرعد",
+      "nameLatin": "Ar-Ra'd",
+      "meaningId": "Guruh (Petir)",
+      "ayahCount": 43,
+      "revelationPlace": "madinah",
+      "juz": 13
+    },
+    {
+      "number": 14,
+      "nameArabic": "ابراهيم",
+      "nameLatin": "Ibrahim",
+      "meaningId": "Ibrahim",
+      "ayahCount": 52,
+      "revelationPlace": "makkah",
+      "juz": 13
+    },
+    {
+      "number": 15,
+      "nameArabic": "الحجر",
+      "nameLatin": "Al-Hijr",
+      "meaningId": "Bukit",
+      "ayahCount": 99,
+      "revelationPlace": "makkah",
+      "juz": 14
+    },
+    {
+      "number": 16,
+      "nameArabic": "النحل",
+      "nameLatin": "An-Nahl",
+      "meaningId": "Lebah Madu",
+      "ayahCount": 128,
+      "revelationPlace": "makkah",
+      "juz": 14
+    },
+    {
+      "number": 17,
+      "nameArabic": "الإسراء",
+      "nameLatin": "Al-Isra",
+      "meaningId": "Perjalanan Malam",
+      "ayahCount": 111,
+      "revelationPlace": "makkah",
+      "juz": 15
+    },
+    {
+      "number": 18,
+      "nameArabic": "الكهف",
+      "nameLatin": "Al-Kahf",
+      "meaningId": "Para Penghuni Gua",
+      "ayahCount": 110,
+      "revelationPlace": "makkah",
+      "juz": 15
+    },
+    {
+      "number": 19,
+      "nameArabic": "مريم",
+      "nameLatin": "Maryam",
+      "meaningId": "Maryam",
+      "ayahCount": 98,
+      "revelationPlace": "makkah",
+      "juz": 16
+    },
+    {
+      "number": 20,
+      "nameArabic": "طه",
+      "nameLatin": "Taha",
+      "meaningId": "Tha-Ha",
+      "ayahCount": 135,
+      "revelationPlace": "makkah",
+      "juz": 16
+    },
+    {
+      "number": 21,
+      "nameArabic": "الأنبياء",
+      "nameLatin": "Al-Anbya",
+      "meaningId": "Para Nabi",
+      "ayahCount": 112,
+      "revelationPlace": "makkah",
+      "juz": 17
+    },
+    {
+      "number": 22,
+      "nameArabic": "الحج",
+      "nameLatin": "Al-Hajj",
+      "meaningId": "Haji",
+      "ayahCount": 78,
+      "revelationPlace": "madinah",
+      "juz": 17
+    },
+    {
+      "number": 23,
+      "nameArabic": "المؤمنون",
+      "nameLatin": "Al-Mu'minun",
+      "meaningId": "Orang-orang Mukmin",
+      "ayahCount": 118,
+      "revelationPlace": "makkah",
+      "juz": 18
+    },
+    {
+      "number": 24,
+      "nameArabic": "النور",
+      "nameLatin": "An-Nur",
+      "meaningId": "Cahaya",
+      "ayahCount": 64,
+      "revelationPlace": "madinah",
+      "juz": 18
+    },
+    {
+      "number": 25,
+      "nameArabic": "الفرقان",
+      "nameLatin": "Al-Furqan",
+      "meaningId": "Pembeda",
+      "ayahCount": 77,
+      "revelationPlace": "makkah",
+      "juz": 18
+    },
+    {
+      "number": 26,
+      "nameArabic": "الشعراء",
+      "nameLatin": "Ash-Shu'ara",
+      "meaningId": "Penyair",
+      "ayahCount": 227,
+      "revelationPlace": "makkah",
+      "juz": 19
+    },
+    {
+      "number": 27,
+      "nameArabic": "النمل",
+      "nameLatin": "An-Naml",
+      "meaningId": "Semut",
+      "ayahCount": 93,
+      "revelationPlace": "makkah",
+      "juz": 19
+    },
+    {
+      "number": 28,
+      "nameArabic": "القصص",
+      "nameLatin": "Al-Qasas",
+      "meaningId": "Kisah-kisah",
+      "ayahCount": 88,
+      "revelationPlace": "makkah",
+      "juz": 20
+    },
+    {
+      "number": 29,
+      "nameArabic": "العنكبوت",
+      "nameLatin": "Al-'Ankabut",
+      "meaningId": "Laba-laba",
+      "ayahCount": 69,
+      "revelationPlace": "makkah",
+      "juz": 20
+    },
+    {
+      "number": 30,
+      "nameArabic": "الروم",
+      "nameLatin": "Ar-Rum",
+      "meaningId": "Bangsa Romawi",
+      "ayahCount": 60,
+      "revelationPlace": "makkah",
+      "juz": 21
+    },
+    {
+      "number": 31,
+      "nameArabic": "لقمان",
+      "nameLatin": "Luqman",
+      "meaningId": "Luqman",
+      "ayahCount": 34,
+      "revelationPlace": "makkah",
+      "juz": 21
+    },
+    {
+      "number": 32,
+      "nameArabic": "السجدة",
+      "nameLatin": "As-Sajdah",
+      "meaningId": "Sujud",
+      "ayahCount": 30,
+      "revelationPlace": "makkah",
+      "juz": 21
+    },
+    {
+      "number": 33,
+      "nameArabic": "الأحزاب",
+      "nameLatin": "Al-Ahzab",
+      "meaningId": "Golongan yang Bersekutu",
+      "ayahCount": 73,
+      "revelationPlace": "madinah",
+      "juz": 21
+    },
+    {
+      "number": 34,
+      "nameArabic": "سبإ",
+      "nameLatin": "Saba",
+      "meaningId": "Saba\\'",
+      "ayahCount": 54,
+      "revelationPlace": "makkah",
+      "juz": 22
+    },
+    {
+      "number": 35,
+      "nameArabic": "فاطر",
+      "nameLatin": "Fatir",
+      "meaningId": "Pencipta",
+      "ayahCount": 45,
+      "revelationPlace": "makkah",
+      "juz": 22
+    },
+    {
+      "number": 36,
+      "nameArabic": "يس",
+      "nameLatin": "Ya-Sin",
+      "meaningId": "Yas Sin",
+      "ayahCount": 83,
+      "revelationPlace": "makkah",
+      "juz": 22
+    },
+    {
+      "number": 37,
+      "nameArabic": "الصافات",
+      "nameLatin": "As-Saffat",
+      "meaningId": "Barisan-barisan",
+      "ayahCount": 182,
+      "revelationPlace": "makkah",
+      "juz": 23
+    },
+    {
+      "number": 38,
+      "nameArabic": "ص",
+      "nameLatin": "Sad",
+      "meaningId": "Shad",
+      "ayahCount": 88,
+      "revelationPlace": "makkah",
+      "juz": 23
+    },
+    {
+      "number": 39,
+      "nameArabic": "الزمر",
+      "nameLatin": "Az-Zumar",
+      "meaningId": "Para Rombongan",
+      "ayahCount": 75,
+      "revelationPlace": "makkah",
+      "juz": 23
+    },
+    {
+      "number": 40,
+      "nameArabic": "غافر",
+      "nameLatin": "Ghafir",
+      "meaningId": "Sang Maha Pengampun",
+      "ayahCount": 85,
+      "revelationPlace": "makkah",
+      "juz": 24
+    },
+    {
+      "number": 41,
+      "nameArabic": "فصلت",
+      "nameLatin": "Fussilat",
+      "meaningId": "Yang Dijelaskan",
+      "ayahCount": 54,
+      "revelationPlace": "makkah",
+      "juz": 24
+    },
+    {
+      "number": 42,
+      "nameArabic": "الشورى",
+      "nameLatin": "Ash-Shuraa",
+      "meaningId": "Musyawarah",
+      "ayahCount": 53,
+      "revelationPlace": "makkah",
+      "juz": 25
+    },
+    {
+      "number": 43,
+      "nameArabic": "الزخرف",
+      "nameLatin": "Az-Zukhruf",
+      "meaningId": "Perhiasan",
+      "ayahCount": 89,
+      "revelationPlace": "makkah",
+      "juz": 25
+    },
+    {
+      "number": 44,
+      "nameArabic": "الدخان",
+      "nameLatin": "Ad-Dukhan",
+      "meaningId": "Kabut",
+      "ayahCount": 59,
+      "revelationPlace": "makkah",
+      "juz": 25
+    },
+    {
+      "number": 45,
+      "nameArabic": "الجاثية",
+      "nameLatin": "Al-Jathiyah",
+      "meaningId": "Yang Bertekuk Lutut",
+      "ayahCount": 37,
+      "revelationPlace": "makkah",
+      "juz": 25
+    },
+    {
+      "number": 46,
+      "nameArabic": "الأحقاف",
+      "nameLatin": "Al-Ahqaf",
+      "meaningId": "Bukit-bukir Pasir",
+      "ayahCount": 35,
+      "revelationPlace": "makkah",
+      "juz": 26
+    },
+    {
+      "number": 47,
+      "nameArabic": "محمد",
+      "nameLatin": "Muhammad",
+      "meaningId": "Muhammad",
+      "ayahCount": 38,
+      "revelationPlace": "madinah",
+      "juz": 26
+    },
+    {
+      "number": 48,
+      "nameArabic": "الفتح",
+      "nameLatin": "Al-Fath",
+      "meaningId": "Kemenangan",
+      "ayahCount": 29,
+      "revelationPlace": "madinah",
+      "juz": 26
+    },
+    {
+      "number": 49,
+      "nameArabic": "الحجرات",
+      "nameLatin": "Al-Hujurat",
+      "meaningId": "Kamar-kamar",
+      "ayahCount": 18,
+      "revelationPlace": "madinah",
+      "juz": 26
+    },
+    {
+      "number": 50,
+      "nameArabic": "ق",
+      "nameLatin": "Qaf",
+      "meaningId": "Qaf",
+      "ayahCount": 45,
+      "revelationPlace": "makkah",
+      "juz": 26
+    },
+    {
+      "number": 51,
+      "nameArabic": "الذاريات",
+      "nameLatin": "Adh-Dhariyat",
+      "meaningId": "Angin yang Menerbangkan",
+      "ayahCount": 60,
+      "revelationPlace": "makkah",
+      "juz": 26
+    },
+    {
+      "number": 52,
+      "nameArabic": "الطور",
+      "nameLatin": "At-Tur",
+      "meaningId": "Bukit",
+      "ayahCount": 49,
+      "revelationPlace": "makkah",
+      "juz": 27
+    },
+    {
+      "number": 53,
+      "nameArabic": "النجم",
+      "nameLatin": "An-Najm",
+      "meaningId": "Bintang",
+      "ayahCount": 62,
+      "revelationPlace": "makkah",
+      "juz": 27
+    },
+    {
+      "number": 54,
+      "nameArabic": "القمر",
+      "nameLatin": "Al-Qamar",
+      "meaningId": "Bulan",
+      "ayahCount": 55,
+      "revelationPlace": "makkah",
+      "juz": 27
+    },
+    {
+      "number": 55,
+      "nameArabic": "الرحمن",
+      "nameLatin": "Ar-Rahman",
+      "meaningId": "Yang Maha Pemurah",
+      "ayahCount": 78,
+      "revelationPlace": "madinah",
+      "juz": 27
+    },
+    {
+      "number": 56,
+      "nameArabic": "الواقعة",
+      "nameLatin": "Al-Waqi'ah",
+      "meaningId": "Hari Kiamat",
+      "ayahCount": 96,
+      "revelationPlace": "makkah",
+      "juz": 27
+    },
+    {
+      "number": 57,
+      "nameArabic": "الحديد",
+      "nameLatin": "Al-Hadid",
+      "meaningId": "Besi",
+      "ayahCount": 29,
+      "revelationPlace": "madinah",
+      "juz": 27
+    },
+    {
+      "number": 58,
+      "nameArabic": "المجادلة",
+      "nameLatin": "Al-Mujadila",
+      "meaningId": "Wanita yang Menggugat",
+      "ayahCount": 22,
+      "revelationPlace": "madinah",
+      "juz": 28
+    },
+    {
+      "number": 59,
+      "nameArabic": "الحشر",
+      "nameLatin": "Al-Hashr",
+      "meaningId": "Pengusiran",
+      "ayahCount": 24,
+      "revelationPlace": "madinah",
+      "juz": 28
+    },
+    {
+      "number": 60,
+      "nameArabic": "الممتحنة",
+      "nameLatin": "Al-Mumtahanah",
+      "meaningId": "Wanita yang Diuji",
+      "ayahCount": 13,
+      "revelationPlace": "madinah",
+      "juz": 28
+    },
+    {
+      "number": 61,
+      "nameArabic": "الصف",
+      "nameLatin": "As-Saf",
+      "meaningId": "Barisan",
+      "ayahCount": 14,
+      "revelationPlace": "madinah",
+      "juz": 28
+    },
+    {
+      "number": 62,
+      "nameArabic": "الجمعة",
+      "nameLatin": "Al-Jumu'ah",
+      "meaningId": "Hari Jum\\'at",
+      "ayahCount": 11,
+      "revelationPlace": "madinah",
+      "juz": 28
+    },
+    {
+      "number": 63,
+      "nameArabic": "المنافقون",
+      "nameLatin": "Al-Munafiqun",
+      "meaningId": "Kaum Munafik",
+      "ayahCount": 11,
+      "revelationPlace": "madinah",
+      "juz": 28
+    },
+    {
+      "number": 64,
+      "nameArabic": "التغابن",
+      "nameLatin": "At-Taghabun",
+      "meaningId": "Hari Dinampakkan Kesalahan",
+      "ayahCount": 18,
+      "revelationPlace": "madinah",
+      "juz": 28
+    },
+    {
+      "number": 65,
+      "nameArabic": "الطلاق",
+      "nameLatin": "At-Talaq",
+      "meaningId": "Perceraian",
+      "ayahCount": 12,
+      "revelationPlace": "madinah",
+      "juz": 28
+    },
+    {
+      "number": 66,
+      "nameArabic": "التحريم",
+      "nameLatin": "At-Tahrim",
+      "meaningId": "Mengharamkan",
+      "ayahCount": 12,
+      "revelationPlace": "madinah",
+      "juz": 28
+    },
+    {
+      "number": 67,
+      "nameArabic": "الملك",
+      "nameLatin": "Al-Mulk",
+      "meaningId": "Kerajaan",
+      "ayahCount": 30,
+      "revelationPlace": "makkah",
+      "juz": 29
+    },
+    {
+      "number": 68,
+      "nameArabic": "القلم",
+      "nameLatin": "Al-Qalam",
+      "meaningId": "Pena",
+      "ayahCount": 52,
+      "revelationPlace": "makkah",
+      "juz": 29
+    },
+    {
+      "number": 69,
+      "nameArabic": "الحاقة",
+      "nameLatin": "Al-Haqqah",
+      "meaningId": "Kenyataan (Hari Kiamat)",
+      "ayahCount": 52,
+      "revelationPlace": "makkah",
+      "juz": 29
+    },
+    {
+      "number": 70,
+      "nameArabic": "المعارج",
+      "nameLatin": "Al-Ma'arij",
+      "meaningId": "Tempat yang Naik",
+      "ayahCount": 44,
+      "revelationPlace": "makkah",
+      "juz": 29
+    },
+    {
+      "number": 71,
+      "nameArabic": "نوح",
+      "nameLatin": "Nuh",
+      "meaningId": "Nuh",
+      "ayahCount": 28,
+      "revelationPlace": "makkah",
+      "juz": 29
+    },
+    {
+      "number": 72,
+      "nameArabic": "الجن",
+      "nameLatin": "Al-Jinn",
+      "meaningId": "Jin",
+      "ayahCount": 28,
+      "revelationPlace": "makkah",
+      "juz": 29
+    },
+    {
+      "number": 73,
+      "nameArabic": "المزمل",
+      "nameLatin": "Al-Muzzammil",
+      "meaningId": "Orang yang Berselimut",
+      "ayahCount": 20,
+      "revelationPlace": "makkah",
+      "juz": 29
+    },
+    {
+      "number": 74,
+      "nameArabic": "المدثر",
+      "nameLatin": "Al-Muddaththir",
+      "meaningId": "Orang yang Berkemul",
+      "ayahCount": 56,
+      "revelationPlace": "makkah",
+      "juz": 29
+    },
+    {
+      "number": 75,
+      "nameArabic": "القيامة",
+      "nameLatin": "Al-Qiyamah",
+      "meaningId": "Hari Berbangkit",
+      "ayahCount": 40,
+      "revelationPlace": "makkah",
+      "juz": 29
+    },
+    {
+      "number": 76,
+      "nameArabic": "الانسان",
+      "nameLatin": "Al-Insan",
+      "meaningId": "Manusia",
+      "ayahCount": 31,
+      "revelationPlace": "madinah",
+      "juz": 29
+    },
+    {
+      "number": 77,
+      "nameArabic": "المرسلات",
+      "nameLatin": "Al-Mursalat",
+      "meaningId": "Malaikat-malaikan yang Diutus",
+      "ayahCount": 50,
+      "revelationPlace": "makkah",
+      "juz": 29
+    },
+    {
+      "number": 78,
+      "nameArabic": "النبإ",
+      "nameLatin": "An-Naba",
+      "meaningId": "Berita Besar",
+      "ayahCount": 40,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 79,
+      "nameArabic": "النازعات",
+      "nameLatin": "An-Nazi'at",
+      "meaningId": "Malaikat yang Mencabut",
+      "ayahCount": 46,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 80,
+      "nameArabic": "عبس",
+      "nameLatin": "'Abasa",
+      "meaningId": "Ia Bermuka Masam",
+      "ayahCount": 42,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 81,
+      "nameArabic": "التكوير",
+      "nameLatin": "At-Takwir",
+      "meaningId": "Menggulung",
+      "ayahCount": 29,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 82,
+      "nameArabic": "الإنفطار",
+      "nameLatin": "Al-Infitar",
+      "meaningId": "Terbelah",
+      "ayahCount": 19,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 83,
+      "nameArabic": "المطففين",
+      "nameLatin": "Al-Mutaffifin",
+      "meaningId": "Orang-orang Curang",
+      "ayahCount": 36,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 84,
+      "nameArabic": "الإنشقاق",
+      "nameLatin": "Al-Inshiqaq",
+      "meaningId": "Terbelah",
+      "ayahCount": 25,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 85,
+      "nameArabic": "البروج",
+      "nameLatin": "Al-Buruj",
+      "meaningId": "Gugusan Bintang",
+      "ayahCount": 22,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 86,
+      "nameArabic": "الطارق",
+      "nameLatin": "At-Tariq",
+      "meaningId": "Yang Datang di Malam Hari",
+      "ayahCount": 17,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 87,
+      "nameArabic": "الأعلى",
+      "nameLatin": "Al-A'la",
+      "meaningId": "Yang Paling Tinggi",
+      "ayahCount": 19,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 88,
+      "nameArabic": "الغاشية",
+      "nameLatin": "Al-Ghashiyah",
+      "meaningId": "Hari Pembalasan",
+      "ayahCount": 26,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 89,
+      "nameArabic": "الفجر",
+      "nameLatin": "Al-Fajr",
+      "meaningId": "Fajar",
+      "ayahCount": 30,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 90,
+      "nameArabic": "البلد",
+      "nameLatin": "Al-Balad",
+      "meaningId": "Negeri",
+      "ayahCount": 20,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 91,
+      "nameArabic": "الشمس",
+      "nameLatin": "Ash-Shams",
+      "meaningId": "Matahari",
+      "ayahCount": 15,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 92,
+      "nameArabic": "الليل",
+      "nameLatin": "Al-Layl",
+      "meaningId": "Malam",
+      "ayahCount": 21,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 93,
+      "nameArabic": "الضحى",
+      "nameLatin": "Ad-Duhaa",
+      "meaningId": "Waktu Dhuha",
+      "ayahCount": 11,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 94,
+      "nameArabic": "الشرح",
+      "nameLatin": "Ash-Sharh",
+      "meaningId": "Melapangkan",
+      "ayahCount": 8,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 95,
+      "nameArabic": "التين",
+      "nameLatin": "At-Tin",
+      "meaningId": "Buah Tin",
+      "ayahCount": 8,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 96,
+      "nameArabic": "العلق",
+      "nameLatin": "Al-'Alaq",
+      "meaningId": "Segumpal Darah",
+      "ayahCount": 19,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 97,
+      "nameArabic": "القدر",
+      "nameLatin": "Al-Qadr",
+      "meaningId": "Kemuliaan",
+      "ayahCount": 5,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 98,
+      "nameArabic": "البينة",
+      "nameLatin": "Al-Bayyinah",
+      "meaningId": "Pembuktian",
+      "ayahCount": 8,
+      "revelationPlace": "madinah",
+      "juz": 30
+    },
+    {
+      "number": 99,
+      "nameArabic": "الزلزلة",
+      "nameLatin": "Az-Zalzalah",
+      "meaningId": "Kegoncangan",
+      "ayahCount": 8,
+      "revelationPlace": "madinah",
+      "juz": 30
+    },
+    {
+      "number": 100,
+      "nameArabic": "العاديات",
+      "nameLatin": "Al-'Adiyat",
+      "meaningId": "Berlari Kencang",
+      "ayahCount": 11,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 101,
+      "nameArabic": "القارعة",
+      "nameLatin": "Al-Qari'ah",
+      "meaningId": "Hari Kiamat",
+      "ayahCount": 11,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 102,
+      "nameArabic": "التكاثر",
+      "nameLatin": "At-Takathur",
+      "meaningId": "Bermegah-megahan",
+      "ayahCount": 8,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 103,
+      "nameArabic": "العصر",
+      "nameLatin": "Al-'Asr",
+      "meaningId": "Waktu Sore",
+      "ayahCount": 3,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 104,
+      "nameArabic": "الهمزة",
+      "nameLatin": "Al-Humazah",
+      "meaningId": "Pengumpat",
+      "ayahCount": 9,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 105,
+      "nameArabic": "الفيل",
+      "nameLatin": "Al-Fil",
+      "meaningId": "Gajah",
+      "ayahCount": 5,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 106,
+      "nameArabic": "قريش",
+      "nameLatin": "Quraysh",
+      "meaningId": "Suku Quraisy",
+      "ayahCount": 4,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 107,
+      "nameArabic": "الماعون",
+      "nameLatin": "Al-Ma'un",
+      "meaningId": "Barang yang Berguna",
+      "ayahCount": 7,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 108,
+      "nameArabic": "الكوثر",
+      "nameLatin": "Al-Kawthar",
+      "meaningId": "Nikmat Berlimpah",
+      "ayahCount": 3,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 109,
+      "nameArabic": "الكافرون",
+      "nameLatin": "Al-Kafirun",
+      "meaningId": "Orang-orang Kafir",
+      "ayahCount": 6,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 110,
+      "nameArabic": "النصر",
+      "nameLatin": "An-Nasr",
+      "meaningId": "Pertolongan",
+      "ayahCount": 3,
+      "revelationPlace": "madinah",
+      "juz": 30
+    },
+    {
+      "number": 111,
+      "nameArabic": "المسد",
+      "nameLatin": "Al-Masad",
+      "meaningId": "Gejolak Api (Sabut)",
+      "ayahCount": 5,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 112,
+      "nameArabic": "الإخلاص",
+      "nameLatin": "Al-Ikhlas",
+      "meaningId": "Ikhlash",
+      "ayahCount": 4,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 113,
+      "nameArabic": "الفلق",
+      "nameLatin": "Al-Falaq",
+      "meaningId": "Waktu Shubuh",
+      "ayahCount": 5,
+      "revelationPlace": "makkah",
+      "juz": 30
+    },
+    {
+      "number": 114,
+      "nameArabic": "الناس",
+      "nameLatin": "An-Nas",
+      "meaningId": "Umat Manusia",
+      "ayahCount": 6,
+      "revelationPlace": "makkah",
+      "juz": 30
+    }
+  ]
+}

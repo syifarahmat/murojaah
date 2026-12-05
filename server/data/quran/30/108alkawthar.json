@@ -1,0 +1,339 @@
+{
+  "surah": 108,
+  "name_latin": "Al-Kawthar",
+  "name_arabic": "الكوثر",
+  "meaning_id": "Nikmat Berlimpah",
+  "ayah_count": 3,
+  "word_count": 10,
+  "juz": 30,
+  "page_start": 602,
+  "audio_reciter": "Mishary Rashid Alafasy (Quran.com reciter 7)",
+  "ayahs": [
+    {
+      "number": 1,
+      "text_uthmani": "إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ",
+      "text_uthmani_verse": "إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ",
+      "translation_id": "Sungguh, Kami telah memberimu (Muhammad) nikmat yang banyak.",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 602,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "إِنَّآ",
+          "audio_url": "wbw/108_001_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/108_001_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/108001.mp3",
+          "audio_from_ms": 150,
+          "audio_to_ms": 2120,
+          "translation_id": "sesungguhnya",
+          "transliteration": "innā",
+          "tajweed": [
+            {
+              "text": "إِ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ن",
+              "tajweed_class": "ghunnah"
+            },
+            {
+              "text": "َ",
+              "tajweed_class": "madda_obligatory"
+            },
+            {
+              "text": "ّ",
+              "tajweed_class": "ghunnah"
+            },
+            {
+              "text": "آ",
+              "tajweed_class": "madda_obligatory"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "text_uthmani": "أَعْطَيْنَـٰكَ",
+          "audio_url": "wbw/108_001_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/108_001_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/108001.mp3",
+          "audio_from_ms": 2130,
+          "audio_to_ms": 4970,
+          "translation_id": "Aku telah memberikan",
+          "transliteration": "aʿṭaynāka",
+          "tajweed": [
+            {
+              "text": "أَعْطَيْنَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ـٰ",
+              "tajweed_class": "madda_normal"
+            },
+            {
+              "text": "كَ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "text_uthmani": "ٱلْكَوْثَرَ",
+          "audio_url": "wbw/108_001_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/108_001_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/108001.mp3",
+          "audio_from_ms": 4980,
+          "audio_to_ms": 5900,
+          "translation_id": "nikmat yang banyak",
+          "transliteration": "l-kawthara",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لْكَوْثَرَ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "Sungguh,",
+        "Kami telah memberimu",
+        "(Muhammad) nikmat yang",
+        "banyak."
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/108001.mp3",
+      "audio_url_raw": "Alafasy/mp3/108001.mp3",
+      "audio_local_path": "/audio/alafasy/108001.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          150,
+          2120
+        ],
+        [
+          1,
+          2,
+          2130,
+          4970
+        ],
+        [
+          2,
+          3,
+          4980,
+          5900
+        ]
+      ]
+    },
+    {
+      "number": 2,
+      "text_uthmani": "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ",
+      "text_uthmani_verse": "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ",
+      "translation_id": "Maka laksanakanlah salat karena Tuhanmu, dan berkurbanlah (sebagai ibadah dan mendekatkan diri kepada Allah).",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 602,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "فَصَلِّ",
+          "audio_url": "wbw/108_002_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/108_002_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/108002.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 910,
+          "translation_id": "maka dirikanlah sholat",
+          "transliteration": "faṣalli"
+        },
+        {
+          "position": 2,
+          "text_uthmani": "لِرَبِّكَ",
+          "audio_url": "wbw/108_002_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/108_002_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/108002.mp3",
+          "audio_from_ms": 920,
+          "audio_to_ms": 1970,
+          "translation_id": "karena Tuhanmu",
+          "transliteration": "lirabbika"
+        },
+        {
+          "position": 3,
+          "text_uthmani": "وَٱنْحَرْ",
+          "audio_url": "wbw/108_002_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/108_002_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/108002.mp3",
+          "audio_from_ms": 1980,
+          "audio_to_ms": 2790,
+          "translation_id": "dan berkurbanlah",
+          "transliteration": "wa-in'ḥar",
+          "tajweed": [
+            {
+              "text": "وَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "نْحَرْ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "Maka laksanakanlah salat",
+        "karena Tuhanmu,",
+        "dan berkurbanlah (sebagai",
+        "ibadah dan mendekatkan",
+        "diri kepada Allah)."
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/108002.mp3",
+      "audio_url_raw": "Alafasy/mp3/108002.mp3",
+      "audio_local_path": "/audio/alafasy/108002.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          910
+        ],
+        [
+          1,
+          2,
+          920,
+          1970
+        ],
+        [
+          2,
+          3,
+          1980,
+          2790
+        ]
+      ]
+    },
+    {
+      "number": 3,
+      "text_uthmani": "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
+      "text_uthmani_verse": "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
+      "translation_id": "Sungguh, orang-orang yang membencimu dialah yang terputus (dari rahmat Allah).",
+      "translation_source": "quran.com:33 Kemenag",
+      "page": 602,
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "إِنَّ",
+          "audio_url": "wbw/108_003_001.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/108_003_001.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/108003.mp3",
+          "audio_from_ms": 30,
+          "audio_to_ms": 1660,
+          "translation_id": "sesungguhnya",
+          "transliteration": "inna",
+          "tajweed": [
+            {
+              "text": "إِ",
+              "tajweed_class": null
+            },
+            {
+              "text": "نّ",
+              "tajweed_class": "ghunnah"
+            },
+            {
+              "text": "َ",
+              "tajweed_class": null
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "text_uthmani": "شَانِئَكَ",
+          "audio_url": "wbw/108_003_002.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/108_003_002.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/108003.mp3",
+          "audio_from_ms": 1670,
+          "audio_to_ms": 2750,
+          "translation_id": "orang yang membencimu",
+          "transliteration": "shāni-aka"
+        },
+        {
+          "position": 3,
+          "text_uthmani": "هُوَ",
+          "audio_url": "wbw/108_003_003.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/108_003_003.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/108003.mp3",
+          "audio_from_ms": 2760,
+          "audio_to_ms": 3220,
+          "translation_id": "dia",
+          "transliteration": "huwa"
+        },
+        {
+          "position": 4,
+          "text_uthmani": "ٱلْأَبْتَرُ",
+          "audio_url": "wbw/108_003_004.mp3",
+          "audio_url_full": "https://audio.qurancdn.com/wbw/108_003_004.mp3",
+          "audio_source": "https://audio.qurancdn.com/Alafasy/mp3/108003.mp3",
+          "audio_from_ms": 3230,
+          "audio_to_ms": 4250,
+          "translation_id": "terputus",
+          "transliteration": "l-abtaru",
+          "tajweed": [
+            {
+              "text": "ٱ",
+              "tajweed_class": "ham_wasl"
+            },
+            {
+              "text": "لْأَ",
+              "tajweed_class": null
+            },
+            {
+              "text": "بْ",
+              "tajweed_class": "qalaqah"
+            },
+            {
+              "text": "تَرُ",
+              "tajweed_class": null
+            }
+          ]
+        }
+      ],
+      "arti_chunks": [
+        "Sungguh,",
+        "orang-orang yang membencimu",
+        "dialah yang terputus",
+        "(dari rahmat Allah)."
+      ],
+      "audio_url": "https://audio.qurancdn.com/Alafasy/mp3/108003.mp3",
+      "audio_url_raw": "Alafasy/mp3/108003.mp3",
+      "audio_local_path": "/audio/alafasy/108003.mp3",
+      "segments": [
+        [
+          0,
+          1,
+          30,
+          1660
+        ],
+        [
+          1,
+          2,
+          1670,
+          2750
+        ],
+        [
+          2,
+          3,
+          2760,
+          3220
+        ],
+        [
+          3,
+          4,
+          3230,
+          4250
+        ]
+      ]
+    }
+  ]
+}
