@@ -1,7 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
-/* Surah Summary Shape Returned By The Juz 30 List Endpoint. */
+/* Surah Summary Shape Returned By The Juz List Endpoint. */
 export interface SurahSummary {
   surah: number
   nameLatin: string
@@ -57,20 +57,14 @@ export interface SurahDetail {
 /* Total Juz Count In The Quran, One Folder Per Juz. */
 const totalJuzCount = 30
 
-/* Juz 30 Folder Name, Two Digit Folder Name. */
-const juz30FolderName = '30'
-
 /* Quran JSON Files Live In One Folder Per Juz, Named 01 To 30. */
 const quranDataDirectory = join(process.cwd(), 'server', 'data', 'quran')
-
-/* Juz 30 JSON Files Live In The Juz 30 Folder Under Server Data. */
-const juz30Directory = join(quranDataDirectory, juz30FolderName)
 
 /* Folder Paths For All 30 Juz, Two Digit Numbers 01 To 30. */
 const quranDataDirectories = Array.from({ length: totalJuzCount }, (_, index) => join(quranDataDirectory, String(index + 1).padStart(2, '0')))
 
-/* Loaded Summaries Are Cached For The Lifetime Of The Server Process. */
-let cachedSurahSummaries: SurahSummary[] | null = null
+/* Loaded Juz Summaries Are Cached Per Juz For The Lifetime Of The Server Process. */
+const cachedJuzSummaries = new Map<number, SurahSummary[]>()
 
 /* File Name Pattern For One Surah JSON, Three Digit Surah Number Plus Slug. */
 const surahFileNamePattern = /^(\d{3})([a-z]+)\.json$/
@@ -125,18 +119,24 @@ function mapSurahAyah(rawAyah: Record<string, unknown>): SurahAyah {
   }
 }
 
-/* Load The Juz 30 Surah Summaries, Sorted By Surah Number. */
-export async function loadJuz30Summaries(): Promise<SurahSummary[]> {
-  if (cachedSurahSummaries) {
-    return cachedSurahSummaries
+/* Load The Surah Summaries Of One Juz, Sorted By Surah Number. */
+export async function loadJuzSummaries(juzNumber: number): Promise<SurahSummary[]> {
+  const cachedSummaries = cachedJuzSummaries.get(juzNumber)
+  if (cachedSummaries) {
+    return cachedSummaries
   }
-  const directoryEntries = await readdir(juz30Directory)
+  /* Juz Numbers Are 1 Based, Folder Paths Are 0 Based, So Shift By One. */
+  const juzDirectory = quranDataDirectories[juzNumber - 1]
+  if (!juzDirectory) {
+    throw createError({ statusCode: 404, statusMessage: 'Juz tidak ditemukan' })
+  }
+  const directoryEntries = await readdir(juzDirectory)
   const surahFileNames = directoryEntries
     .filter((entryName) => surahFileNamePattern.test(entryName))
     .sort()
   const surahSummaries: SurahSummary[] = []
   for (const fileName of surahFileNames) {
-    const fileContent = await readFile(join(juz30Directory, fileName), 'utf-8')
+    const fileContent = await readFile(join(juzDirectory, fileName), 'utf-8')
     const rawSurah = JSON.parse(fileContent) as Record<string, unknown>
     surahSummaries.push({
       surah: rawSurah.surah as number,
@@ -146,7 +146,7 @@ export async function loadJuz30Summaries(): Promise<SurahSummary[]> {
       wordCount: rawSurah.word_count as number
     })
   }
-  cachedSurahSummaries = surahSummaries
+  cachedJuzSummaries.set(juzNumber, surahSummaries)
   return surahSummaries
 }
 

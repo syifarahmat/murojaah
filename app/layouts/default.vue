@@ -6,7 +6,9 @@ const { isDarkModeActive, toggleThemePainted } = useThemeTransition()
 <template>
   <div class="min-h-screen bg-[#ebf7f2] text-[#102a22] dark:bg-[#0c1f18] dark:text-[#f8fafc]">
     <!-- Top Header With Logo, Player Stats Placeholders, And Theme Toggle. -->
-    <header>
+    <header class="site-header-panel mx-auto w-full lg:max-w-[1280px]">
+      <!-- Floating Rounded Decor Shapes Behind The Header Content. -->
+      <ArenaPanelDecor />
       <nav class="mx-auto flex min-h-14 max-w-[1040px] items-center justify-between gap-2 px-3 py-1.5 sm:min-h-15 sm:gap-3 sm:px-4 sm:py-2">
         <NuxtLink to="/" class="flex items-center gap-2">
           <span class="font-display text-2xl font-semibold text-[#157a4b] dark:text-[#10b981]">Murojaah</span>
@@ -29,6 +31,7 @@ const { isDarkModeActive, toggleThemePainted } = useThemeTransition()
             </span>
           </span>
           <UButton size="sm"
+            class="arena-button-hover"
             :icon="isDarkModeActive ? 'i-lucide-sun' : 'i-lucide-moon'"
             color="neutral"
             variant="ghost"

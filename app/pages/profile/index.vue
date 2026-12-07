@@ -198,7 +198,7 @@ function explainOfflineDownloadsUnavailable() {
             v-for="botColorOption in botColorOptions"
             :key="botColorOption.value"
             type="button"
-            class="flex flex-col items-center gap-2 rounded-xl border-2 p-3 transition"
+            class="arena-button-hover flex flex-col items-center gap-2 rounded-xl border-2 p-3 transition"
             :class="selectedBotColor === botColorOption.value ? 'border-emerald-600 ring-2 ring-emerald-500' : 'border-zinc-200 dark:border-zinc-700'"
             @click="selectedBotColor = botColorOption.value"
           >
@@ -216,7 +216,7 @@ function explainOfflineDownloadsUnavailable() {
             v-for="headwearOption in headwearOptions"
             :key="headwearOption.value"
             type="button"
-            class="flex flex-col items-center gap-1 rounded-xl border-2 p-2 transition"
+            class="arena-button-hover flex flex-col items-center gap-1 rounded-xl border-2 p-2 transition"
             :class="selectedHeadwear === headwearOption.value ? 'border-emerald-600 ring-2 ring-emerald-500' : 'border-zinc-200 dark:border-zinc-700'"
             @click="selectedHeadwear = headwearOption.value"
           >

@@ -41,6 +41,11 @@
   line-height: 2.2;
 }
 
+/* Surah Card Arabic Name And Revelation Label With Tight Line Height. */
+.surah-card-arabic-tight {
+  line-height: 1.25;
+}
+
 /* Reference Design Tokens From The Artimaedu Study, Light Theme Values. */
 :root {
   --reference-canvas: #ebf7f2;
@@ -190,18 +195,113 @@
   border-color: var(--reference-emerald-accent);
 }
 
-/* Tactile Input Base, Search And Text Fields With The Same Hard Bottom Shadow. */
+/* Content Card Hover, Random Tilt Plus A Slight Zoom. Every Content
+   Card Carries This Class Next To The Tactile Card Class, So The
+   Tilt And Zoom Apply In One Place And Never Drift Per Page. The
+   Tilt Angle Lives In A Custom Property, Set Per Card Position By
+   The Nth Child Rules Below, So Neighbouring Cards Lean In
+   Different Directions. Transform Only, So The Layout Never
+   Shifts And The Hard Card Shadow Travels With The Card. The
+   Transition Also Covers Border Color And Shadow, Because This
+   Unlayered Rule Wins Over The Tailwind Transition Utility On
+   The Same Element. */
+.arena-card-hover {
+  --arena-card-tilt: 1.2deg;
+  transition: transform 180ms ease-out, border-color 150ms ease, box-shadow 150ms ease;
+  will-change: transform;
+}
+
+.arena-card-hover:hover {
+  transform: rotate(var(--arena-card-tilt)) scale(1.03);
+}
+
+/* Tilt Variation, Deterministic Per Position So It Is Stable Across
+   Server Render And Hydration. Five Angles, All Inside Minus Two
+   To Plus Two Degrees. Two Selector Shapes Cover Both Card
+   Structures: The Card As The Direct Grid Child, And The Card
+   Inside A Link Wrapper (Iqro Volume And Page Cards). */
+.arena-card-hover:nth-child(5n+1),
+*:nth-child(5n+1) > .arena-card-hover {
+  --arena-card-tilt: -1.8deg;
+}
+
+.arena-card-hover:nth-child(5n+2),
+*:nth-child(5n+2) > .arena-card-hover {
+  --arena-card-tilt: 1.4deg;
+}
+
+.arena-card-hover:nth-child(5n+3),
+*:nth-child(5n+3) > .arena-card-hover {
+  --arena-card-tilt: -1.1deg;
+}
+
+.arena-card-hover:nth-child(5n+4),
+*:nth-child(5n+4) > .arena-card-hover {
+  --arena-card-tilt: 1.9deg;
+}
+
+.arena-card-hover:nth-child(5n+5),
+*:nth-child(5n+5) > .arena-card-hover {
+  --arena-card-tilt: -1.5deg;
+}
+
+/* Content Card Hover Stops Entirely For Reduced Motion. */
+@media (prefers-reduced-motion: reduce) {
+  .arena-card-hover {
+    transition: none;
+    will-change: auto;
+  }
+
+  .arena-card-hover:hover {
+    transform: none;
+  }
+}
+
+/* Tactile Input Base, Search And Text Fields With The Same Hard Bottom Shadow.
+   Overflow Hidden Clips The Inner Input Corners To The Wrapper Radius,
+   So The Inner Input Never Pokes Out Of The Rounded Border. */
 .arena-tactile-input {
   background: var(--reference-surface);
   border: 2px solid var(--reference-border-subtle);
   border-radius: 14px;
   box-shadow: var(--reference-shadow-card);
+  overflow: hidden;
 }
 
 /* Tactile Input Focus, Emerald Border Keeps The Focus Visible. */
 .arena-tactile-input:focus-within {
   border-color: var(--reference-emerald-accent);
   box-shadow: var(--reference-shadow-card);
+}
+
+/* Tactile Tab Bar, Hub Tab Container With The Same Card Tokens.
+   Radius 14px, Same As The Search Box, So The Tab Bar And The
+   Search Read As One System. */
+.arena-tactile-tabbar {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--reference-surface);
+  border: 2px solid var(--reference-border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--reference-shadow-card);
+}
+
+/* Tactile Tab Button, Inner Radius Matching The Search Input.
+   Content Centered, So The Label Sits In The Middle Of The Tab. */
+.arena-tactile-tab {
+  justify-content: center;
+  border-radius: 14px;
+}
+
+/* Tactile Card Emerald Variant, Tinted Resume Strip Keeping Its Start Signal. */
+.arena-tactile-card-emerald {
+  background: #ecfdf5;
+  border-color: rgba(5, 150, 105, 0.4);
+}
+.dark .arena-tactile-card-emerald {
+  background: rgba(2, 44, 34, 0.5);
+  border-color: rgba(16, 185, 129, 0.4);
 }
 
 /* Mushaf Sheet, Warm Cream Paper For The Ayah Board. */
@@ -749,6 +849,12 @@
   border-color: #334155;
 }
 
+/* Translation Bar, Susun Arti Variant, Badge Pinned To The Top And Roomier Padding. */
+.arena-translation-bar-arti {
+  align-items: flex-start;
+  padding: 8px 10px;
+}
+
 /* Translation Bar Badge, Ayah Number Pill. */
 .arena-translation-badge {
   flex-shrink: 0;
@@ -823,6 +929,89 @@
   line-height: 1;
 }
 
+/* Button Hover, Same Tilt And Zoom As The Content Cards.
+   Every Button Leans A Little And Grows A Little On Hover, So Buttons
+   Feel As Playful As The Cards. The Tilt Angle Lives In A Custom
+   Property, Set Per Button Position By The Nth Child Rules Below, So
+   Neighbouring Buttons Lean In Different Directions. Transform Only,
+   So The Layout Never Shifts. The Transition List Is The Union Of
+   Every Property The Button Rules Animate, So Colour And Press
+   Feedback Keep Working. Disabled Buttons Never Tilt Or Zoom, And
+   The Press Down Feedback Still Wins While A Button Is Held, Because
+   The Hover Rule Skips The Active State. Bare Buttons Without A
+   Shared Class Opt In With .arena-button-hover. */
+.arena-tactile-button,
+.arena-header-button,
+.arena-word-chip:not(.arena-word-chip-empty),
+.arena-tactile-tab,
+.tahfiz-microphone-button,
+.arena-button-hover {
+  --arena-button-tilt: 1.2deg;
+  transition: transform 180ms ease-out, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.1s ease, filter 0.15s ease, border-bottom-width 0.1s ease;
+  will-change: transform;
+}
+
+.arena-tactile-button:hover:not(:disabled):not(:active),
+.arena-header-button:hover:not(:disabled):not(:active),
+.arena-word-chip:not(.arena-word-chip-empty):hover:not(:disabled):not(:active),
+.arena-tactile-tab:hover:not(:disabled):not(:active),
+.tahfiz-microphone-button:hover:not(:disabled):not(:active),
+.arena-button-hover:hover:not(:disabled):not(:active) {
+  transform: rotate(var(--arena-button-tilt)) scale(1.03);
+}
+
+/* Tilt Variation, Deterministic Per Position So It Is Stable Across
+   Server Render And Hydration. Five Angles, All Inside Minus Two
+   To Plus Two Degrees. Two Selector Shapes Cover Both Button
+   Structures: The Button As The Direct Sibling, And The Button
+   Inside A Link Wrapper. */
+:is(.arena-tactile-button, .arena-header-button, .arena-word-chip, .arena-tactile-tab, .tahfiz-microphone-button, .arena-button-hover):nth-child(5n+1),
+*:nth-child(5n+1) > :is(.arena-tactile-button, .arena-header-button, .arena-word-chip, .arena-tactile-tab, .tahfiz-microphone-button, .arena-button-hover) {
+  --arena-button-tilt: -1.8deg;
+}
+
+:is(.arena-tactile-button, .arena-header-button, .arena-word-chip, .arena-tactile-tab, .tahfiz-microphone-button, .arena-button-hover):nth-child(5n+2),
+*:nth-child(5n+2) > :is(.arena-tactile-button, .arena-header-button, .arena-word-chip, .arena-tactile-tab, .tahfiz-microphone-button, .arena-button-hover) {
+  --arena-button-tilt: 1.4deg;
+}
+
+:is(.arena-tactile-button, .arena-header-button, .arena-word-chip, .arena-tactile-tab, .tahfiz-microphone-button, .arena-button-hover):nth-child(5n+3),
+*:nth-child(5n+3) > :is(.arena-tactile-button, .arena-header-button, .arena-word-chip, .arena-tactile-tab, .tahfiz-microphone-button, .arena-button-hover) {
+  --arena-button-tilt: -1.1deg;
+}
+
+:is(.arena-tactile-button, .arena-header-button, .arena-word-chip, .arena-tactile-tab, .tahfiz-microphone-button, .arena-button-hover):nth-child(5n+4),
+*:nth-child(5n+4) > :is(.arena-tactile-button, .arena-header-button, .arena-word-chip, .arena-tactile-tab, .tahfiz-microphone-button, .arena-button-hover) {
+  --arena-button-tilt: 1.9deg;
+}
+
+:is(.arena-tactile-button, .arena-header-button, .arena-word-chip, .arena-tactile-tab, .tahfiz-microphone-button, .arena-button-hover):nth-child(5n+5),
+*:nth-child(5n+5) > :is(.arena-tactile-button, .arena-header-button, .arena-word-chip, .arena-tactile-tab, .tahfiz-microphone-button, .arena-button-hover) {
+  --arena-button-tilt: -1.5deg;
+}
+
+/* Button Hover Stops Entirely For Reduced Motion. */
+@media (prefers-reduced-motion: reduce) {
+  .arena-tactile-button,
+  .arena-header-button,
+  .arena-word-chip,
+  .arena-tactile-tab,
+  .tahfiz-microphone-button,
+  .arena-button-hover {
+    transition: none;
+    will-change: auto;
+  }
+
+  .arena-tactile-button:hover,
+  .arena-header-button:hover,
+  .arena-word-chip:hover,
+  .arena-tactile-tab:hover,
+  .tahfiz-microphone-button:hover,
+  .arena-button-hover:hover {
+    transform: none;
+  }
+}
+
 /* Instruction Text, Bold Muted Guidance Line. */
 .arena-instruction-text {
   margin: 0;
@@ -855,7 +1044,10 @@
 
 /* Arena Top Panel, Light Surface With Rounded Bottom Corners Only.
    The Panel Uses The Guide Box Surface So The Inner Boxes Read As A
-   Lighter Layer On Top, And The Middle Board Keeps The Page Background. */
+   Lighter Layer On Top, And The Middle Board Keeps The Page Background.
+   A Two Pixel Border And The Tactile Card Shadow Frame The Panel As A
+   Slab On The Canvas: Without Them The White Light Surface Blends
+   Into The Mint Canvas And The Panel Disappears. */
 .arena-top {
   flex-shrink: 0;
   display: flex;
@@ -864,7 +1056,9 @@
   padding: 8px 12px 10px;
   padding-top: calc(8px + env(safe-area-inset-top, 0px));
   background: var(--reference-surface);
+  border: 2px solid var(--reference-border-subtle);
   border-radius: 0 0 16px 16px;
+  box-shadow: var(--reference-shadow-card);
 }
 
 /* Arena Top Panel, Dark Surface With Rounded Bottom Corners Only. */
@@ -888,49 +1082,161 @@
   margin-bottom: 0.5rem;
 }
 
-/* Arena Scrollbar, KoperTrack Slim Auto Hiding Scrollbar Without Arrows.
+/* Global Scrollbar, Ported Exactly From KoperTrack.
+   Source: D:\Projects\Php\KoperTrack\resources\css\application.css
+   Lines 70 To 195 (WebKit Rules, Thumb Variable, Dark Variant, Corner,
+   And The Scrollbar None Utility) And DESIGN.md Section 5.3 (Six Pixel
+   Slim Auto Hiding Scrollbar, Stable Gutter). The Same Rules Cover
+   Every Scrollable Area In This App: The Page Itself, The Arena Board,
+   Hub Tab Content, Dialogs, And Lists. The Old Arena Middle Only Rules
+   Are Gone, The Style Lives Here Once.
    Chromium And Safari Use The WebKit Rules Below, Firefox Ignores Them
    Entirely And Uses The Standard Properties In The Moz Document Block.
    The Two Engines Must Never Share One Rule: MDN Notes That A Non Auto
    Scrollbar Color Makes Browsers Ignore The WebKit Scrollbar Rules,
    Which Is Why The Native Arrow Buttons Appeared On Chromium. */
-.arena-middle::-webkit-scrollbar {
-  width: 6px;
+::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
 }
-.arena-middle::-webkit-scrollbar-track {
-  background: transparent;
+
+/* Completely Eliminate All Arrow And Stepper Buttons. */
+::-webkit-scrollbar-button,
+*::-webkit-scrollbar-button,
+::-webkit-scrollbar-button:single-button,
+*::-webkit-scrollbar-button:single-button,
+::-webkit-scrollbar-button:vertical:decrement,
+::-webkit-scrollbar-button:vertical:increment,
+::-webkit-scrollbar-button:horizontal:decrement,
+::-webkit-scrollbar-button:horizontal:increment {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
 }
-.arena-middle::-webkit-scrollbar-thumb {
-  background: transparent;
-  border-radius: 999px;
+
+::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track {
+  background: transparent !important;
 }
-.arena-middle:hover::-webkit-scrollbar-thumb {
-  background: #475569;
+
+/* Auto Hide Driven By The Thumb Variable On The Container: Idle
+   Transparent, Visible While The Content Is Hovered. The Arena
+   Middle Is Listed Because It Scrolls Through Its Own CSS Overflow,
+   Not Through A Tailwind Utility Class. */
+.arena-middle,
+.custom-scrollbar,
+.overflow-y-auto,
+.overflow-y-scroll,
+.overflow-x-auto,
+.overflow-auto,
+html,
+body {
+  --sb-thumb: transparent;
 }
-.arena-middle::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
+
+.arena-middle:hover,
+.custom-scrollbar:hover,
+.overflow-y-auto:hover,
+.overflow-y-scroll:hover,
+.overflow-x-auto:hover,
+.overflow-auto:hover,
+html:hover,
+body:hover {
+  --sb-thumb: rgba(100, 116, 139, 0.38);
 }
-.arena-middle::-webkit-scrollbar-corner {
-  background: transparent;
+
+.dark .arena-middle:hover,
+.dark .custom-scrollbar:hover,
+.dark .overflow-y-auto:hover,
+.dark .overflow-y-scroll:hover,
+.dark .overflow-x-auto:hover,
+.dark .overflow-auto:hover,
+.dark body:hover,
+html.dark .arena-middle:hover,
+html.dark .custom-scrollbar:hover,
+html.dark .overflow-y-auto:hover,
+html.dark .overflow-y-scroll:hover,
+html.dark .overflow-x-auto:hover,
+html.dark .overflow-auto:hover,
+html.dark body:hover {
+  --sb-thumb: rgba(255, 255, 255, 0.25);
+}
+
+/* Scrollbar Thumb Adopts The Container Variable. */
+::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb {
+  background-color: var(--sb-thumb, transparent) !important;
+  border-radius: 9999px !important;
+  transition: background-color 0.15s ease;
+}
+
+/* Direct Hover On The Scrollbar Thumb Itself. */
+::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.65) !important;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover,
+html.dark ::-webkit-scrollbar-thumb:hover,
+.dark *::-webkit-scrollbar-thumb:hover,
+html.dark *::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+::-webkit-scrollbar-thumb:active,
+*::-webkit-scrollbar-thumb:active {
+  background-color: var(--ui-primary, #10b981) !important;
+}
+
+::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-corner {
+  background: transparent !important;
+}
+
+/* Utility To Completely Remove Scrollbars Where Needed. */
+.scrollbar-none {
+  scrollbar-width: none !important;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 /* Firefox Scrollbar, Standard Properties Only, Thin Width And Auto Hiding Thumb.
    Firefox Accepts No Pixel Width, Thin Is About Eight Pixels, And The Thumb
-   Has No Border Radius, So It Stays Rectangular Unlike The WebKit Pill. */
+   Has No Border Radius, So It Stays Rectangular Unlike The WebKit Pill.
+   KoperTrack Has No Firefox Rule, So The Hover Colour Keeps The Arena
+   Value That Was Already Here. */
 @-moz-document url-prefix() {
-  .arena-middle {
+  .arena-middle,
+  .custom-scrollbar,
+  .overflow-y-auto,
+  .overflow-y-scroll,
+  .overflow-x-auto,
+  .overflow-auto,
+  html,
+  body {
     scrollbar-width: thin;
     scrollbar-color: transparent transparent;
   }
-  .arena-middle:hover {
+  .arena-middle:hover,
+  .custom-scrollbar:hover,
+  .overflow-y-auto:hover,
+  .overflow-y-scroll:hover,
+  .overflow-x-auto:hover,
+  .overflow-auto:hover,
+  html:hover,
+  body:hover {
     scrollbar-color: #475569 transparent;
   }
 }
 
 /* Arena Bottom Panel, Light Surface With Rounded Top Corners Only.
-   Same Surface And Radius As The Top Panel, Mirrored Corners. */
+   Same Surface, Border, Shadow, And Radius As The Top Panel,
+   Mirrored Corners. */
 .arena-bottom {
   flex-shrink: 0;
   display: flex;
@@ -939,12 +1245,109 @@
   padding: 10px 12px 8px;
   padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
   background: var(--reference-surface);
+  border: 2px solid var(--reference-border-subtle);
   border-radius: 16px 16px 0 0;
+  box-shadow: var(--reference-shadow-card);
 }
 
 /* Arena Bottom Panel, Dark Surface With Rounded Top Corners Only. */
 .dark .arena-bottom {
   background: #182230;
+}
+
+/* Site Header Panel, Same Arena Panel Surface As The Arena Top Panel.
+   The Global Header Uses The Same Surface, Border, Shadow, And Rounded
+   Bottom Corners As The Arena Top Panel So The Header Reads As A Slab
+   On The Canvas In Both Themes. The Content Inside Stays Unchanged. */
+.site-header-panel {
+  background: var(--reference-surface);
+  border: 2px solid var(--reference-border-subtle);
+  border-radius: 0 0 16px 16px;
+  box-shadow: var(--reference-shadow-card);
+}
+
+/* Site Header Panel, Dark Surface With Rounded Bottom Corners Only. */
+.dark .site-header-panel {
+  background: #182230;
+}
+
+/* Arena Top And Bottom Panels And The Site Header Panel, Relative
+   Position And Hidden Overflow So The Floating Decor Shapes Stay
+   Clipped Inside The Rounded Corners And Never Cover The Panel Content. */
+.arena-top,
+.arena-bottom,
+.site-header-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Arena Panel And Site Header Content Stays Above The Floating Decor Shapes. */
+.arena-top > *:not(.arena-panel-decor),
+.arena-bottom > *:not(.arena-panel-decor),
+.site-header-panel > *:not(.arena-panel-decor) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Arena Panel Decor Container, Absolute Layer Behind The Content,
+   Clipped To The Panel Shape, Never Interactive. */
+.arena-panel-decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Arena Decor Shape, Slow Drift Animation, Transform Only So It Stays
+   On The Compositor. Each Shape Carries Its Own Random Distance,
+   Duration, And Delay As CSS Custom Properties. The Base Rotation
+   Comes From The Arena Shape Rotate Property, Because The Animation
+   Replaces The Whole Transform And Would Otherwise Drop The Tilt. */
+.arena-decor-shape {
+  animation: arena-decor-drift var(--arena-drift-duration, 20s) ease-in-out var(--arena-drift-delay, 0s) infinite alternate;
+  will-change: transform;
+}
+
+@keyframes arena-decor-drift {
+  from {
+    transform: rotate(var(--arena-shape-rotate, 0deg)) translate(0, 0);
+  }
+  to {
+    transform: rotate(calc(var(--arena-shape-rotate, 0deg) + var(--arena-drift-rotate, 0deg))) translate(var(--arena-drift-x, 12px), var(--arena-drift-y, -12px));
+  }
+}
+
+/* Arena Decor Shape Tints, Light Theme: Emerald And Ink At Low
+   Opacity So The Shapes Read On The White Panel Without Competing
+   With The Text And Buttons. The Opacity Is Higher Than The Dark
+   Theme Because The Drift Must Stay Visible On White. */
+.arena-decor-shape-emerald {
+  background: rgba(16, 185, 129, 0.16);
+}
+.arena-decor-shape-slate {
+  background: rgba(15, 42, 34, 0.12);
+}
+.arena-decor-shape-glow {
+  background: rgba(16, 185, 129, 0.2);
+}
+
+/* Arena Decor Shape Tints, Dark Theme: The Same Emerald Stays, The
+   Slate Shape Becomes White So It Still Reads On The Navy Panel. */
+.dark .arena-decor-shape-emerald {
+  background: rgba(16, 185, 129, 0.12);
+}
+.dark .arena-decor-shape-slate {
+  background: rgba(255, 255, 255, 0.05);
+}
+.dark .arena-decor-shape-glow {
+  background: rgba(16, 185, 129, 0.16);
+}
+
+/* Arena Decor Animation Stops Entirely For Reduced Motion. */
+@media (prefers-reduced-motion: reduce) {
+  .arena-decor-shape {
+    animation: none;
+  }
 }
 
 /* Wide Desktop Arena Panels, Wider Centered Slab, Never Full Bleed.

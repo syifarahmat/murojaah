@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { parseLevelQuery } from '~/utils/level'
+
 definePageMeta({ layout: 'arena' })
 
 /* One Tajweed Segment Inside A Word, Coloured By Its Tajweed Rule Class. */
@@ -79,9 +81,9 @@ const ARABIC_INDIC_DIGITS: string[] = ['٠', '١', '٢', '٣', '٤', '٥', '٦',
 
 /* Level Names Shown In The Arena Header Subtitle. */
 const arenaLevelNameByLevel: Record<number, string> = {
-  1: 'Bayangan Tipis',
-  2: 'Tanpa Bayangan',
-  3: 'Buta Hafalan'
+  1: 'Pemula',
+  2: 'Menengah',
+  3: 'Mahir'
 }
 
 /* Dark Chip Border Colors Cycle By Shuffled Chip Order, Reference Palette. */
@@ -107,10 +109,7 @@ const selectedSurahNumber = computed(() => {
   const parsedSurahNumber = Number(route.query.surah)
   return Number.isNaN(parsedSurahNumber) ? 114 : parsedSurahNumber
 })
-const selectedLevel = computed(() => {
-  const parsedLevel = Number(route.query.level)
-  return parsedLevel >= 1 && parsedLevel <= 3 ? parsedLevel : 1
-})
+const selectedLevel = computed(() => parseLevelQuery(route.query.level))
 
 /* Fetch The Selected Surah From The Server Endpoint. */
 const { data: surahDetail, pending: isSurahLoading, error: surahError } = await useFetch<SurahDetail>(() => `/api/quran/surah/${selectedSurahNumber.value}`)
@@ -159,7 +158,7 @@ const isTranslationHintVisible = computed(() => selectedLevel.value === 1)
 const areChunkSlotsVisible = computed(() => selectedLevel.value === 2)
 
 /* Level Name For The Arena Header Subtitle. */
-const selectedLevelName = computed(() => arenaLevelNameByLevel[selectedLevel.value] ?? 'Bayangan Tipis')
+const selectedLevelName = computed(() => arenaLevelNameByLevel[selectedLevel.value] ?? 'Pemula')
 
 /* Current Guide Step, Clamped To The Guide Step List. */
 const currentGuideStep = computed(() => {
@@ -721,6 +720,8 @@ onUnmounted(() => {
     <div v-else class="arena-layout">
       <!-- Fixed Top Region, Header And Stats Stay Above The Board. -->
       <div class="arena-top">
+      <!-- Panel Decor, Floating Rounded Shapes Behind The Panel Content. -->
+      <ArenaPanelDecor />
       <!-- Arena Header, Reference Topbar Layout. -->
       <header :class="isArenaHeaderHidden ? 'arena-header-bar arena-header-bar-hidden' : 'arena-header-bar'">
         <UTooltip text="Keluar dari arena">
@@ -852,12 +853,13 @@ onUnmounted(() => {
             Masya Allah, Surah Selesai
           </h2>
           <div class="mt-4 flex justify-center gap-1">
-            <UIcon
-              v-for="starIndex in 3"
-              :key="starIndex"
-              name="i-lucide-star"
-              :class="starIndex <= earnedStars ? 'fill-amber-500 text-5xl text-amber-500' : 'text-5xl text-[#b7d2c6] dark:text-[#475569]'"
-            />
+            <!-- Rating Renders On Client Only To Avoid Hydration Mismatch. -->
+            <ClientOnly>
+              <UInputRating :model-value="earnedStars" :length="3" readonly color="warning" class="gap-1" :ui="{ item: 'size-12', icon: 'size-12 fill-amber-500 text-amber-500', emptyIcon: 'text-[#b7d2c6] dark:text-[#475569]' }" aria-label="Bintang yang didapat" />
+              <template #fallback>
+                <span class="inline-flex items-center gap-1" aria-label="Bintang yang didapat"><UIcon v-for="starIndex in 3" :key="starIndex" name="i-lucide-star" :class="starIndex <= earnedStars ? 'size-12 fill-amber-500 text-amber-500' : 'size-12 text-[#b7d2c6] dark:text-[#475569]'" /></span>
+              </template>
+            </ClientOnly>
           </div>
           <p class="mt-3 text-muted">
             Kamu mendapat {{ earnedStars }} dari 3 bintang dan hadiah 1 nyawa
@@ -951,8 +953,10 @@ onUnmounted(() => {
 
       <!-- Fixed Bottom Region, Translation Instruction And Chips Stay Below The Board. -->
       <div v-if="currentAyah && (gamePhase === 'playing' || gamePhase === 'ayahCompleted')" class="arena-bottom">
+      <!-- Panel Decor, Floating Rounded Shapes Behind The Panel Content. -->
+      <ArenaPanelDecor />
         <!-- Translation Assembly Line For The Ayah Currently Being Played. -->
-        <div ref="translationBarElement" class="arena-translation-bar">
+        <div ref="translationBarElement" class="arena-translation-bar arena-translation-bar-arti">
           <span class="arena-translation-badge">
             Ayat {{ currentAyah.number }}
           </span>

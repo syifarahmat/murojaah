@@ -84,7 +84,7 @@ const speedChoiceList: SpeedChoice[] = [
 const RECITER_NAME = 'Mishary Rashid Alafasy'
 
 /* Fetch The Juz 30 Surah List From The Server Endpoint. */
-const { data: surahList, pending: isSurahListLoading, error: surahListError } = await useFetch<SurahSummary[]>('/api/quran/juz30')
+const { data: surahList, pending: isSurahListLoading, error: surahListError } = await useFetch<SurahSummary[]>('/api/quran/juz/30')
 
 /* Selected Surah Defaults To An Nas, The Last Surah Of Juz 30. */
 const selectedSurahNumber = ref(114)

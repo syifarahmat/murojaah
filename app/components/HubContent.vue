@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { DEVELOPMENT_UNLOCK_ALL } from '~/utils/developmentunlock'
+import { JUZ_SUMMARY_LIST } from '~/utils/juzmetadata'
+import { LEVEL_WORD_BY_NUMBER } from '~/utils/level'
 
 /* Surah Metadata Shape Returned By The All Surahs List Endpoint. */
 interface SurahMetadata {
@@ -31,16 +33,34 @@ interface IqroVolume {
   pageCount: number
 }
 
+/* Revelation Place Labels In Latin And Arabic, Keyed By The Stored Latin Value. */
+const REVELATION_PLACE_LABEL_LATIN: Record<string, string> = { makkah: 'Makkiyah', madinah: 'Madaniyah' }
+const REVELATION_PLACE_LABEL_ARABIC: Record<string, string> = { makkah: 'مكية', madinah: 'مدنية' }
+
+/* Map A Stored Revelation Place Value To Its Latin Display Label. */
+function revelationPlaceLabelLatin(revelationPlace: string): string {
+  return REVELATION_PLACE_LABEL_LATIN[revelationPlace] ?? revelationPlace
+}
+
+/* Map A Stored Revelation Place Value To Its Arabic Display Label. */
+function revelationPlaceLabelArabic(revelationPlace: string): string {
+  return REVELATION_PLACE_LABEL_ARABIC[revelationPlace] ?? revelationPlace
+}
+
 /* Free Content Is Al Fatihah Plus Every Surah In Juz 30. */
 const FREE_SURAH_NUMBER = 1
 const JUZ_THIRTY_FIRST_SURAH = 78
 const TOTAL_SURAH_COUNT = 114
 
-/* Level Choices, Named After The Reference Level Names. */
+/* Juz Filter Bounds, Only Juz One To Thirty Can Filter The Surah List. */
+const FIRST_JUZ_NUMBER = 1
+const LAST_JUZ_NUMBER = 30
+
+/* Level Choices, Named By Difficulty For The Player. */
 const levelChoiceList: LevelChoice[] = [
-  { level: 1, name: 'Bayangan Tipis', description: 'Kata bayangan terlihat sebagai petunjuk' },
-  { level: 2, name: 'Tanpa Bayangan', description: 'Kotak kosong, terjemahan masih terlihat' },
-  { level: 3, name: 'Buta Hafalan', description: 'Terjemahan disembunyikan' }
+  { level: 1, name: 'Pemula', description: 'Kata bayangan terlihat sebagai petunjuk' },
+  { level: 2, name: 'Menengah', description: 'Kotak kosong, terjemahan masih terlihat' },
+  { level: 3, name: 'Mahir', description: 'Terjemahan disembunyikan' }
 ]
 
 /* Iqro Volumes, Volume One Holds 31 Pages And Volumes Two To Six Hold 30 Each. */
@@ -71,10 +91,23 @@ const activeHubTab = computed<HubTab>(() => {
   return matchedTab?.value ?? 'surat'
 })
 
-/* Switch Tab By Replacing Only The Tab Query Parameter. */
+/* Switch Tab By Replacing Only The Tab Query Parameter, Dropping Any Juz Filter. */
 function switchHubTab(targetTab: HubTab) {
-  router.replace({ query: { ...route.query, tab: targetTab } })
+  router.replace({ query: { ...route.query, tab: targetTab, juz: undefined } })
 }
+
+/* Active Juz Filter From The Juz Query Parameter, Invalid Values Show All Surahs. */
+const activeJuzFilter = computed(() => {
+  const requestedJuz = route.query.juz
+  if (typeof requestedJuz !== 'string') {
+    return null
+  }
+  const requestedJuzNumber = Number(requestedJuz)
+  if (!Number.isInteger(requestedJuzNumber) || requestedJuzNumber < FIRST_JUZ_NUMBER || requestedJuzNumber > LAST_JUZ_NUMBER) {
+    return null
+  }
+  return JUZ_SUMMARY_LIST.find((juzSummary) => juzSummary.juz === requestedJuzNumber) ?? null
+})
 
 /* Search Matches Latin Name, Arabic Name, Meaning, Or Surah Number. */
 const surahSearchKeyword = ref('')
@@ -82,11 +115,15 @@ function normalizeSearchText(searchText: string) {
   return searchText.toLowerCase().replace(/[\s\-'’]+/g, '')
 }
 const filteredSurahList = computed(() => {
+  const juzFilter = activeJuzFilter.value
+  const juzFilteredList = juzFilter
+    ? (surahMetadataList.value ?? []).filter((surahMetadata) => surahMetadata.number >= juzFilter.surahStart && surahMetadata.number <= juzFilter.surahEnd)
+    : (surahMetadataList.value ?? [])
   const normalizedKeyword = normalizeSearchText(surahSearchKeyword.value)
   if (!normalizedKeyword) {
-    return surahMetadataList.value ?? []
+    return juzFilteredList
   }
-  return (surahMetadataList.value ?? []).filter((surahMetadata) => {
+  return juzFilteredList.filter((surahMetadata) => {
     const searchableText = normalizeSearchText(`${surahMetadata.nameLatin} ${surahMetadata.nameArabic} ${surahMetadata.meaningId} ${surahMetadata.number}`)
     return searchableText.includes(normalizedKeyword)
   })
@@ -112,10 +149,11 @@ function openGameSetup(surahMetadata: SurahMetadata) {
 /* Play Link Follows The Arena Route Contract For Each Mode. */
 const playLink = computed(() => {
   const surahNumber = selectedSurah.value?.number ?? TOTAL_SURAH_COUNT
+  const levelWord = LEVEL_WORD_BY_NUMBER[selectedLevel.value] ?? 'beginner'
   if (selectedGameMode.value === 'arrangemeaning') {
-    return `/play/arrangemeaning/?surah=${surahNumber}&level=${selectedLevel.value}`
+    return `/play/arrangemeaning/?surah=${surahNumber}&level=${levelWord}`
   }
-  return `/play/?surah=${surahNumber}&sub_session=1&mode=arrangeayah&level=${selectedLevel.value}`
+  return `/play/?surah=${surahNumber}&sub_session=1&mode=arrangeayah&level=${levelWord}`
 })
 
 /* Unlock Upsell Dialog State For Locked Surahs And Locked Juz. */
@@ -128,7 +166,7 @@ function openUpsellDialog() {
 <template>
   <div>
     <!-- Hero Heading With The Free Account Note And The Unlock Button. -->
-    <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+    <div class="arena-tactile-card mb-4 flex flex-wrap items-end justify-between gap-3 p-4">
       <div>
         <h1 class="font-display text-3xl font-bold">
           Selamat Belajar
@@ -159,13 +197,13 @@ function openUpsellDialog() {
     </NuxtLink>
 
     <!-- Hub Tabs, Synced With The Tab Query Parameter. -->
-    <div class="mb-4 flex gap-1 rounded-full bg-elevated p-1 ring-1 ring-inset ring-accented" role="tablist" aria-label="Tab Hub">
-      <UButton size="sm"
+    <div class="arena-tactile-tabbar mb-4" role="tablist" aria-label="Tab Hub">
+      <UButton size="lg"
         v-for="hubTab in hubTabList"
         :key="hubTab.value"
         :color="activeHubTab === hubTab.value ? 'primary' : 'neutral'"
         :variant="activeHubTab === hubTab.value ? 'solid' : 'ghost'"
-        class="flex-1 rounded-full font-display"
+        class="arena-tactile-tab flex-1 font-display"
         role="tab"
         :aria-selected="activeHubTab === hubTab.value"
         @click="switchHubTab(hubTab.value)"
@@ -177,7 +215,7 @@ function openUpsellDialog() {
     <!-- Surat Tab, Resume Strip, Search, And The 114 Surah Grid. -->
     <div v-if="activeHubTab === 'surat'">
       <!-- Resume Strip, First Hafalan Starts With An Nas. -->
-      <div class="mb-3 flex items-center justify-between gap-3 rounded-2xl border-2 border-emerald-600/40 bg-emerald-50 p-3.5 dark:border-emerald-500/40 dark:bg-emerald-950/50">
+      <div class="arena-tactile-card arena-tactile-card-emerald mb-3 flex items-center justify-between gap-3 p-3.5">
         <div class="min-w-0">
           <p class="text-xs font-extrabold">
             Mulai hafalan pertama
@@ -186,7 +224,7 @@ function openUpsellDialog() {
             Surat 114 · An-Nas
           </p>
         </div>
-        <UButton to="/play/?surah=114&sub_session=1&mode=arrangeayah&level=1" class="arena-tactile-button arena-tactile-button-emerald" trailing-icon="i-lucide-chevron-right">
+        <UButton to="/play/?surah=114&sub_session=1&mode=arrangeayah&level=beginner" class="arena-tactile-button arena-tactile-button-emerald" trailing-icon="i-lucide-chevron-right">
           Mulai
         </UButton>
       </div>
@@ -196,6 +234,7 @@ function openUpsellDialog() {
         v-model="surahSearchKeyword"
         icon="i-lucide-search"
         size="lg"
+        variant="none"
         placeholder="Cari surat An-Nas, Al-Mulk, Yasin, nomor surat..."
         aria-label="Cari dari 114 Surat Al-Quran"
         class="arena-tactile-input mb-3 w-full"
@@ -222,13 +261,13 @@ function openUpsellDialog() {
         description="Coba kata kunci lain, misalnya nama latin, nama Arab, arti, atau nomor surah."
       />
 
-      <!-- Surah Cards, One Card Per Surah, Locked Surahs Show A Lock. -->
+      <!-- Surah Cards, One Card Per Surah, Free Surahs Show An Open Lock Above The Stars, Locked Surahs Show A Lock. -->
       <div v-else class="grid grid-cols-2 gap-2.5 min-[600px]:grid-cols-3 min-[600px]:gap-3 min-[900px]:grid-cols-4 min-[900px]:gap-3.5">
         <button
           v-for="surahMetadata in filteredSurahList"
           :key="surahMetadata.number"
           type="button"
-          class="arena-tactile-card flex min-h-32 flex-col justify-between p-3 text-left transition hover:border-emerald-600"
+          class="arena-tactile-card arena-card-hover flex min-h-32 flex-col justify-between p-3 text-left transition hover:border-emerald-600"
           :class="isSurahFree(surahMetadata.number) ? '' : 'bg-muted text-muted'"
           @click="isSurahFree(surahMetadata.number) ? openGameSetup(surahMetadata) : openUpsellDialog()"
         >
@@ -236,8 +275,13 @@ function openUpsellDialog() {
             <span class="inline-flex size-6.5 items-center justify-center rounded-full text-xs font-extrabold" :class="isSurahFree(surahMetadata.number) ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400' : 'border border-accented bg-elevated text-muted'">
               {{ surahMetadata.number }}
             </span>
-            <span v-if="isSurahFree(surahMetadata.number)" class="font-quran text-xl text-emerald-700 dark:text-emerald-400" dir="rtl" lang="ar">
-              {{ surahMetadata.nameArabic }}
+            <span v-if="isSurahFree(surahMetadata.number)" class="flex flex-col items-end">
+              <span class="font-quran surah-card-arabic-tight text-xl text-emerald-700 dark:text-emerald-400" dir="rtl" lang="ar">
+                {{ surahMetadata.nameArabic }}
+              </span>
+              <span class="font-quran surah-card-arabic-tight text-xs text-emerald-700 dark:text-emerald-400" dir="rtl" lang="ar">
+                {{ revelationPlaceLabelArabic(surahMetadata.revelationPlace) }}
+              </span>
             </span>
             <UIcon v-else name="i-lucide-lock" class="size-4 text-muted" />
           </span>
@@ -247,8 +291,15 @@ function openUpsellDialog() {
           </span>
           <span v-if="isSurahFree(surahMetadata.number)" class="flex items-center justify-between gap-2 text-xs font-bold text-muted">
             <span>Juz {{ surahMetadata.juz }} · {{ surahMetadata.ayahCount }} ayat</span>
-            <span class="inline-flex gap-0.5" aria-label="Belum ada bintang">
-              <UIcon v-for="starIndex in 3" :key="starIndex" name="i-lucide-star" class="size-3.5 text-muted" />
+            <span class="flex flex-col items-end gap-1">
+              <UIcon name="i-lucide-lock-open" class="size-3.5 text-emerald-700 dark:text-emerald-400" aria-label="Surah terbuka" />
+              <!-- Rating Renders On Client Only To Avoid Hydration Mismatch. -->
+              <ClientOnly>
+                <UInputRating :model-value="0" :length="3" readonly color="warning" size="sm" :ui="{ icon: 'fill-amber-500 text-amber-500' }" aria-label="Belum ada bintang" />
+                <template #fallback>
+                  <span class="inline-flex items-center gap-0.5" aria-label="Belum ada bintang"><UIcon v-for="starIndex in 3" :key="starIndex" name="i-lucide-star" class="size-4 text-muted" /></span>
+                </template>
+              </ClientOnly>
             </span>
           </span>
           <span v-else class="flex items-center justify-between gap-2 text-xs font-bold text-muted">
@@ -261,10 +312,7 @@ function openUpsellDialog() {
 
     <!-- Juz Tab, Thirty Juz Cards, Only Juz 30 Is Playable. -->
     <div v-else-if="activeHubTab === 'juz'">
-      <p v-if="DEVELOPMENT_UNLOCK_ALL" class="mb-3 text-sm font-semibold text-muted">
-        Semua 30 juz terbuka dimainkan di mode pengembangan.
-      </p>
-      <p v-else class="mb-3 text-sm font-semibold text-muted">
+      <p class="mb-3 text-sm font-semibold text-muted">
         Juz 30 gratis dimainkan. Juz 1 sampai 29 dibuka dengan paket Buka Seluruh 30 Juz.
       </p>
       <JuzCardGrid />
@@ -272,15 +320,12 @@ function openUpsellDialog() {
 
     <!-- Iqro Tab, Six Volumes Holding 181 Pages In Total, All Free. -->
     <div v-else-if="activeHubTab === 'iqro'">
-      <p class="mb-3 text-sm font-semibold text-muted">
-        Iqro 1 sampai 6 ~ 181 halaman ~ Gratis untuk semua.
-      </p>
       <div class="grid grid-cols-2 gap-2.5 min-[600px]:grid-cols-3 min-[600px]:gap-3 min-[900px]:grid-cols-4 min-[900px]:gap-3.5">
         <NuxtLink
           v-for="iqroVolume in iqroVolumeList"
           :key="iqroVolume.volume"
           :to="`/iqro/?jilid=${iqroVolume.volume}`"
-          class="arena-tactile-card flex min-h-32 flex-col justify-between p-3 transition hover:border-emerald-600"
+          class="arena-tactile-card arena-card-hover flex min-h-32 flex-col justify-between p-3 transition hover:border-emerald-600"
         >
           <span class="flex items-center justify-between gap-2">
             <span class="inline-flex size-6.5 items-center justify-center rounded-full bg-emerald-100 text-xs font-extrabold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400">
@@ -292,8 +337,9 @@ function openUpsellDialog() {
             <span class="font-display block text-base font-bold text-highlighted">Iqro {{ iqroVolume.volume }}</span>
             <span class="block text-xs font-semibold text-muted">{{ iqroVolume.pageCount }} halaman</span>
           </span>
-          <span>
+          <span class="flex items-center justify-between gap-2">
             <UBadge color="success" variant="soft" size="sm">Gratis</UBadge>
+            <UIcon name="i-lucide-lock-open" class="size-3.5 text-emerald-700 dark:text-emerald-400" aria-label="Iqro terbuka" />
           </span>
         </NuxtLink>
       </div>
@@ -342,7 +388,16 @@ function openUpsellDialog() {
     </div>
 
     <!-- Game Setup Dialog, Mode And Level Choice Before Playing. -->
-    <UModal v-model:open="isGameSetupOpen" :title="selectedSurah ? selectedSurah.nameLatin : 'Pilih Permainan'">
+    <UModal v-model:open="isGameSetupOpen">
+      <template #title>
+        <span v-if="selectedSurah" class="flex items-baseline gap-2">
+          <span>{{ selectedSurah.nameLatin }}</span>
+          <span class="text-sm font-semibold text-muted">
+            {{ revelationPlaceLabelLatin(selectedSurah.revelationPlace) }}
+          </span>
+        </span>
+        <span v-else>Pilih Permainan</span>
+      </template>
       <template #body>
         <div v-if="selectedSurah" class="space-y-5">
           <div class="flex items-start justify-between gap-3">
@@ -351,8 +406,13 @@ function openUpsellDialog() {
                 Juz {{ selectedSurah.juz }} · {{ selectedSurah.ayahCount }} ayat · {{ selectedSurah.meaningId }}
               </p>
             </div>
-            <span class="font-quran text-3xl text-emerald-700 dark:text-emerald-400" dir="rtl" lang="ar">
-              {{ selectedSurah.nameArabic }}
+            <span class="flex items-start gap-2">
+              <span class="font-quran pt-2.5 text-sm text-emerald-700 dark:text-emerald-400" dir="rtl" lang="ar">
+                {{ revelationPlaceLabelArabic(selectedSurah.revelationPlace) }}
+              </span>
+              <span class="font-quran text-3xl text-emerald-700 dark:text-emerald-400" dir="rtl" lang="ar">
+                {{ selectedSurah.nameArabic }}
+              </span>
             </span>
           </div>
           <div>
@@ -392,12 +452,14 @@ function openUpsellDialog() {
         </div>
       </template>
       <template #footer>
-        <UButton class="arena-tactile-button arena-tactile-button-secondary" @click="isGameSetupOpen = false">
-          Batal
-        </UButton>
-        <UButton :to="playLink" class="arena-tactile-button arena-tactile-button-emerald" trailing-icon="i-lucide-play">
-          Mulai
-        </UButton>
+        <div class="flex w-full justify-end gap-2">
+          <UButton class="arena-tactile-button arena-tactile-button-secondary w-28" @click="isGameSetupOpen = false">
+            Batal
+          </UButton>
+          <UButton :to="playLink" class="arena-tactile-button arena-tactile-button-emerald w-28" trailing-icon="i-lucide-play">
+            Mulai
+          </UButton>
+        </div>
       </template>
     </UModal>
 

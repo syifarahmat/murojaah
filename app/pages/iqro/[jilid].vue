@@ -128,7 +128,7 @@ const nextPage = computed(() => selectedPage.value > 0 && selectedPage.value < p
           :to="`/iqro/${volumeNumber}?halaman=${pageNumber}`"
         >
           <UCard
-            class="arena-tactile-card text-center transition hover:border-emerald-500 hover:shadow-md"
+            class="arena-tactile-card arena-card-hover text-center transition hover:border-emerald-500 hover:shadow-md"
             :class="selectedPage === pageNumber ? 'border-emerald-600 ring-2 ring-emerald-500' : ''"
           >
             <p class="text-xs font-bold text-zinc-500 dark:text-zinc-400">

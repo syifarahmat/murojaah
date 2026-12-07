@@ -48,23 +48,22 @@ const totalPageCount = computed(() => iqroVolumes.reduce((total, iqroVolume) => 
         :key="iqroVolume.jilid"
         :to="`/iqro/${iqroVolume.jilid}`"
       >
-        <UCard class="arena-tactile-card transition hover:border-emerald-500 hover:shadow-md">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <p class="font-display text-lg font-bold">
-                Jilid {{ iqroVolume.jilid }}
-              </p>
-              <p class="mt-1 text-sm font-semibold text-zinc-500 dark:text-zinc-400">
-                {{ iqroVolume.pageCount }} halaman
-              </p>
-            </div>
-            <UBadge color="success" variant="subtle">
-              Gratis
-            </UBadge>
-          </div>
-          <div class="mt-4 flex items-center gap-2 text-sm font-bold text-emerald-700 dark:text-emerald-400">
-            <UIcon name="i-lucide-book-open" />
-            Buka Jilid {{ iqroVolume.jilid }}
+        <UCard class="arena-tactile-card arena-card-hover transition hover:border-emerald-500 hover:shadow-md">
+          <div class="flex min-h-32 flex-col justify-between gap-2">
+            <span class="flex items-center justify-between gap-2">
+              <span class="inline-flex size-6.5 items-center justify-center rounded-full bg-emerald-100 text-xs font-extrabold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400">
+                {{ iqroVolume.jilid }}
+              </span>
+              <UIcon name="i-lucide-book-open" class="size-5 text-emerald-700 dark:text-emerald-400" />
+            </span>
+            <span class="block">
+              <span class="font-display block text-base font-bold text-highlighted">Jilid {{ iqroVolume.jilid }}</span>
+              <span class="block text-xs font-semibold text-muted">{{ iqroVolume.pageCount }} halaman</span>
+            </span>
+            <span class="flex items-center justify-between gap-2">
+              <UBadge color="success" variant="soft" size="sm">Gratis</UBadge>
+              <UIcon name="i-lucide-lock-open" class="size-3.5 text-emerald-700 dark:text-emerald-400" aria-label="Iqro terbuka" />
+            </span>
           </div>
         </UCard>
       </NuxtLink>

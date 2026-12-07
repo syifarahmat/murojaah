@@ -1060,19 +1060,69 @@ serupa di file lain:
   dan `.arena-tactile-card-selected` (border emerald, kartu
   terpilih). Hover kartu memakai border emerald lewat aturan
   di `main.css`.
+* **Hover kartu konten:** class `.arena-card-hover` di samping
+  `.arena-tactile-card` pada semua kartu konten (surah, juz,
+  Iqro', kartu ayat detail). Saat hover kartu miring acak
+  deterministik (-2° sampai +2°, variasi `nth-child`, aman SSR,
+  tanpa `Math.random()` saat render) dan membesar 1.03x;
+  border emerald saat hover tetap jalan. `prefers-reduced-motion`
+  mematikan efek. Jangan dipakai pada kartu header, banner,
+  strip, panel baca, dialog, atau tombol (D51).
+* **Hover tombol:** semua tombol miring acak deterministik
+  (-2° sampai +2°, variasi `nth-child`, aman SSR, tanpa
+  `Math.random()` saat render) dan membesar 1.03x saat hover,
+  transisi transform 180ms — aturan yang sama untuk
+  `.arena-tactile-button`, `.arena-header-button`,
+  `.arena-word-chip` (termasuk chip jawaban Arab Susun Ayat dan
+  chip frasa Susun Arti), `.arena-tactile-tab`,
+  `.tahfiz-microphone-button`, dan tombol tanpa class bersama
+  lewat class opt-in `.arena-button-hover` (pemilih warna dan
+  penutup kepala Profil, tombol ganti tema). Tombol `disabled`
+  tidak ikut (`:not(:disabled)`), umpan balik tekan (`:active`)
+  tetap menang saat tombol ditahan, dan
+  `prefers-reduced-motion` mematikan efek. Bukan tombol: slot
+  chip kosong (`.arena-word-chip-empty`, `div` placeholder) dan
+  baris daftar ayat Tahfiz (`.tahfiz-ayah-row`, selebar baris —
+  miring akan terpotong tepi wadah) sengaja tidak ikut (D59).
+* **Scrollbar global ala KoperTrack:** semua area scroll
+  memakai scrollbar KoperTrack persis (port dari
+  `resources/css/application.css` baris 70–195 dan DESIGN.md
+  §5.3): lebar 6px di Chromium/Safari, tanpa tombol panah,
+  thumb transparan saat idle dan muncul saat konten di-hover
+  (variabel `--sb-thumb`: `rgba(100, 116, 139, 0.38)` terang,
+  `rgba(255, 255, 255, 0.25)` gelap; hover langsung di thumb
+  0.65/0.45; aktif warna primer). Aturan WebKit dan Firefox
+  tetap terpisah — Firefox hanya lewat `@-moz-document
+  url-prefix()` (`scrollbar-width: thin`, `scrollbar-color`),
+  karena `scrollbar-color` non-`auto` membuat Chromium
+  mengabaikan `::-webkit-scrollbar`. Gaya didefinisikan sekali
+  di `main.css`, tidak ada lagi aturan scrollbar khusus
+  `.arena-middle` (D61).
 * **Kolom search dan input teks:** class
   `.arena-tactile-input` (border 2px + bayangan keras yang
-  sama, border emerald saat fokus).
+  sama, border emerald saat fokus, `overflow: hidden` supaya
+  sudut input di dalam tidak menonjol keluar dari radius
+  wrapper). Komponen `UInput` yang memakai class ini wajib
+  `variant="none"`, supaya ring 1px bawaan Nuxt UI tidak
+  berlapis di atas border 2px taktil — hanya ada satu
+  border yang rapi (D48).
 * **Bayangan:** hanya token `--reference-shadow-card` yang
   boleh dipakai. Dilarang menulis nilai `box-shadow` ad-hoc
   yang berbeda-beda di tiap komponen. Aturan ini menggantikan
   larangan bayangan `shadow-xs` / `shadow-2xs` di §21 untuk
   komponen-komponen di atas (keputusan user D42).
+* **Baris tab Hub:** class `.arena-tactile-tabbar` pada
+  container (token kartu yang sama, radius 14px, sama seperti
+  kotak pencarian) dan class `.arena-tactile-tab` pada tombol
+  tab (radius 14px, teks rata tengah lewat
+  `justify-content: center`). Tombol tab memakai `size="lg"`,
+  sama seperti kolom pencarian, supaya tingginya setara.
+  Tab aktif solid emerald, tab nonaktif ghost (D46, D48).
 * **Pengecualian (tetap seperti semula):** chip jawaban arena
   (`.arena-word-chip`, sudah taktil sendiri, tinggi minimum
-  44px), tombol header arena (`.arena-header-button`), tombol
+  44px), tombol header arena (`.arena-header-button`), dan tombol
   rekam mikrofon Tahfiz (`.tahfiz-microphone-button`, tombol
-  bulat besar khas), dan tab pill Hub (segmented control).
+  bulat besar khas).
 * **Catatan teknis:** class taktil di `main.css` ditulis di
   luar layer Tailwind, sehingga menang atas utility berlapis
   (misalnya `hover:border-*` atau `ring-*` pada kartu yang

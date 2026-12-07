@@ -82,7 +82,7 @@ const { data: surahDetail, pending: isSurahLoading, error: surahError } = await 
       </div>
 
       <div class="space-y-4">
-        <UCard v-for="surahAyah in surahDetail.ayahs" :key="surahAyah.number" class="arena-tactile-card">
+        <UCard v-for="surahAyah in surahDetail.ayahs" :key="surahAyah.number" class="arena-tactile-card arena-card-hover">
           <div class="flex items-start justify-between gap-3">
             <p class="flex-1 font-quran text-center text-2xl leading-loose" dir="rtl">
               {{ surahAyah.textUthmani }}
