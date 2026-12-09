@@ -121,6 +121,10 @@ async function syncNow() {
 
 const logOut = useLogOut()
 
+/* App Install Button State, Shown Only When The Browser Offers Installation. */
+const { canInstall } = useAppInstall()
+const isInstallDialogOpen = ref(false)
+
 /* Explain Honestly That Offline Download Management Needs An Account Too. */
 function explainOfflineDownloadsUnavailable() {
   toast.add({
@@ -275,6 +279,13 @@ function explainOfflineDownloadsUnavailable() {
             Kelola Unduhan Offline
           </UButton>
         </div>
+        <!-- App Install Button, Shown Only When The Browser Offers Installation. -->
+        <div v-if="canInstall" class="mt-6">
+          <UButton size="md" icon="i-lucide-download" class="arena-tactile-button arena-tactile-button-emerald w-full" @click="isInstallDialogOpen = true">
+            Install Aplikasi
+          </UButton>
+        </div>
+        <AppInstallDialog v-model="isInstallDialogOpen" />
         <div class="mt-4 flex flex-wrap items-center gap-3">
           <p class="text-sm font-semibold">
             Akun ~ {{ player?.email }}
