@@ -26,3 +26,7 @@ dist/
 # Bukan bagian proyek: save HTML SingleFile user di root + log download
 /*.html
 *.log
+
+# Token tunnel Cloudflare (rahasia, jangan commit) + log runtime
+.tunnel-token
+logs/
