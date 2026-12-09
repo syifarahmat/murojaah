@@ -1,47 +1,4 @@
 <script setup lang="ts">
-/* Surah Summary Shape Returned By The Juz 30 List Endpoint. */
-interface SurahSummary {
-  surah: number
-  nameLatin: string
-  nameArabic: string
-  ayahCount: number
-  wordCount: number
-}
-
-/* Word Shape Inside One Ayah, Including The Alafasy Audio Slice Timing. */
-interface SurahWord {
-  position: number
-  textUthmani: string
-  audioSource: string
-  audioFromMs: number
-  audioToMs: number
-  translationId: string
-  transliteration: string
-}
-
-/* Ayah Shape Inside One Surah, With Words And Meaning Chunks. */
-interface SurahAyah {
-  number: number
-  textUthmani: string
-  translationId: string
-  words: SurahWord[]
-  artiChunks: string[]
-  audioUrl: string
-  audioLocalPath?: string
-}
-
-/* Full Surah Shape Returned By The Surah Detail Endpoint. */
-interface SurahDetail {
-  surah: number
-  nameLatin: string
-  nameArabic: string
-  meaningId: string
-  ayahCount: number
-  wordCount: number
-  juz: number
-  ayahs: SurahAyah[]
-}
-
 /* Tikrar Repetition Mode, Loop Repeats The Ayah Until Stopped. */
 type TikrarMode = '3' | '5' | '10' | 'loop'
 
@@ -56,12 +13,6 @@ interface SpeedChoice {
   value: number
   label: string
 }
-
-/* Arabic Indic Digits For The Ayah Number Badges. */
-const ARABIC_INDIC_DIGITS: string[] = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩']
-
-/* Basmalah Text Shown Above The Current Ayah, Except At Taubah. */
-const BASMALAH_TEXT = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ'
 
 /* Peek Duration In Milliseconds For The Three Second Ayah Peek. */
 const PEEK_DURATION_MILLISECONDS = 3000

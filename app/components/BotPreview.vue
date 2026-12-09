@@ -48,6 +48,9 @@ defineProps<{
       <path d="M70 46 L76 16 Q100 8 124 16 L130 46 Z" fill="#84cc16" />
     </g>
 
+    <!-- Peci Emas: Gold Half Dome Cap From The Shop. -->
+    <path v-if="headwear === 'Peci Emas'" d="M58 44 Q58 16 100 16 Q142 16 142 44 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2" />
+
     <!-- Eyes With Highlights. -->
     <circle cx="82" cy="66" r="7" fill="#102a22" />
     <circle cx="118" cy="66" r="7" fill="#102a22" />
@@ -70,5 +73,12 @@ defineProps<{
     <!-- Bot Feet. -->
     <rect x="66" y="178" width="26" height="12" rx="6" fill="#334155" />
     <rect x="108" y="178" width="26" height="12" rx="6" fill="#334155" />
+
+    <!-- Kacamata Keren: Dark Sunglasses Drawn On Top Of The Eyes. -->
+    <g v-if="headwear === 'Kacamata Keren'">
+      <rect x="68" y="56" width="30" height="20" rx="8" fill="#111827" />
+      <rect x="102" y="56" width="30" height="20" rx="8" fill="#111827" />
+      <rect x="96" y="62" width="8" height="4" fill="#111827" />
+    </g>
   </svg>
 </template>

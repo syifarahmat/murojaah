@@ -13,8 +13,8 @@ semua data di sini berasal dari sumber terbuka di bawah ini.
 | Kata per ayat, audio, terjemahan | Quran.com API v4 legacy, `https://api.quran.com/api/v4` (gratis, tanpa auth) | `verses/by_chapter/{n}?words=true&word_fields=text_uthmani,translation,audio_url&translations=33&fields=text_uthmani&audio=7&language=id&per_page=300` |
 | Terjemahan per ayat | Quran.com translation **ID 33**, "Indonesian Islamic Affairs Ministry" (Kemenag), bahasa Indonesian | Disimpan apa adanya di `ayahs[].translation_id`; sumber dicatat per ayat di `ayahs[].translation_source = "quran.com:33 Kemenag"`. |
 | Terjemahan per kata | Quran.com `words[].translation.text` dengan `language=id` | **Kontekstual per kata di ayat itu**, kadang 2–4 kata Indonesia per kata Arab (mis. "kelak mereka akan mengetahui"). Disimpan apa adanya di `words[].translation_id`, jangan disingkat. |
-| Audio per ayat | Mishary Rashid Alafasy, Quran.com reciter 7 | URL mentah `Alafasy/mp3/{SSSSSAAA}.mp3`, lengkap `https://audio.qurancdn.com/Alafasy/mp3/...`. **Salinan lokal** di `public/audio/alafasy/{SSSAAA}.mp3` — **HANYA DI PC** (keputusan user 2026-12-05, sync 2026-12-05; di VM folder itu kosong dan dev server memakai fallback CDN; lihat `public/README.md` + `scripts/downloadassetsjuz30.mjs`); tiap ayat mencatatnya di `audio_local_path` (contoh `"/audio/alafasy/114001.mp3"`), CDN tetap jadi fallback. |
-| Audio per kata | **File wbw/ Quran.com per kata** (qari kata-per-kata) — sumber UTAMA (keputusan D18, PRD.md) | Tiap kata: `audio_url` (relatif `wbw/SSS_AAA_PPP.mp3`, diambil apa adanya dari API — JANGAN diturunkan dari `position`, nomor file bisa melompat) + `audio_url_full` (CDN lengkap `https://audio.qurancdn.com/wbw/...`). **Salinan lokal** di `public/audio/wbw/{SSS_AAA_PPP}.mp3` — **HANYA DI PC** (di VM folder itu kosong dan dev server memakai fallback CDN; lihat `public/README.md` + `scripts/downloadaudiowbwjuz30.mjs`); CDN tetap jadi fallback. **Kata yang file wbw-nya 404** (dicek via HEAD saat build) ditandai `wbw_missing: true` dan memakai fallback **potongan audio ayat Alafasy** via `verse.audio.segments`: `audio_source` (= `audio_url` ayat) + `audio_from_ms` + `audio_to_ms` — timing ini tetap disimpan dan divalidasi untuk SEMUA kata. |
+| Audio per ayat | Mishary Rashid Alafasy, Quran.com reciter 7 | URL mentah `Alafasy/mp3/{SSSSSAAA}.mp3`, lengkap `https://audio.qurancdn.com/Alafasy/mp3/...`. **Salinan lokal** di `public/audio/alafasy/{SSSAAA}.mp3` — **HANYA DI PC** (keputusan user 2026-12-05, sync 2026-12-05; di VM folder itu kosong dan dev server memakai fallback CDN; lihat `public/README.md` + `scripts/downloadassets.mjs`); tiap ayat mencatatnya di `audio_local_path` (contoh `"/audio/alafasy/114001.mp3"`), CDN tetap jadi fallback. |
+| Audio per kata | **File wbw/ Quran.com per kata** (qari kata-per-kata) — sumber UTAMA (keputusan D18, PRD.md) | Tiap kata: `audio_url` (relatif `wbw/SSS_AAA_PPP.mp3`, diambil apa adanya dari API — JANGAN diturunkan dari `position`, nomor file bisa melompat) + `audio_url_full` (CDN lengkap `https://audio.qurancdn.com/wbw/...`). **Salinan lokal** di `public/audio/wbw/{SSS_AAA_PPP}.mp3` — **HANYA DI PC** (di VM folder itu kosong dan dev server memakai fallback CDN; lihat `public/README.md` + `scripts/downloadaudiowbw.mjs`); CDN tetap jadi fallback. **Kata yang file wbw-nya 404** (dicek via HEAD saat build) ditandai `wbw_missing: true` dan memakai fallback **potongan audio ayat Alafasy** via `verse.audio.segments`: `audio_source` (= `audio_url` ayat) + `audio_from_ms` + `audio_to_ms` — timing ini tetap disimpan dan divalidasi untuk SEMUA kata. |
 | Segments (timing kata) | Quran.com `verse.audio.segments` | Format `[index_0_based, position_1_based, from_ms, to_ms]`, mencakup semua kata — untuk highlight kata saat audio jalan DAN untuk memotong audio per kata sebagai fallback bila file wbw 404/gagal. |
 | Nama surah Indonesia | Quran.com `/chapters?language=id` → `translated_name.name` | Disimpan di `meaning_id`. |
 | Font | KFGQPC Uthmanic Script Hafs **hanya font tampilan, bukan sumber teks**. Diunduh lokal ke `public/fonts/uthmanichafsv22.ttf` dari fonts.quran.ws — lihat `public/README.md`. | Lisensi KFGQPC: distribusi gratis tanpa diubah, tidak boleh dijual/dimodifikasi. |
@@ -30,17 +30,17 @@ server/data/quran/
   30/078-an-naba.json        # Juz 30: surah 78-114 (37 file)
   ...
   30/114-an-nas.json
-  validationjuz30.json      # laporan validasi build terakhir (Juz 30)
-  validationjuz129.json    # laporan validasi build terakhir (Juz 1-29)
+  validationquran.json      # laporan validasi build terakhir (Juz 30)
+  validationquran.json    # laporan validasi build terakhir (Juz 1-29)
   README.md                  # file ini
 scripts/
-  buildquranjuz30.mjs      # bangun ulang JSON dari API + Tanzil
-  seedquranjuz30.mjs       # validasi JSON (tidak menulis ke SQLite)
-  buildquranjuz129.mjs    # bangun ulang JSON Juz 1-29 (pola sama, surah 1-77)
-  seedquranjuz129.mjs     # validasi JSON Juz 1-29 (tidak menulis ke SQLite)
-  downloadassetsjuz30.mjs  # unduh audio + font lokal (Juz 30)
-  downloadaudiowbwjuz30.mjs   # unduh audio wbw lokal (Juz 30, 2288 file)
-  downloadaudiowbwjuz129.mjs # unduh audio wbw lokal (Juz 1-29, di PC saja)
+  buildquran.mjs      # bangun ulang JSON dari API + Tanzil
+  validatequran.mjs       # validasi JSON (tidak menulis ke SQLite)
+  buildquran.mjs    # bangun ulang JSON Juz 1-29 (pola sama, surah 1-77)
+  validatequran.mjs     # validasi JSON Juz 1-29 (tidak menulis ke SQLite)
+  downloadassets.mjs  # unduh audio + font lokal (Juz 30)
+  downloadaudiowbw.mjs   # unduh audio wbw lokal (Juz 30, 2288 file)
+  downloadaudiowbw.mjs # unduh audio wbw lokal (Juz 1-29, di PC saja)
   addaudiolocalpath.mjs   # tambal audio_local_path ke JSON yang ada
 public/
   audio/alafasy/             # 564 MP3 lokal (Juz 30), nama SSSAAA.mp3
@@ -111,13 +111,13 @@ Catatan format:
 ## Cara seed / validasi
 
 ```bash
-node scripts/buildquranjuz30.mjs   # bangun ulang JSON dari API + Tanzil
-node scripts/seedquranjuz30.mjs    # validasi JSON (exit 1 kalau ada error)
-node scripts/buildquranjuz129.mjs # bangun ulang JSON Juz 1-29
-node scripts/seedquranjuz129.mjs  # validasi JSON Juz 1-29 (exit 1 kalau ada error)
+node scripts/buildquran.mjs   # bangun ulang JSON dari API + Tanzil
+node scripts/validatequran.mjs    # validasi JSON (exit 1 kalau ada error)
+node scripts/buildquran.mjs # bangun ulang JSON Juz 1-29
+node scripts/validatequran.mjs  # validasi JSON Juz 1-29 (exit 1 kalau ada error)
 ```
 
-`seedquranjuz30.mjs` / `seedquranjuz129.mjs` tidak menulis ke
+`validatequran.mjs` / `validatequran.mjs` tidak menulis ke
 SQLite — fokus ke JSON yang benar dulu. Import ke SQLite (Drizzle)
 adalah langkah berikutnya.
 
@@ -132,9 +132,9 @@ merentang beberapa juz (mis. Al-Baqarah juz 1–3, At-Taubah mulai juz
 - **Edit data 1 surah:** edit file `NN/NNN-nama.json` yang bersangkutan
   (folder `NN` = juz tempat surah dimulai, mis. `30/114-an-nas.json`),
   lalu jalankan validator yang sesuai
-  (`node scripts/seedquranjuz30.mjs` /
-  `node scripts/seedquranjuz129.mjs`) untuk memvalidasi.
-- **PERHATIAN:** `buildquranjuz30.mjs` / `buildquranjuz129.mjs`
+  (`node scripts/validatequran.mjs` /
+  `node scripts/validatequran.mjs`) untuk memvalidasi.
+- **PERHATIAN:** `buildquran.mjs` / `buildquran.mjs`
   membangun ulang SEMUA file dari API, jadi edit manual di
   `01/` sampai `30/*.json` akan tertimpa kalau build dijalankan
   ulang. Koreksi manual yang permanen (mis. perbaikan `arti_chunks`
@@ -152,8 +152,8 @@ merentang beberapa juz (mis. Al-Baqarah juz 1–3, At-Taubah mulai juz
   mencakup semua kata. Audio per kata kembali memakai file wbw/ Quran.com
   (keputusan D18, PRD.md): **2288/2308 kata ber-audio wbw**, 20 kata
   file wbw-nya 404 (terverifikasi via HEAD, daftar di
-  `validationjuz30.json` sebagai issue `WBW_404`) dan memakai fallback
-  potongan audio ayat Alafasy. Validator (`seedquranjuz30.mjs`) exit 0,
+  `validationquran.json` sebagai issue `WBW_404`) dan memakai fallback
+  potongan audio ayat Alafasy. Validator (`validatequran.mjs`) exit 0,
   0 error, 20 peringatan (20 kata wbw 404).
 - An-Nas: 20 kata; Al-Ikhlas: 15 kata (sesuai hitungan yang dikenal).
 - Terjemahan kata: 1124 dari 2308 kata terjemahannya lebih dari 1 kata
@@ -177,13 +177,13 @@ merentang beberapa juz (mis. Al-Baqarah juz 1–3, At-Taubah mulai juz
 ### Juz 1–29 (baru, 2026-12-05)
 
 - 77 surah, 5672 ayat, 75121 kata, 52986 `arti_chunks` — validator
-  `node scripts/seedquranjuz129.mjs` **exit 0, 0 error, 4449 peringatan**
+  `node scripts/validatequran.mjs` **exit 0, 0 error, 4449 peringatan**
   (4436 kata wbw 404 + 9 varian upstream Tanzil + 4 selisih jumlah kata,
   lihat di bawah).
 - Semua 75121 kata punya timing audio Alafasy (75121/75121, 0 tanpa
   timing), semua 5672 ayat punya audio. Audio per kata: **70685/75121
   kata ber-audio wbw**, 4436 kata file wbw-nya 404 (terverifikasi via
-  HEAD, daftar di `validationjuz129.json` sebagai issue `WBW_404`) dan
+  HEAD, daftar di `validationquran.json` sebagai issue `WBW_404`) dan
   memakai fallback potongan audio ayat Alafasy; 1 kata di antaranya
   (36:52 posisi 7, هَـٰذَا) bahkan tidak punya `audio_url` dari API
   (issue `WBW_URL_MISSING`). `audio_local_path` tertulis mengikuti pola
@@ -191,7 +191,7 @@ merentang beberapa juz (mis. Al-Baqarah juz 1–3, At-Taubah mulai juz
   diunduh** (audio ayat diunduh langsung di PC oleh agent lain, ~1,6 GB;
   audio wbw 70.685 file, perkiraan ~3,9 GB dari rata-rata Juz 30
   53,9 KB/kata, diunduh di PC dengan
-  `scripts/downloadaudiowbwjuz129.mjs`); CDN tetap jadi fallback
+  `scripts/downloadaudiowbw.mjs`); CDN tetap jadi fallback
   sampai file lokal ada.
 - Timing kata: 75060 kata memakai segment upstream apa adanya; **40 kata
   tanpa segment** (timing diinterpolasi dari celah antar segment, lihat
@@ -218,13 +218,13 @@ merentang beberapa juz (mis. Al-Baqarah juz 1–3, At-Taubah mulai juz
   polos, tidak pernah menyimpan data salah). Enrichment lewat
   `scripts/addtajweedtoquran.mjs` (standalone, menulis
   `validationtajweed.json`) dan otomatis dijalankan ulang oleh kedua
-  script build (`buildquranjuz30.mjs`, `buildquranjuz129.mjs`)
+  script build (`buildquran.mjs`, `buildquran.mjs`)
   supaya build ulang mereproduksi tajwid.
 - Skema: tiap kata yang punya ≥1 segmen berwarna mendapat field
   `tajweed: [{text, tajweed_class}]` (urut sesuai kata, `tajweed_class`
   null = huruf polos). Gabungan `text` semua segmen harus **sama
   persis** dengan `text_uthmani` kata itu — validator
-  (`seedquranjuz30.mjs`, `seedquranjuz129.mjs`) mengecek ini
+  (`validatequran.mjs`, `validatequran.mjs`) mengecek ini
   sebagai error keras, juga class yang tidak dikenal. Kata yang
   terpetakan tapi tidak punya segmen berwarna tidak mendapat field
   (tampil polos, normal — ~36% kata).
@@ -277,9 +277,9 @@ merentang beberapa juz (mis. Al-Baqarah juz 1–3, At-Taubah mulai juz
 
 Quran.com `verse.audio.segments` untuk surah 1–77 punya 3 cacat
 (61 kata dari 75121, 0,08%). Build script menanganinya dengan aturan
-deterministik di `deriveWordTimings` (ada di `buildquranjuz129.mjs`
-dan disalin ke `seedquranjuz129.mjs` untuk validasi ulang); tiap
-kata yang terkena dicatat satu per satu di `validationjuz129.json`
+deterministik di `deriveWordTimings` (ada di `buildquran.mjs`
+dan disalin ke `validatequran.mjs` untuk validasi ulang); tiap
+kata yang terkena dicatat satu per satu di `validationquran.json`
 dengan tipe `SEGMENT_INTERPOLATED`, `SEGMENT_TIMING_REPAIRED`, atau
 `SEGMENT_MERGED` — tidak ada yang disembunyikan:
 
@@ -307,7 +307,7 @@ dengan tipe `SEGMENT_INTERPOLATED`, `SEGMENT_TIMING_REPAIRED`, atau
    terjadi karena qari menyanyikan satu kata tertulis dalam dua bagian
    (mis. 37:130 "إِلْ يَاسِينَ" — Tanzil sendiri menulisnya 2 kata).
 
-Daftar lengkap 40 + 21 + 3 kata ada di `validationjuz129.json`
+Daftar lengkap 40 + 21 + 3 kata ada di `validationquran.json`
 (`issues`, beserta timing sebelum/sesudah). Kalau Quran.com
 memperbaiki alignment suatu hari, jalankan ulang build dan daftar
 ini akan menyusut sendiri.

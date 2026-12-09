@@ -1,16 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-
-/* Surah Metadata Shape Returned By The All Surahs List Endpoint. */
-interface SurahMetadata {
-  number: number
-  nameArabic: string
-  nameLatin: string
-  meaningId: string
-  ayahCount: number
-  revelationPlace: string
-  juz: number
-}
+import type { SurahMetadata } from '../../../shared/types/quran'
 
 /* Surah Metadata File Lives Under Server Data, Resolved From The Project Root. */
 const surahsMetaPath = join(process.cwd(), 'server', 'data', 'quran', 'surahsmeta.json')

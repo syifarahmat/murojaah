@@ -1,25 +1,18 @@
 <script setup lang="ts">
 useHead({ title: 'Koleksi Kartu Hadiah ~ Murojaah' })
 
-/* Reward Card Shape, One Achievement Target Per Card. */
+/* Reward Card Shape From The Server, Collected Only When Its Own Rule Is Met. */
 interface RewardCard {
+  key: string
   name: string
   requirement: string
   icon: string
+  isCollected: boolean
 }
 
-/* Six Reward Card Targets, All Locked Until Their Own Requirement Is Met. */
-const rewardCards: RewardCard[] = [
-  { name: 'Langkah Pertama', requirement: 'Selesaikan satu surah apa pun untuk pertama kali.', icon: 'i-lucide-footprints' },
-  { name: 'Hafalan Tanpa Salah', requirement: 'Selesaikan satu sesi tanpa satu pun ketukan salah.', icon: 'i-lucide-badge-check' },
-  { name: 'Tuntas Surah Al-Ikhlas', requirement: 'Tuntaskan Surah Al-Ikhlas sampai selesai.', icon: 'i-lucide-book-open' },
-  { name: 'Tuntas Surah Al-Falaq', requirement: 'Tuntaskan Surah Al-Falaq sampai selesai.', icon: 'i-lucide-book-open' },
-  { name: 'Tuntas Surah An-Nas', requirement: 'Tuntaskan Surah An-Nas sampai selesai.', icon: 'i-lucide-book-open' },
-  { name: 'Bintang 5', requirement: 'Kumpulkan 5 bintang dari sesi arena.', icon: 'i-lucide-star' }
-]
-
-/* Honest Collection Count, No Saved Progress Exists Yet. */
-const collectedCardCount = 0
+const { data: rewardCardList } = await useFetch<RewardCard[]>('/api/cards', { server: false, default: () => [] })
+const rewardCards = computed(() => rewardCardList.value ?? [])
+const collectedCardCount = computed(() => rewardCards.value.filter((rewardCard) => rewardCard.isCollected).length)
 </script>
 
 <template>
@@ -34,22 +27,23 @@ const collectedCardCount = 0
       </p>
     </div>
 
-    <!-- Honest Notice That No Progress Is Saved Yet. -->
+    <!-- Notice Shown Only While No Card Is Collected. -->
     <UAlert
+      v-if="collectedCardCount === 0"
       color="neutral"
       variant="subtle"
       icon="i-lucide-lock"
       title="Belum Ada Kartu Terkumpul"
-      description="Belum ada progres tersimpan, jadi semua kartu masih terkunci. Mainkan satu surah di arena untuk mulai mengumpulkan kartu."
+      description="Semua kartu masih terkunci. Mainkan satu surah di arena untuk mulai mengumpulkan kartu."
       class="mb-8"
     />
 
-    <!-- Reward Card Grid, Every Card Locked. -->
+    <!-- Reward Card Grid, Each Card Shows Its Own State. -->
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <UCard v-for="rewardCard in rewardCards" :key="rewardCard.name" class="arena-tactile-card opacity-90">
+      <UCard v-for="rewardCard in rewardCards" :key="rewardCard.key" class="arena-tactile-card" :class="rewardCard.isCollected ? 'arena-tactile-card-selected' : 'opacity-90'">
         <div class="flex flex-col items-center gap-3 py-4 text-center">
-          <span class="flex size-16 items-center justify-center rounded-full bg-zinc-100 ring-2 ring-zinc-200 dark:bg-zinc-800 dark:ring-zinc-700">
-            <UIcon :name="rewardCard.icon" class="size-8 text-zinc-400 dark:text-zinc-500" />
+          <span class="flex size-16 items-center justify-center rounded-full ring-2" :class="rewardCard.isCollected ? 'bg-amber-100 ring-amber-400 dark:bg-amber-900/40' : 'bg-zinc-100 ring-zinc-200 dark:bg-zinc-800 dark:ring-zinc-700'">
+            <UIcon :name="rewardCard.icon" class="size-8" :class="rewardCard.isCollected ? 'text-amber-500' : 'text-zinc-400 dark:text-zinc-500'" />
           </span>
           <div>
             <p class="font-display text-lg font-semibold">
@@ -59,8 +53,8 @@ const collectedCardCount = 0
               {{ rewardCard.requirement }}
             </p>
           </div>
-          <UBadge color="neutral" variant="subtle" icon="i-lucide-lock">
-            Terkunci
+          <UBadge :color="rewardCard.isCollected ? 'success' : 'neutral'" variant="subtle" :icon="rewardCard.isCollected ? 'i-lucide-check' : 'i-lucide-lock'">
+            {{ rewardCard.isCollected ? 'Terkumpul' : 'Terkunci' }}
           </UBadge>
         </div>
       </UCard>

@@ -3,50 +3,6 @@ import { parseLevelQuery } from '~/utils/level'
 
 definePageMeta({ layout: 'arena' })
 
-/* One Tajweed Segment Inside A Word, Coloured By Its Tajweed Rule Class. */
-interface TajweedSegment {
-  text: string
-  tajweedClass: string | null
-}
-
-/* Word Shape Inside One Ayah, Including The wbw Word Audio And The Alafasy Audio Slice Timing Fallback. */
-interface SurahWord {
-  position: number
-  textUthmani: string
-  audioUrl: string | null
-  audioUrlFull: string | null
-  wbwMissing?: boolean
-  audioSource: string
-  audioFromMs: number
-  audioToMs: number
-  translationId: string
-  transliteration: string
-  tajweed?: TajweedSegment[]
-}
-
-/* Ayah Shape Inside One Surah, With Words And Meaning Chunks. */
-interface SurahAyah {
-  number: number
-  textUthmani: string
-  translationId: string
-  words: SurahWord[]
-  artiChunks: string[]
-  audioUrl: string
-  audioLocalPath?: string
-}
-
-/* Full Surah Shape Returned By The Surah Detail Endpoint. */
-interface SurahDetail {
-  surah: number
-  nameLatin: string
-  nameArabic: string
-  meaningId: string
-  ayahCount: number
-  wordCount: number
-  juz: number
-  ayahs: SurahAyah[]
-}
-
 /* Chip Word Shape, One Word From The Shuffled Surah Chip Pool. */
 interface ArenaChipWord {
   ayahIndex: number
@@ -62,11 +18,6 @@ interface ArenaGuideStep {
 /* Game Phase Values For The Arena Session State Machine. */
 type ArenaGamePhase = 'playing' | 'ayahCompleted' | 'failed' | 'finished'
 
-/* Prototype Scoring Rule, Not The Reference Formula, See The Report. */
-const MAXIMUM_LIVES = 5
-const MAXIMUM_HINTS_PER_SESSION = 3
-const POINTS_PER_CORRECT_WORD = 10
-const HINT_POINTS = 10
 const AYAH_TRANSITION_DELAY_MILLISECONDS = 1400
 const WRONG_CHIP_SHAKE_DURATION_MILLISECONDS = 600
 const MAXIMUM_VISIBLE_CHIP_COUNT = 6
@@ -79,12 +30,6 @@ const TARGET_SLOT_WRONG_DURATION_MILLISECONDS = 2000
 const GUIDE_STEP_COUNT = 3
 const FIRST_AYAH_INDEX = 0
 const WORD_SLICE_SAFETY_NET_TOLERANCE_SECONDS = 0.25
-
-/* Basmalah Text Shown Above The Whole Surah Board, Except At Taubah. */
-const BASMALAH_TEXT = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ'
-
-/* Arabic Indic Digits For The Green Ayah Number Circles. */
-const ARABIC_INDIC_DIGITS: string[] = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩']
 
 /* Dark Chip Border Colors Cycle By Shuffled Chip Order, Reference Palette. */
 const arenaChipClassByOrder: string[] = [
@@ -127,6 +72,14 @@ const shuffledChipList = ref<ArenaChipWord[]>([])
 const remainingChipList = ref<(ArenaChipWord | null)[]>([])
 const gamePhase = ref<ArenaGamePhase>('playing')
 const remainingLives = ref(MAXIMUM_LIVES)
+
+/* Tap Log Sent To The Server, One Character Per Tap, The Server Replays It To Compute Score, Stars, And Lives. */
+const sessionEvents = ref('')
+const { player } = usePlayer()
+const { serverSessionResult, saveSession } = useArenaSessionSaver()
+const { fetchProgress, scheduleProgressSave, cancelProgressSave, discardProgress } = useArenaProgress(selectedSurahNumber, 'arrangeayah', selectedLevel)
+const isRestoringProgress = ref(false)
+const toast = useToast()
 const sessionScore = ref(0)
 const perfectFireCount = ref(0)
 const ayahWrongTapCount = ref(0)
@@ -272,6 +225,9 @@ const sessionAccuracyPercentage = computed(() => {
 
 /* Stars Are Awarded By Mistakes And Remaining Lives At Session End. */
 const earnedStars = computed(() => {
+  if (serverSessionResult.value) {
+    return serverSessionResult.value.starsEarned
+  }
   if (wrongTapCount.value === 0) {
     return 3
   }
@@ -429,13 +385,15 @@ function startNewSession() {
   if (wrongChipTimer.value) {
     clearTimeout(wrongChipTimer.value)
   }
-  remainingLives.value = MAXIMUM_LIVES
+  remainingLives.value = player.value?.lives ?? MAXIMUM_LIVES
+  sessionEvents.value = ''
+  serverSessionResult.value = null
   sessionScore.value = 0
   perfectFireCount.value = 0
   ayahWrongTapCount.value = 0
   currentComboStreak.value = 0
   maximumComboStreak.value = 0
-  remainingHints.value = MAXIMUM_HINTS_PER_SESSION
+  remainingHints.value = player.value?.hintAllowance ?? MAXIMUM_HINTS_PER_SESSION
   correctTapCount.value = 0
   wrongTapCount.value = 0
   totalTapCount.value = 0
@@ -679,8 +637,9 @@ function placeCorrectWord(selectedWord: SurahWord) {
   sessionProgressWordCount.value += 1
   currentComboStreak.value += 1
   maximumComboStreak.value = Math.max(maximumComboStreak.value, currentComboStreak.value)
-  sessionScore.value += POINTS_PER_CORRECT_WORD
+  sessionScore.value += POINTS_PER_CORRECT_UNIT
   correctTapCount.value += 1
+  sessionEvents.value += ARENA_EVENT_CORRECT
   playWordAudio(selectedWord)
   const targetAyah = currentAyah.value
   if (targetAyah && placedWordCount.value >= targetAyah.words.length) {
@@ -701,6 +660,7 @@ function clearTargetSlotWrongState() {
 /* Handle One Wrong Tap, Losing One Life And Resetting The Combo Streak. */
 function registerWrongTap(chipWord: ArenaChipWord) {
   wrongTapCount.value += 1
+  sessionEvents.value += ARENA_EVENT_WRONG
   ayahWrongTapCount.value += 1
   remainingLives.value -= 1
   currentComboStreak.value = 0
@@ -728,7 +688,7 @@ function registerWrongTap(chipWord: ArenaChipWord) {
 
 /* Handle One Word Chip Tap, Correct Chips Move To The Board. */
 function handleWordChipTap(chipWord: ArenaChipWord, clickEvent?: MouseEvent) {
-  if (gamePhase.value !== 'playing') {
+  if (gamePhase.value !== 'playing' || isRestoringProgress.value) {
     return
   }
   totalTapCount.value += 1
@@ -836,7 +796,7 @@ function pulseHeaderChip(targetElement: HTMLElement, pulseClassName: string) {
 
 /* Animate A Green Plus Ten Text From The Placed Word Slot To The Star Score Chip. */
 function animateFlyingScore(startElement: Element) {
-  animateFlyingReward(startElement, scoreChipElement.value, 'arena-score-fly-clone', `+${POINTS_PER_CORRECT_WORD}`, 'arena-score-pulse')
+  animateFlyingReward(startElement, scoreChipElement.value, 'arena-score-fly-clone', `+${POINTS_PER_CORRECT_UNIT}`, 'arena-score-pulse')
 }
 
 /* Animate A Fire Icon From The Ayah Number Badge To The Perfect Ayah Fire Chip. */
@@ -859,7 +819,7 @@ function findLastPlacedWordElement(): Element | null {
 /* Use One Hint To Place The Next Correct Word For A Fixed Reward. */
 function handleHintRequest() {
   const targetAyah = currentAyah.value
-  if (gamePhase.value !== 'playing' || !targetAyah || remainingHints.value <= 0 || placedWordCount.value >= targetAyah.words.length) {
+  if (gamePhase.value !== 'playing' || isRestoringProgress.value || !targetAyah || remainingHints.value <= 0 || placedWordCount.value >= targetAyah.words.length) {
     return
   }
   const nextWord = targetAyah.words[placedWordCount.value] as SurahWord
@@ -867,7 +827,8 @@ function handleHintRequest() {
   placedWordCount.value += 1
   sessionProgressWordCount.value += 1
   remainingHints.value -= 1
-  sessionScore.value += HINT_POINTS
+  sessionEvents.value += ARENA_EVENT_HINT
+  sessionScore.value += POINTS_PER_HINT
   playWordAudio(nextWord)
   if (placedWordCount.value >= targetAyah.words.length) {
     completeCurrentAyah()
@@ -1002,11 +963,72 @@ watch(surahDetail, async () => {
   scrollBoardToTargetWord()
 })
 
+/* Start Fresh, Then Resume The Unfinished Session Saved On The Server When There Is One. */
+async function beginSession() {
+  startNewSession()
+  isRestoringProgress.value = true
+  const progress = await fetchProgress()
+  isRestoringProgress.value = false
+  if (progress) {
+    restoreProgress(progress)
+  }
+}
+
+/* Put Every Counter Back Exactly As The Server Replayed It From The Saved Tap Log. */
+function restoreProgress(progress: ArenaProgress) {
+  const completedUnitCount = (surahDetail.value?.ayahs ?? []).slice(0, progress.ayahIndex).reduce((total, ayah) => total + ayah.words.length, 0)
+  setupCurrentAyah(progress.ayahIndex)
+  sessionEvents.value = progress.events
+  remainingLives.value = progress.lives
+  remainingHints.value = progress.remainingHints
+  sessionScore.value = progress.score
+  perfectFireCount.value = progress.perfectAyahCount
+  ayahWrongTapCount.value = progress.wrongInAyah
+  currentComboStreak.value = progress.combo
+  maximumComboStreak.value = progress.maximumCombo
+  correctTapCount.value = progress.correctCount
+  wrongTapCount.value = progress.wrongCount
+  totalTapCount.value = progress.correctCount + progress.wrongCount
+  completedWordCount.value = completedUnitCount
+  placedWordCount.value = progress.placedInAyah
+  sessionProgressWordCount.value = completedUnitCount + progress.placedInAyah
+  isGuideVisible.value = false
+  fillVisibleChipList()
+  toast.add({
+    title: 'Sesi dilanjutkan',
+    description: `Kamu lanjut dari ayat ${progress.ayahIndex + 1}.`,
+    color: 'success',
+    icon: 'i-lucide-history',
+    actions: [{ label: 'Mulai Ulang', color: 'neutral', variant: 'outline', onClick: restartFromBeginning }]
+  })
+}
+
+/* Throw Away The Saved Session And Play The Surah From The First Ayah Again. */
+async function restartFromBeginning() {
+  await discardProgress()
+  startNewSession()
+}
+
 /* Start The Session When The Surah Loads And Restart It On Level Change. */
-watch(surahDetail, startNewSession, { immediate: true })
+watch(surahDetail, beginSession, { immediate: true })
+
+/* Save The Tap Log After Every Tap So Closing The Page Loses Nothing. */
+watch(sessionEvents, (events) => {
+  if (events !== '' && gamePhase.value !== 'finished' && gamePhase.value !== 'failed') {
+    scheduleProgressSave(events)
+  }
+})
+
+/* Save The Session On The Server As Soon As It Ends, A Session Without Taps Is Never Saved. */
+watch(gamePhase, (phase) => {
+  if ((phase === 'finished' || phase === 'failed') && sessionEvents.value !== '') {
+    cancelProgressSave()
+    saveSession({ surah: selectedSurahNumber.value, mode: 'arrangeayah', level: selectedLevel.value, events: sessionEvents.value })
+  }
+})
 watch(selectedLevel, () => {
   if (surahDetail.value) {
-    startNewSession()
+    beginSession()
   }
 })
 
@@ -1222,6 +1244,9 @@ onUnmounted(() => {
           <p class="mt-3 text-muted">
             Kamu mendapat {{ earnedStars }} dari 3 bintang dan hadiah 1 nyawa
           </p>
+          <p v-if="serverSessionResult" class="mt-1 text-sm text-muted">
+            Saldo bintang bertambah {{ serverSessionResult.starsAwarded }}, hanya selisih dari hasil terbaik surah ini.
+          </p>
           <div class="mx-auto mt-5 grid max-w-md grid-cols-2 gap-3 text-left">
             <UCard class="arena-tactile-card">
               <p class="text-sm text-muted">
@@ -1282,25 +1307,38 @@ onUnmounted(() => {
           <p v-if="showBasmalah" class="arena-basmalah font-quran" dir="rtl">
             {{ BASMALAH_TEXT }}
           </p>
-          <div class="mt-5 flex min-h-24 flex-wrap items-center justify-center gap-x-3 gap-y-4" dir="rtl">
+          <div class="mt-5 min-h-24 text-center" dir="rtl">
             <template v-for="(boardAyah, boardAyahIndex) in surahDetail.ayahs" :key="boardAyah.number">
-              <span
-                v-for="boardWord in boardAyah.words"
-                :key="boardWord.position"
-                :class="getBoardWordClass(boardAyahIndex, boardWord)"
-              >
-                <span v-if="shouldShowBoardWordTajweed(boardAyahIndex, boardWord)" class="tajweed-word" dir="rtl">
-                  <span
-                    v-for="(tajweedSegment, tajweedSegmentIndex) in boardWord.tajweed ?? []"
-                    :key="tajweedSegmentIndex"
-                    :class="getTajweedSegmentClass(tajweedSegment.tajweedClass)"
-                  >{{ tajweedSegment.text }}</span>
+              <template v-for="(boardWord, boardWordIndex) in boardAyah.words" :key="boardWord.position">
+                <span
+                  v-if="boardWordIndex < boardAyah.words.length - 1"
+                  :class="getBoardWordClass(boardAyahIndex, boardWord)"
+                >
+                  <span v-if="shouldShowBoardWordTajweed(boardAyahIndex, boardWord)" class="tajweed-word" dir="rtl">
+                    <span
+                      v-for="(tajweedSegment, tajweedSegmentIndex) in boardWord.tajweed ?? []"
+                      :key="tajweedSegmentIndex"
+                      :class="getTajweedSegmentClass(tajweedSegment.tajweedClass)"
+                    >{{ tajweedSegment.text }}</span>
+                  </span>
+                  <template v-else>{{ getBoardWordText(boardAyahIndex, boardWord) }}</template>
                 </span>
-                <template v-else>{{ getBoardWordText(boardAyahIndex, boardWord) }}</template>
-              </span>
-              <span class="arena-ayah-number-circle">
-                {{ toArabicIndicNumerals(boardAyah.number) }}
-              </span>
+                <span v-else class="arena-ayah-number-group">
+                  <span :class="getBoardWordClass(boardAyahIndex, boardWord)">
+                    <span v-if="shouldShowBoardWordTajweed(boardAyahIndex, boardWord)" class="tajweed-word" dir="rtl">
+                      <span
+                        v-for="(tajweedSegment, tajweedSegmentIndex) in boardWord.tajweed ?? []"
+                        :key="tajweedSegmentIndex"
+                        :class="getTajweedSegmentClass(tajweedSegment.tajweedClass)"
+                      >{{ tajweedSegment.text }}</span>
+                    </span>
+                    <template v-else>{{ getBoardWordText(boardAyahIndex, boardWord) }}</template>
+                  </span>
+                  <span class="arena-ayah-number-circle">
+                    {{ toArabicIndicNumerals(boardAyah.number) }}
+                  </span>
+                </span>
+              </template>
             </template>
           </div>
         </div>

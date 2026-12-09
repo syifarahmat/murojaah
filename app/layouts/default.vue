@@ -1,10 +1,11 @@
 <script setup lang="ts">
 /* Colour Mode Toggle, Shared Preference With The Painted Theme Transition. */
 const { isDarkModeActive, toggleThemePainted } = useThemeTransition()
+const { player } = usePlayer()
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#ebf7f2] text-[#102a22] dark:bg-[#0c1f18] dark:text-[#f8fafc]">
+  <div class="page-canvas min-h-screen text-[#102a22] dark:text-[#f8fafc]">
     <!-- Top Header With Logo, Player Stats Placeholders, And Theme Toggle. -->
     <header class="site-header-panel mx-auto w-full lg:max-w-[1280px]">
       <!-- Floating Rounded Decor Shapes Behind The Header Content. -->
@@ -15,19 +16,19 @@ const { isDarkModeActive, toggleThemePainted } = useThemeTransition()
         </NuxtLink>
 
         <div class="flex items-center gap-2 sm:gap-4">
-          <!-- Player Stats Are Placeholders Until Authentication And Progress Exist. -->
+          <!-- Player Stats Come From The Single Player Snapshot Shared With Shop And Arena. -->
           <span class="inline-flex items-center gap-3 text-sm font-extrabold tabular-nums">
             <span class="inline-flex items-center gap-1">
               <UIcon name="i-lucide-flame" class="text-orange-500" />
-              0 hari
+              {{ player?.streakCount ?? 0 }} hari
             </span>
             <span class="inline-flex items-center gap-1">
               <UIcon name="i-lucide-star" class="text-amber-500" />
-              0
+              {{ player?.stars ?? 0 }}
             </span>
             <span class="inline-flex items-center gap-1">
               <UIcon name="i-lucide-heart" class="text-rose-500" />
-              0
+              {{ player?.lives ?? 0 }}
             </span>
           </span>
           <UButton size="sm"

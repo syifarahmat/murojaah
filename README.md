@@ -26,7 +26,6 @@ Belum ada migrasi maupun seed — itu tahap berikutnya.
 ```bash
 pnpm db:generate   # drizzle-kit generate
 pnpm db:push       # drizzle-kit push
-pnpm db:seed       # tsx server/database/seed.ts (file seed belum dibuat)
 ```
 
 ## Struktur folder
@@ -44,13 +43,13 @@ server/
   api/quran/surah/[n].get.ts   # GET /api/quran/surah/{78..114} — 1 surah lengkap
   utils/qurandata.ts          # Baca + petakan JSON Juz 30 ke bentuk API
   utils/database.ts            # Koneksi Drizzle + better-sqlite3 (WAL)
-  database/schema.ts           # Skema Drizzle (surahs, ayahs, words)
+  database/schema.ts           # Skema Drizzle (data pemain saja)
   data/quran/01/ ... 30/      # 114 JSON per surah, satu folder per juz (sumber data, bukan dari DB)
   data/quran/raw/              # Teks Uthmani mentah (Tanzil)
 scripts/
-  buildquranjuz30.mjs        # Bangun ulang JSON dari Tanzil + Quran.com
-  seedquranjuz30.mjs         # Validator JSON (node scripts/seedquranjuz30.mjs)
-  downloadassetsjuz30.mjs    # Unduh audio + font lokal (Juz 30)
+  buildquran.mjs        # Bangun ulang JSON dari Tanzil + Quran.com
+  validatequran.mjs         # Validator JSON (node scripts/validatequran.mjs)
+  downloadassets.mjs    # Unduh audio + font lokal (Juz 30)
 public/
   audio/alafasy/               # 564 MP3 per ayat (diunduh terpisah, tidak di-commit)
   fonts/                       # Font KFGQPC Uthmanic Hafs v22 (diunduh terpisah)

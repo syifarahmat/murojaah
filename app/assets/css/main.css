@@ -81,6 +81,39 @@
   --reference-shadow-card: 0 6px 0 rgba(0, 0, 0, 0.35);
 }
 
+/* Global Page Background, Fixed Mosque Silhouette At Dusk On The Body.
+   The Image Stays Still While The Page Scrolls, Covers The Whole
+   Viewport, And Is Anchored To The Bottom So The Mosque Silhouette
+   Sits Low On The Page. The Canvas Colour Is The Fallback Behind It. */
+body {
+  background-color: var(--reference-canvas);
+  background-image: url('/images/mosquedusk.jpg');
+  background-size: cover;
+  background-position: center bottom;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+/* Page Canvas Scrim, Translucent Canvas Colour Over The Fixed Body
+   Image. Light Theme Keeps A Strong Scrim So The Page Still Feels
+   Light And The Dusk Silhouette Only Shows Faintly; Dark Theme Uses
+   A Lighter Scrim So The Image Reads More While Staying Calm.
+   Panels And Cards Stay Solid, Only This Canvas Layer Is Translucent. */
+.page-canvas,
+.arena-canvas {
+  background-color: rgba(235, 247, 242, 0.88);
+}
+
+/* Page Canvas Scrim, Dark Theme. */
+.dark .page-canvas {
+  background-color: rgba(12, 31, 24, 0.7);
+}
+
+/* Arena Canvas Scrim, Dark Theme, Keeps The Arena Dark Canvas Colour. */
+.dark .arena-canvas {
+  background-color: rgba(17, 24, 39, 0.7);
+}
+
 /* View Transition Layers, The New Theme Snapshot Paints Above The Old One
    During The Circle Reveal, Ported From The KoperTrack Theme Module. */
 /* Disable The Browser Default Cross Fade, Otherwise The Colours Change Across The Whole Page Before The Circle Reveal Runs. */
@@ -579,13 +612,14 @@
 .dark .tajweed-idgham_mutajanisayn { color: #66bb6a; }
 .dark .tajweed-idgham_mutaqaribayn { color: #66bb6a; }
 
-/* Board Word Base, Shared Geometry For Placed Ghost Next And Empty Words. */
+/* Board Word Base, Shared Geometry And Inline Flow Spacing For Placed Ghost Next And Empty Words. */
 .arena-board-word {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
   height: 2.4em;
+  margin: 8px 6px;
   padding: 0 0.5em;
   border: 2px solid transparent;
   border-radius: 12px;
@@ -809,6 +843,13 @@
   line-height: 2;
 }
 
+/* Ayah Number Group, Last Word And Its Number Circle Never Split Across Lines. */
+.arena-ayah-number-group {
+  display: inline-block;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
 /* Ayah Number Circle, Green Ring With Arabic Indic Numeral. */
 .arena-ayah-number-circle {
   display: inline-flex;
@@ -824,6 +865,7 @@
   color: var(--reference-ink);
   font-size: 1.12rem;
   font-weight: 700;
+  vertical-align: middle;
 }
 
 /* Ayah Number Circle, Dark Surface With White Numeral. */

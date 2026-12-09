@@ -1,4 +1,4 @@
-// Build seed Juz 1-29 (surah 1-77) untuk Murojaah dari sumber terbuka.
+// Build seed Quran (surah 1-114, bisa dibatasi rentang surah) untuk Murojaah dari sumber terbuka.
 //   Teks Arab kanonik : Tanzil Project, tipe `uthmani` (file mentah di
 //                       server/data/quran/raw/quranuthmani.txt, CC BY 3.0)
 //   Kata + audio + terjemahan : Quran.com API v4 legacy (gratis, tanpa auth)
@@ -28,16 +28,14 @@
 //                       Cuma ~7/Detik, Sementara Satu Sesi HTTP/2
 //                       Mencapai ~90/Detik (Diukur 2026-12-05).
 //
-// Jalankan:  node scripts/buildquranjuz129.mjs
-// Keluaran : server/data/quran/NN/NNN-nama-surah.json (77 file, satu folder per juz 01-29)
-//            + server/data/quran/validationjuz129.json (laporan validasi)
+// Jalankan:  node scripts/buildquran.mjs [surahAwal surahAkhir]  (default 1 114)
+// Keluaran : server/data/quran/NN/NNNnamasurah.json (satu folder per juz 01-30, juz dari ayat pertama surah)
+//            + server/data/quran/validationquran.json (laporan validasi)
 //
 // Skrip ini HANYA membangun JSON. Validasi ulang JSON hasil build memakai
-// scripts/seedquranjuz129.mjs (tidak menulis ke SQLite).
-// Pola yang sama persis dengan scripts/buildquranjuz30.mjs; bedanya
-// hanya rentang surah (1-77), folder keluaran, dan field `juz` yang
-// diambil dari juz_number ayat pertama surah (surah panjang bisa
-// merentang beberapa juz, mis. Al-Baqarah juz 1-3).
+// scripts/validatequran.mjs (tidak menulis ke SQLite). Field `juz` diambil dari
+// juz_number ayat pertama surah (surah panjang bisa merentang beberapa juz,
+// mis. Al-Baqarah juz 1-3).
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import http2 from 'node:http2';
@@ -54,7 +52,13 @@ const QC = 'https://api.quran.com/api/v4';
 const AUDIO_CDN = 'https://audio.qurancdn.com/';
 const TRANSLATION_ID = 33; // Quran.com: Indonesian Islamic Affairs Ministry (Kemenag)
 const RECITER_ID = 7; // Mishary Rashid Alafasy
-const SURAHS = Array.from({ length: 77 }, (_, i) => 1 + i);
+const FIRST_SURAH = Number(process.argv[2] ?? 1);
+const LAST_SURAH = Number(process.argv[3] ?? 114);
+if (!Number.isInteger(FIRST_SURAH) || !Number.isInteger(LAST_SURAH) || FIRST_SURAH < 1 || LAST_SURAH > 114 || FIRST_SURAH > LAST_SURAH) {
+  console.error('Invalid Surah Range: Use 1 To 114, For Example "node scripts/buildquran.mjs 78 114".');
+  process.exit(1);
+}
+const SURAHS = Array.from({ length: LAST_SURAH - FIRST_SURAH + 1 }, (_, index) => FIRST_SURAH + index);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -489,7 +493,7 @@ async function main() {
         audio_url_raw: audioRaw,
         // Aset lokal (CDN sendiri): file MP3 yang sama diunduh ke
         // public/audio/alafasy/SSSAAA.mp3 (lihat
-        // scripts/downloadassetsjuz30.mjs). audio_url CDN tetap ada
+        // scripts/downloadassets.mjs). audio_url CDN tetap ada
         // sebagai fallback. Nama file lokal = basename audio_url.
         // MP3 Juz 1-29 BELUM diunduh (diunduh agent lain langsung di PC);
         // path tetap ditulis mengikuti pola Juz 30.

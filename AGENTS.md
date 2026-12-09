@@ -35,7 +35,7 @@ benar-benar ada di project.
 * **Database:** SQLite via Drizzle ORM + better-sqlite3, mode WAL
   (Primary Key integer; pindah ke PostgreSQL nanti hanya ganti driver)
 * **Data Quran:** JSON per surah di `server/data/quran/01/` sampai `30/`
-  (satu folder per juz, source of truth seed), dibaca aplikasi lewat SQLite setelah seed
+  (satu folder per juz), dibaca langsung oleh server dari file, tidak disalin ke SQLite
 * **Audio:** Mishary Rashid Alafasy saja, MP3 lokal + fallback CDN
 * **Font Arab:** KFGQPC Uthmanic Script Hafs, disimpan lokal di
   `public/fonts/`
@@ -674,12 +674,12 @@ server/
 ├── api/quran/surah/[n].get.ts  # GET /api/quran/surah/{78..114} — 1 surah lengkap
 ├── utils/qurandata.ts         # Baca + petakan JSON Juz 30 ke bentuk API
 ├── utils/database.ts           # Koneksi Drizzle + better-sqlite3 (WAL)
-├── database/schema.ts          # Skema Drizzle (surahs, ayahs, words)
+├── database/schema.ts          # Skema Drizzle (data pemain saja)
 └── data/quran/01/ ... 30/      # 114 JSON per surah, satu folder per juz (sumber data, bukan dari DB)
 scripts/
-├── buildquranjuz30.mjs       # Bangun ulang JSON dari Tanzil + Quran.com
-├── seedquranjuz30.mjs        # Validator JSON
-└── downloadassetsjuz30.mjs   # Unduh audio + font lokal (Juz 30)
+├── buildquran.mjs       # Bangun ulang JSON dari Tanzil + Quran.com
+├── validatequran.mjs        # Validator JSON
+└── downloadassets.mjs   # Unduh audio + font lokal (Juz 30)
 public/
 ├── audio/alafasy/              # MP3 per ayat (diunduh terpisah, tidak di-commit)
 └── fonts/                      # Font KFGQPC Uthmanic Hafs (diunduh terpisah)
@@ -704,10 +704,7 @@ public/
    (`surahs`, `ayahs`, `words`). Tabel progres, toko, dan kartu
    hadiah mengikuti pola yang sama saat dibuat, dan namanya
    diputuskan di PRD.md sebelum scaffold.
-2. **Primary Key:** integer `id` (auto increment), kecuali
-   `surahs` yang juga punya `number` unik sebagai nomor surah
-   (78–114). Jangan memakai UUID bila skema yang sudah ada memakai
-   integer.
+2. **Primary Key:** `id` bertipe teks berisi UUID versi 7 (default `randomUUIDv7` dari `node:crypto`, urut menurut waktu), keputusan user. `surahs` tetap punya `number` unik sebagai nomor surah (1–114).
 3. **Foreign Key:** Berformat `{parent}_id` (`surah_id`,
    `ayah_id`), snake_case.
 4. **Nama kolom:** snake_case, nama bersih tanpa prefix nama tabel
@@ -729,7 +726,7 @@ hapus semua file di `server/migrations/` → `drizzle-kit generate`
 inkremental selama fase development; dilarang menyisipkan patch
 kolom atau blok `ALTER TABLE` mentah ke dalam source code
 (seperti di seeder atau server route), dan dilarang memakai file
-SQL manual untuk skema maupun seed. Seed data HANYA di seeder.
+SQL manual untuk skema. Data Quran tidak di-seed ke database.
 Source code aplikasi tetap *clean*, *fresh*, murni, dan bebas
 dari kolom warisan (*legacy glue columns*).
 
@@ -738,14 +735,13 @@ development/demo (DB berisi data seed saja). Untuk production
 (data nyata pemain), JANGAN drop database — pakai migrasi
 inkremental per perubahan skema.
 
-## 15.3 Seeder — Satu-Satunya Tempat Seed Data
+## 15.3 Data Quran Tidak Masuk Database
 
-* Seeder (`server/database/seed.ts`) adalah SATU-SATUNYA tempat
-  seed data awal — tidak ada file SQL seed.
-* Seeder hanya bertugas mengisi data awal dari JSON per surah,
-  bukan mengelola skema DDL tabel.
+* Teks, terjemahan, kata, dan audio Quran dibaca dari JSON di
+  `server/data/quran/` oleh `server/utils/qurandata.ts`. Database
+  hanya berisi data pemain, jadi tidak ada seeder.
 * Dilarang meletakkan `ALTER TABLE` mentah atau blok try-catch
-  skema darurat di dalam server route, plugin, atau seeder.
+  skema darurat di dalam server route atau plugin.
 
 ## 15.4 Standar Datetime
 
@@ -764,24 +760,17 @@ menebak field, tabel, atau relasi di luar bagian ini dan PRD.md.
 Bila ada perbedaan, bagian ini dan PRD.md harus diselaraskan dan
 dicatat, bukan dipilih diam-diam salah satu.
 
-## 16.1 Quran — Sudah Ada, Terverifikasi dari Kode
+## 16.1 Quran — Hanya Di JSON, Bukan Tabel Database
 
-* `surahs`: `id`, `number` unik (78–114), `name_latin`,
-  `name_arabic`, `meaning_id`, `ayah_count`, `word_count`,
-  `juz` (30), `page_start`.
-* `ayahs`: `id`, `surah_id`, `number`, `text_uthmani`,
-  `translation_id` (Kemenag), `translation_source`, `page`,
-  `audio_url` (CDN Alafasy), `audio_local_path`
-  (contoh `/audio/alafasy/114001.mp3`, fallback CDN bila file
-  lokal tidak ada — audio lokal hanya ada di PC, bukan di VM).
-* `words`: `id`, `ayah_id`, `position`, `text_uthmani`,
-  `translation_id` (arti per kata), `transliteration`,
-  `audio_source`, `audio_from_ms`, `audio_to_ms` (potongan
-  audio ayat Alafasy via `segments`).
+Data Quran hidup di JSON per surah (struktur di
+`server/data/quran/README.md`) dengan relasi surah 1--N ayat 1--N
+kata. Server membacanya lewat `server/utils/qurandata.ts`; tidak ada
+tabel `surahs`, `ayahs`, atau `words`. Pencarian ayat nanti dibuat di
+memori dari JSON yang sama, atau tabel `ayahs` dengan FTS5 bila perlu.
 
-Relasi: `surahs` 1--N `ayahs` 1--N `words`.
+## 16.2 Game, Progres, Toko, dan Kartu — Sudah Ada Sebagian
 
-## 16.2 Game, Progres, Toko, dan Kartu — Belum Ada Kode
+Tabel yang sudah ada di `server/database/schema.ts`: `players`, `game_sessions`, `player_cards`, `shop_transactions` (aturannya di PRD.md D73 sampai D77). Uji Hafalan, Iqro', dan QRIS belum punya tabel.
 
 Modul-modul di PRD.md §4 (arena, bot dan profil, ranking dan
 statistik, pengingat, kartu hadiah, riwayat transaksi, Uji
@@ -1118,6 +1107,20 @@ serupa di file lain:
   `justify-content: center`). Tombol tab memakai `size="lg"`,
   sama seperti kolom pencarian, supaya tingginya setara.
   Tab aktif solid emerald, tab nonaktif ghost (D46, D48).
+* **Background gambar global:** gambar siluet masjid senja
+  (`public/images/mosquedusk.jpg`) dipasang sekali di `body`
+  lewat `main.css` (`background-attachment: fixed`, jadi gambar
+  diam saat halaman di-scroll, `background-position: center
+  bottom`, `background-size: cover`) dan berlaku untuk semua
+  halaman. Kanvas halaman (`.page-canvas` di layout default,
+  `.arena-canvas` di layout arena) memakai warna kanvas
+  translusen di atas gambar (terang `rgba(235, 247, 242, 0.88)`,
+  gelap `rgba(12, 31, 24, 0.7)`, arena gelap
+  `rgba(17, 24, 39, 0.7)`), supaya gambar hanya terlihat samar
+  dan teks tetap terbaca. Panel dan kartu (`.arena-top`,
+  `.arena-bottom`, `.site-header-panel`, `.arena-tactile-card`)
+  tetap solid, tidak transparan (D71).
+* **Papan mushaf rata tengah dan nyambung:** papan mushaf kedua arena memakai aliran teks inline kontinu (block biasa, `text-align: center`, `dir="rtl"`), bukan flex-wrap — kata dan lingkaran nomor mengalir seperti mushaf, tiap baris rata tengah, ayat (nomor) ayat (nomor) tanpa jarak blok. Kata terakhir tiap ayat diikat ke lingkarannya lewat class `.arena-ayah-number-group` (`display: inline-block`, `white-space: nowrap`), lingkaran nomor `vertical-align: middle`, dan `.arena-board-word` memakai `margin: 8px 6px` sebagai pengganti gap flex lama (D72).
 * **Pengecualian (tetap seperti semula):** chip jawaban arena
   (`.arena-word-chip`, sudah taktil sendiri, tinggi minimum
   44px), tombol header arena (`.arena-header-button`), dan tombol
@@ -1163,7 +1166,7 @@ produk Murojaah dan tidak boleh dilanggar.
 6. **Struktur data seed:** JSON per surah di
    `server/data/quran/01/` sampai `30/` adalah source of truth seed.
    Revisi = edit satu file JSON surah, lalu re-seed dan
-   re-validasi (`node scripts/seedquranjuz30.mjs` harus
+   re-validasi (`node scripts/validatequran.mjs` harus
    exit 0). Jangan mengubah struktur JSON (field kata, ayat,
    atau `arti_chunks`) tanpa instruksi.
 7. **`arti_chunks`:** Potongan frasa terjemahan untuk mode
@@ -1232,7 +1235,7 @@ diselipkan diam-diam ke dalam pembuatan arena atau modul lain.
 3. Buat skema Drizzle, seed, route API, dan halaman Vue
    mengikuti pola yang sudah ada di project ini.
 4. Jalankan `pnpm typecheck` dan validator seed
-   (`node scripts/seedquranjuz30.mjs`) sebelum menganggap
+   (`node scripts/validatequran.mjs`) sebelum menganggap
    pekerjaan selesai.
 5. Jangan mengubah proyek lain (LayarMasjid, KoperTrack, dan
    lain-lain). Murojaah adalah proyek terpisah di

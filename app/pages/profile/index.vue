@@ -34,12 +34,6 @@ const headwearOptions: HeadwearOption[] = [
   { label: 'Bucket', value: 'Bucket' }
 ]
 
-/* Local Storage Keys For The Bot And Sound Settings. */
-const storageKeyBotColor = 'murojaah.bot.warna'
-const storageKeyHeadwear = 'murojaah.bot.penutup'
-const storageKeySoundEffects = 'murojaah.pengaturan.sfx'
-const storageKeyWordAudio = 'murojaah.pengaturan.audioPerKata'
-
 /* Bot Name Is Locked Behind Unlock, So A Generic Placeholder Name Is Shown. */
 const botName = 'Bot Murojaah'
 
@@ -63,34 +57,44 @@ const toast = useToast()
 /* Display Mode Derived From The Active Color Mode. */
 const displayMode = computed(() => colorMode.value === 'dark' ? 'malam' : 'terang')
 
-/* Read A Stored Value Only When It Matches One Of The Allowed Options. */
-function readStoredOption(storageKey: string, allowedValues: string[], fallbackValue: string): string {
-  const storedValue = window.localStorage.getItem(storageKey)
-  if (storedValue !== null && allowedValues.includes(storedValue)) {
-    return storedValue
+/* Shared Player State, Bot And Settings Are Saved On The Server So Every Page Shows The Same Bot. */
+const { player, applyPlayerSnapshot } = usePlayer()
+
+/* Shop Headwear The Player Owns Is Added After The Seven Base Choices. */
+const ownedHeadwearLabelByItemKey: Record<string, string> = { goldencap: 'Peci Emas', coolglasses: 'Kacamata Keren' }
+const availableHeadwearOptions = computed<HeadwearOption[]>(() => [
+  ...headwearOptions,
+  ...(player.value?.ownedItems ?? []).map((itemKey) => ownedHeadwearLabelByItemKey[itemKey]).filter((label): label is string => Boolean(label)).map((label) => ({ label, value: label }))
+])
+
+/* Copy The Saved Player Settings Into The Form Once They Arrive. */
+watch(player, (loadedPlayer) => {
+  if (!loadedPlayer) {
+    return
   }
-  return fallbackValue
-}
+  selectedBotColor.value = loadedPlayer.botColor
+  selectedHeadwear.value = loadedPlayer.headwear
+  soundEffectsEnabled.value = loadedPlayer.isSoundEffectsEnabled
+  wordAudioEnabled.value = loadedPlayer.isWordAudioEnabled
+}, { immediate: true })
 
-/* Load The Locally Stored Settings After Mount, Server Rendering Has No Local Storage. */
-onMounted(() => {
-  selectedBotColor.value = readStoredOption(storageKeyBotColor, botColorOptions.map((botColorOption) => botColorOption.value), selectedBotColor.value)
-  selectedHeadwear.value = readStoredOption(storageKeyHeadwear, headwearOptions.map((headwearOption) => headwearOption.value), selectedHeadwear.value)
-  soundEffectsEnabled.value = window.localStorage.getItem(storageKeySoundEffects) !== 'false'
-  wordAudioEnabled.value = window.localStorage.getItem(storageKeyWordAudio) !== 'false'
-})
-
-/* Persist Every Setting Locally And Stamp The Save Time. */
-function saveSettingsLocally() {
-  window.localStorage.setItem(storageKeyBotColor, selectedBotColor.value)
-  window.localStorage.setItem(storageKeyHeadwear, selectedHeadwear.value)
-  window.localStorage.setItem(storageKeySoundEffects, String(soundEffectsEnabled.value))
-  window.localStorage.setItem(storageKeyWordAudio, String(wordAudioEnabled.value))
+/* Save Only When A Form Value Differs From The Saved Player, So Loading Never Triggers A Write. */
+async function saveSettings() {
+  const savedPlayer = player.value
+  if (!savedPlayer || (savedPlayer.botColor === selectedBotColor.value && savedPlayer.headwear === selectedHeadwear.value
+    && savedPlayer.isSoundEffectsEnabled === soundEffectsEnabled.value && savedPlayer.isWordAudioEnabled === wordAudioEnabled.value)) {
+    return
+  }
+  const updatedPlayer = await $fetch<PlayerSnapshot>('/api/player', {
+    method: 'PATCH',
+    body: { botColor: selectedBotColor.value, headwear: selectedHeadwear.value, isSoundEffectsEnabled: soundEffectsEnabled.value, isWordAudioEnabled: wordAudioEnabled.value }
+  })
+  applyPlayerSnapshot(updatedPlayer)
   lastSavedAt.value = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
 }
 
 /* Save Automatically Whenever Any Setting Changes. */
-watch([selectedBotColor, selectedHeadwear, soundEffectsEnabled, wordAudioEnabled], saveSettingsLocally)
+watch([selectedBotColor, selectedHeadwear, soundEffectsEnabled, wordAudioEnabled], saveSettings)
 
 /* Switch The Display Mode Between Light And Night. */
 function setDisplayMode(mode: string) {
@@ -107,14 +111,18 @@ function explainLockedBotName() {
   })
 }
 
-/* Explain Honestly That Sync Needs An Account, Which Does Not Exist Yet. */
-function explainSyncUnavailable() {
-  toast.add({
-    title: 'Sinkronisasi belum tersedia',
-    description: 'Sinkronisasi butuh akun, dan akun belum ada. Progres hanya tersimpan di perangkat ini.',
-    color: 'warning',
-    icon: 'i-lucide-cloud-off'
-  })
+/* Progress Is Saved On The Server Per Account, So Sync Is Simply A Fresh Reload Of The Player. */
+const { refreshPlayer } = usePlayer()
+async function syncNow() {
+  await refreshPlayer()
+  toast.add({ title: 'Progres sudah terbaru', description: 'Semua data tersimpan di akun kamu.', color: 'success', icon: 'i-lucide-cloud-check' })
+}
+
+/* Log Out, Clear The Shared Player State, And Go Back To The Login Page Without Reloading. */
+async function logOut() {
+  await $fetch('/api/auth/logout', { method: 'POST' })
+  clearNuxtData('player')
+  await navigateTo('/login')
 }
 
 /* Explain Honestly That Offline Download Management Needs An Account Too. */
@@ -213,7 +221,7 @@ function explainOfflineDownloadsUnavailable() {
         </p>
         <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <button
-            v-for="headwearOption in headwearOptions"
+            v-for="headwearOption in availableHeadwearOptions"
             :key="headwearOption.value"
             type="button"
             class="arena-button-hover flex flex-col items-center gap-1 rounded-xl border-2 p-2 transition"
@@ -264,15 +272,23 @@ function explainOfflineDownloadsUnavailable() {
 
         <!-- Sync And Offline Download Actions With Honest Availability. -->
         <div class="mt-6 flex flex-wrap gap-3">
-          <UButton icon="i-lucide-refresh-cw" class="arena-tactile-button arena-tactile-button-secondary" @click="explainSyncUnavailable">
+          <UButton icon="i-lucide-refresh-cw" class="arena-tactile-button arena-tactile-button-secondary" @click="syncNow">
             Sinkron Sekarang
           </UButton>
           <UButton icon="i-lucide-download" class="arena-tactile-button arena-tactile-button-secondary" @click="explainOfflineDownloadsUnavailable">
             Kelola Unduhan Offline
           </UButton>
         </div>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <p class="text-sm font-semibold">
+            Akun ~ {{ player?.email }}
+          </p>
+          <UButton size="md" icon="i-lucide-log-out" class="arena-tactile-button arena-tactile-button-secondary" @click="logOut">
+            Keluar
+          </UButton>
+        </div>
         <p class="mt-3 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-          Pengaturan tersimpan otomatis di perangkat ini<span v-if="lastSavedAt"> ~ terakhir disimpan {{ lastSavedAt }}</span>.
+          Pengaturan tersimpan otomatis di server<span v-if="lastSavedAt"> ~ terakhir disimpan {{ lastSavedAt }}</span>.
         </p>
       </UCard>
     </div>

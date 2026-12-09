@@ -1,6 +1,6 @@
-// Validasi Seed Juz 1-29 (TIDAK Menulis Ke SQLite — Fokus Ke JSON Yang Benar).
+// Validasi Seed Quran Juz 1-30 (TIDAK Menulis Ke SQLite — Fokus Ke JSON Yang Benar).
 // Membaca server/data/quran/01/*.json Sampai 29/*.json + Raw Tanzil, Lalu Memeriksa:
-//   - 77 File Surah 1-77, Total 5672 Ayat, 75121 Kata
+//   - 114 File Surah, Total 6236 Ayat, 77429 Kata
 //   - Tiap Ayat: text_uthmani == Gabungan Kata (Harus SAMA PERSIS),
 //     translation_id Terisi, translation_source == 'quran.com:33 Kemenag',
 //     arti_chunks Kalau Digabung Kembali == Terjemahan Ayat (Tanpa Kutip),
@@ -20,9 +20,8 @@
 //     Ada Varian Upstream Yang Diketahui, Lihat README.md) + Cross-Check
 //     Jumlah Kata Per Ayat Vs Jumlah Kata Teks Tanzil (Peringatan).
 //
-// Jalankan:  node scripts/seedquranjuz129.mjs
+// Jalankan:  node scripts/validatequran.mjs
 // Keluar 1 Kalau Ada Error Keras; 0 Kalau Hanya Peringatan.
-// Pola Yang Sama Persis Dengan scripts/seedquranjuz30.mjs.
 
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -31,13 +30,13 @@ import { TAJWEED_CLASS_NAMES } from './tajweedmapping.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const QURAN_DATA_DIRECTORY = path.join(ROOT, 'server/data/quran');
-const JUZ_DIRECTORY_COUNT = 29;
+const JUZ_DIRECTORY_COUNT = 30;
 const RAW_TANZIL = path.join(ROOT, 'server/data/quran/raw/quranuthmani.txt');
 
 const AUDIO_CDN = 'https://audio.qurancdn.com/';
-const EXPECTED_SURAHS = Array.from({ length: 77 }, (_, i) => 1 + i);
-const EXPECTED_AYAHS = 5672;
-const EXPECTED_WORDS = 75121;
+const EXPECTED_SURAHS = Array.from({ length: 114 }, (_, i) => 1 + i);
+const EXPECTED_AYAHS = 6236;
+const EXPECTED_WORDS = 77429;
 
 const NORM_REMOVE = /[\u0640\u06ED\u06E2\u06DA\u06D6\u06D7\u06D8\u06D9\u06DC\u06DE\u06E9\u06DB]/g;
 const normalizeArabic = (s) =>
@@ -48,7 +47,7 @@ const normalizeArabic = (s) =>
     .trim();
 
 // Derive Per-Word Audio Timing From The Verse Raw Segments Array.
-// Salinan aturan yang sama seperti scripts/buildquranjuz129.mjs
+// Salinan aturan yang sama seperti scripts/buildquran.mjs
 // (deriveWordTimings): segment ekstra (posisi melebihi jumlah kata)
 // digabung ke kata sebelumnya, segment degenerate diperbaiki (tukar
 // bila terbalik, +10 ms bila nol), kata tanpa segment diinterpolasi
@@ -322,7 +321,7 @@ async function main() {
   if (totalAyahs !== EXPECTED_AYAHS) errors.push(`total ayat=${totalAyahs}, harus ${EXPECTED_AYAHS}`);
   if (totalWords !== EXPECTED_WORDS) errors.push(`total kata=${totalWords}, harus ${EXPECTED_WORDS}`);
 
-  console.log(`Surah: ${seenSurahs.length}/77, Ayat: ${totalAyahs}/${EXPECTED_AYAHS}, Kata: ${totalWords}/${EXPECTED_WORDS}, Arti Chunks: ${totalChunks}`);
+  console.log(`Surah: ${seenSurahs.length}/114, Ayat: ${totalAyahs}/${EXPECTED_AYAHS}, Kata: ${totalWords}/${EXPECTED_WORDS}, Arti Chunks: ${totalChunks}`);
   console.log(`Kata Ber-Audio wbw: ${wordsWithWbw}/${totalWords}, Kata wbw 404 (Fallback Segmen): ${wordsWbwMissing}`);
   console.log(`Kata ber-timing audio: ${wordsWithTiming}/${totalWords} (interpolasi: ${wordsTimingInterpolated}, diperbaiki: ${wordsTimingRepaired}, segment digabung: ${wordsSegmentsMerged})`);
   console.log(`Kata Ber-Tajwid: ${wordsWithTajweed}/${totalWords} (${((wordsWithTajweed / totalWords) * 100).toFixed(2)}%), Kata Terpetakan Polos: ${wordsTajweedPlain}, Kata Fallback Polos: ${wordsTajweedFallback}`);

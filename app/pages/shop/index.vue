@@ -13,6 +13,7 @@ interface PaidPackage {
 
 /* Star Exchange Shape, Redeemable With Collected Stars, No Money Involved. */
 interface StarExchange {
+  key: string
   name: string
   starCost: number
   description: string
@@ -27,29 +28,47 @@ const paidPackages: PaidPackage[] = [
   { name: 'Kantong 300 Bintang', price: 15000, description: 'Tambah 300 bintang ke saldo untuk ditukar di toko.', benefit: '300 bintang langsung masuk saldo', icon: 'i-lucide-star', featured: false }
 ]
 
-/* Star Exchange Catalogue, Prices In Stars, No Money Involved. */
-const starExchanges: StarExchange[] = [
-  { name: 'Isi Penuh Nyawa', starCost: 150, description: 'Pulihkan nyawa sampai penuh kembali.', icon: 'i-lucide-heart' },
-  { name: 'Bekukan Istiqomah', starCost: 250, description: 'Jaga streak tetap aman saat satu hari terlewat.', icon: 'i-lucide-snowflake' },
-  { name: 'Paket 5x Petunjuk Kata', starCost: 80, description: 'Lima petunjuk kata tambahan untuk arena.', icon: 'i-lucide-lightbulb' },
-  { name: 'Peci Emas', starCost: 100, description: 'Penutup kepala emas untuk bot teman belajar.', icon: 'i-lucide-award' },
-  { name: 'Kacamata Keren', starCost: 120, description: 'Kacamata keren untuk bot teman belajar.', icon: 'i-lucide-glasses' }
-]
+/* Star Exchange Display Details By Product Key, Prices Come From The Server Catalogue. */
+const starExchangeDisplayByKey: Record<string, Omit<StarExchange, 'key' | 'name' | 'starCost'>> = {
+  fulllives: { description: 'Pulihkan nyawa sampai penuh kembali.', icon: 'i-lucide-heart' },
+  streakfreeze: { description: 'Jaga streak tetap aman saat satu hari terlewat.', icon: 'i-lucide-snowflake' },
+  hintpack: { description: 'Lima petunjuk kata tambahan untuk arena.', icon: 'i-lucide-lightbulb' },
+  goldencap: { description: 'Penutup kepala emas untuk bot teman belajar.', icon: 'i-lucide-award' },
+  coolglasses: { description: 'Kacamata keren untuk bot teman belajar.', icon: 'i-lucide-glasses' }
+}
 
-/* Honest Starting Balances, No Account Or Saved Progress Exists Yet. */
-const starBalance = 0
-const lifeBalance = 0
-const maximumLives = 5
+/* Player And Catalogue Both Come From The Server, Balances Match The Header Exactly. */
+const { player, applyPlayerSnapshot } = usePlayer()
+const { data: exchangeCatalogue } = await useFetch<{ key: string, name: string, starCost: number }[]>('/api/shop/catalogue')
+const starExchanges = computed<StarExchange[]>(() => (exchangeCatalogue.value ?? []).map((product) => ({ ...product, ...starExchangeDisplayByKey[product.key] } as StarExchange)))
+
+const starBalance = computed(() => player.value?.stars ?? 0)
+const lifeBalance = computed(() => player.value?.lives ?? 0)
+const maximumLives = computed(() => player.value?.maximumLives ?? 5)
 
 /* Coming Soon Modal State, Shared By Every Buy And Exchange Button. */
 const selectedProductName = ref('')
-const selectedProductKind = ref<'paid' | 'stars'>('paid')
 const isComingSoonModalOpen = ref(false)
 
-function openComingSoonModal(productName: string, productKind: 'paid' | 'stars') {
+function openComingSoonModal(productName: string) {
   selectedProductName.value = productName
-  selectedProductKind.value = productKind
   isComingSoonModalOpen.value = true
+}
+
+const toast = useToast()
+const exchangingProductKey = ref('')
+
+/* Exchange Stars On The Server, The Balance And Header Update From The Returned Snapshot. */
+async function exchangeStars(starExchange: StarExchange) {
+  exchangingProductKey.value = starExchange.key
+  try {
+    applyPlayerSnapshot(await $fetch<PlayerSnapshot>('/api/shop/exchange', { method: 'POST', body: { productKey: starExchange.key } }))
+    toast.add({ title: 'Penukaran berhasil', description: `${starExchange.name} sudah aktif.`, color: 'success', icon: 'i-lucide-check' })
+  } catch (error) {
+    toast.add({ title: 'Penukaran gagal', description: (error as { statusMessage?: string }).statusMessage ?? 'Terjadi kesalahan', color: 'warning', icon: 'i-lucide-circle-alert' })
+  } finally {
+    exchangingProductKey.value = ''
+  }
 }
 
 function closeComingSoonModal() {
@@ -73,7 +92,7 @@ function formatRupiah(price: number): string {
       </p>
     </div>
 
-    <!-- Honest Balance Summary, Zero Until An Account And Progress Exist. -->
+    <!-- Balance Summary From The Same Player Snapshot As The Header. -->
     <div class="mb-6 grid gap-4 sm:grid-cols-2">
       <UCard class="arena-tactile-card">
         <div class="flex items-center gap-3">
@@ -159,7 +178,7 @@ function formatRupiah(price: number): string {
             <p class="font-display text-2xl font-semibold tabular-nums">
               {{ formatRupiah(paidPackage.price) }}
             </p>
-            <UButton class="arena-tactile-button arena-tactile-button-emerald" icon="i-lucide-shopping-cart" @click="openComingSoonModal(paidPackage.name, 'paid')">
+            <UButton class="arena-tactile-button arena-tactile-button-emerald" icon="i-lucide-shopping-cart" @click="openComingSoonModal(paidPackage.name)">
               Beli
             </UButton>
           </div>
@@ -190,7 +209,7 @@ function formatRupiah(price: number): string {
           <UBadge color="neutral" variant="subtle">
             Harga Menyusul
           </UBadge>
-          <UButton class="arena-tactile-button arena-tactile-button-emerald" icon="i-lucide-shopping-cart" @click="openComingSoonModal('Isi Ulang 5 Nyawa', 'paid')">
+          <UButton class="arena-tactile-button arena-tactile-button-emerald" icon="i-lucide-shopping-cart" @click="openComingSoonModal('Isi Ulang 5 Nyawa')">
             Beli
           </UButton>
         </div>
@@ -227,7 +246,7 @@ function formatRupiah(price: number): string {
               <UIcon name="i-lucide-star" class="text-amber-500" />
               {{ starExchange.starCost }} bintang
             </p>
-            <UButton class="arena-tactile-button arena-tactile-button-secondary" icon="i-lucide-repeat" @click="openComingSoonModal(starExchange.name, 'stars')">
+            <UButton class="arena-tactile-button arena-tactile-button-secondary" icon="i-lucide-repeat" :loading="exchangingProductKey === starExchange.key" @click="exchangeStars(starExchange)">
               Tukar
             </UButton>
           </div>
@@ -239,12 +258,7 @@ function formatRupiah(price: number): string {
     <UModal v-model:open="isComingSoonModalOpen" title="Segera Hadir">
       <template #body>
         <p class="text-sm text-zinc-500 dark:text-zinc-400">
-          <template v-if="selectedProductKind === 'paid'">
-            Pembelian {{ selectedProductName }} belum bisa diproses karena pembayaran QRIS masih disiapkan. Harga di atas adalah harga katalog, bukan tagihan.
-          </template>
-          <template v-else>
-            Penukaran {{ selectedProductName }} belum bisa diproses karena fitur penukaran bintang masih disiapkan dan saldo bintang masih 0.
-          </template>
+          Pembelian {{ selectedProductName }} belum bisa diproses karena pembayaran QRIS masih disiapkan. Harga di atas adalah harga katalog, bukan tagihan.
         </p>
         <p class="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
           Tidak ada data pembayaran yang diminta di halaman ini.

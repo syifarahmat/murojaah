@@ -78,7 +78,7 @@ potongan audio ayat Alafasy bila file wbw kata itu 404.
 kembali memenuhi VM:
 
 ```powershell
-node scripts/downloadassetsjuz30.mjs
+node scripts/downloadassets.mjs
 ```
 Skrip ini (Node, tanpa dependensi) membaca daftar `audio_url` dari
 `server/data/quran/30/*.json`, mengunduh 564 MP3 + 2 file font,
@@ -96,7 +96,7 @@ Audio per kata wbw Juz 30 diunduh dengan skrip terpisah (di VM dulu,
 lalu dipindah ke PC seperti audio ayat):
 
 ```powershell
-node scripts/downloadaudiowbwjuz30.mjs
+node scripts/downloadaudiowbw.mjs
 ```
 
 Skrip ini membaca daftar `audio_url_full` per kata dari
@@ -109,7 +109,7 @@ Audio wbw Juz 1–29 (70.685 file, perkiraan ~3,9 GB dari rata-rata Juz 30)
 diunduh LANGSUNG di PC dengan:
 
 ```powershell
-node scripts/downloadaudiowbwjuz129.mjs [surahAwal surahAkhir]
+node scripts/downloadaudiowbw.mjs [surahAwal surahAkhir]
 ```
 
 ## JANGAN commit aset ini ke git

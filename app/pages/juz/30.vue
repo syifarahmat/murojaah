@@ -1,38 +1,4 @@
 <script setup lang="ts">
-/* Word Shape Inside One Ayah, Including The Alafasy Audio Slice Timing. */
-interface SurahWord {
-  position: number
-  textUthmani: string
-  audioSource: string
-  audioFromMs: number
-  audioToMs: number
-  translationId: string
-  transliteration: string
-}
-
-/* Ayah Shape Inside One Surah, With Words And Meaning Chunks. */
-interface SurahAyah {
-  number: number
-  textUthmani: string
-  translationId: string
-  words: SurahWord[]
-  artiChunks: string[]
-  audioUrl: string
-  audioLocalPath?: string
-}
-
-/* Full Surah Shape Returned By The Surah Detail Endpoint. */
-interface SurahDetail {
-  surah: number
-  nameLatin: string
-  nameArabic: string
-  meaningId: string
-  ayahCount: number
-  wordCount: number
-  juz: number
-  ayahs: SurahAyah[]
-}
-
 /* Surah Number Comes From The Query Parameter, Defaulting To An-Nas When Missing. */
 const route = useRoute()
 const selectedSurahNumber = computed(() => Number(route.query.surah) || 114)

@@ -1,58 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-
-/* Surah Summary Shape Returned By The Juz List Endpoint. */
-export interface SurahSummary {
-  surah: number
-  nameLatin: string
-  nameArabic: string
-  ayahCount: number
-  wordCount: number
-}
-
-/* One Tajweed Segment Inside A Word, Coloured By Its Tajweed Rule Class. */
-export interface TajweedSegment {
-  text: string
-  tajweedClass: string | null
-}
-
-/* Word Shape Inside One Ayah, Including The wbw Word Audio And The Alafasy Audio Slice Timing Fallback. */
-export interface SurahWord {
-  position: number
-  textUthmani: string
-  audioUrl: string | null
-  audioUrlFull: string | null
-  wbwMissing?: boolean
-  audioSource: string
-  audioFromMs: number
-  audioToMs: number
-  translationId: string
-  transliteration: string
-  tajweed?: TajweedSegment[]
-}
-
-/* Ayah Shape Inside One Surah, With Words And Meaning Chunks. */
-export interface SurahAyah {
-  number: number
-  textUthmani: string
-  translationId: string
-  words: SurahWord[]
-  artiChunks: string[]
-  audioUrl: string
-  audioLocalPath?: string
-}
-
-/* Full Surah Shape Returned By The Surah Detail Endpoint. */
-export interface SurahDetail {
-  surah: number
-  nameLatin: string
-  nameArabic: string
-  meaningId: string
-  ayahCount: number
-  wordCount: number
-  juz: number
-  ayahs: SurahAyah[]
-}
+import type { SurahAyah, SurahDetail, SurahSummary, SurahWord } from '../../shared/types/quran'
 
 /* Total Juz Count In The Quran, One Folder Per Juz. */
 const totalJuzCount = 30

@@ -1,23 +1,33 @@
 <script setup lang="ts">
 useHead({ title: 'Riwayat Transaksi ~ Murojaah' })
 
-/* Transaction Table Column Shape For The Nuxt UI Table. */
-interface TransactionTableColumn {
-  accessorKey: string
-  header: string
+/* Transaction Row Shape From The Server, Stars Are Negative When Spent. */
+interface TransactionRow {
+  id: string
+  description: string
+  kind: string
+  starAmount: number
+  status: string
+  createdAt: string
 }
 
 /* Transaction Table Columns, Header Stays Visible When The List Is Empty. */
-const transactionTableColumns: TransactionTableColumn[] = [
-  { accessorKey: 'date', header: 'Tanggal' },
+const transactionTableColumns = [
+  { accessorKey: 'createdAt', header: 'Tanggal' },
   { accessorKey: 'description', header: 'Keterangan' },
-  { accessorKey: 'type', header: 'Jenis' },
-  { accessorKey: 'amount', header: 'Jumlah' },
+  { accessorKey: 'kind', header: 'Jenis' },
+  { accessorKey: 'starAmount', header: 'Jumlah' },
   { accessorKey: 'status', header: 'Status' }
 ]
 
-/* Honest Empty Transaction List, No Purchase Or Exchange Has Happened Yet. */
-const transactionRows: Record<string, string>[] = []
+const { data: transactionList } = await useFetch<TransactionRow[]>('/api/transactions', { server: false, default: () => [] })
+
+/* Show Times In The Player Time Zone, Never Raw UTC Text. */
+const transactionRows = computed(() => (transactionList.value ?? []).map((transaction) => ({
+  ...transaction,
+  createdAt: new Date(transaction.createdAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'short' }),
+  starAmount: `${transaction.starAmount} bintang`
+})))
 </script>
 
 <template>
@@ -32,13 +42,14 @@ const transactionRows: Record<string, string>[] = []
       </p>
     </div>
 
-    <!-- Honest Notice That No Transaction Exists Yet. -->
+    <!-- Notice Shown Only While No Transaction Exists. -->
     <UAlert
+      v-if="transactionRows.length === 0"
       color="neutral"
       variant="subtle"
       icon="i-lucide-receipt"
       title="Belum Ada Transaksi"
-      description="Belum ada pembelian atau penukaran bintang yang tercatat. Pembayaran QRIS masih disiapkan, jadi belum ada transaksi yang bisa terjadi."
+      description="Belum ada penukaran bintang yang tercatat. Pembayaran QRIS masih disiapkan, jadi pembelian paket belum bisa terjadi."
       class="mb-8"
     />
 

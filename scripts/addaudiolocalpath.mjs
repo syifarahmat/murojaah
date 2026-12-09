@@ -8,7 +8,7 @@
 // (JSON.stringify 2 spasi + newline).
 //
 // Jalankan:  node scripts/addaudiolocalpath.mjs
-// Lalu validasi: node scripts/seedquranjuz30.mjs (harus exit 0).
+// Lalu validasi: node scripts/validatequran.mjs (harus exit 0).
 
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';

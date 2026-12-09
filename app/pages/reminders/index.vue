@@ -13,9 +13,6 @@ const reminderOptions: ReminderOption[] = [
   { label: 'Ba\'da Maghrib', time: '18:30' }
 ]
 
-/* Local Storage Key For The Reminder Switches. */
-const storageKeyReminders = 'murojaah.pengingat.waktu'
-
 /* Reminder Switches, Mirroring The Reference Where Maghrib Is Active. */
 const reminderEnabledByTime = ref<Record<string, boolean>>({
   '05:30': false,
@@ -26,28 +23,24 @@ const reminderEnabledByTime = ref<Record<string, boolean>>({
 
 const toast = useToast()
 
-/* Load The Locally Stored Reminder Switches After Mount. */
-onMounted(() => {
-  const storedReminders = window.localStorage.getItem(storageKeyReminders)
-  if (storedReminders !== null) {
-    const parsedReminders = JSON.parse(storedReminders) as Record<string, boolean>
-    reminderOptions.forEach((reminderOption) => {
-      reminderEnabledByTime.value[reminderOption.time] = parsedReminders[reminderOption.time] ?? false
-    })
-  }
-})
+/* Shared Player State, Reminder Choices Are Saved On The Server For This Device. */
+const { player, applyPlayerSnapshot } = usePlayer()
 
-/* Persist The Reminder Switches Locally. */
-function saveRemindersLocally() {
-  window.localStorage.setItem(storageKeyReminders, JSON.stringify(reminderEnabledByTime.value))
+/* Copy The Saved Reminder Switches Into The Form Once They Arrive. */
+watch(player, (loadedPlayer) => {
+  if (loadedPlayer) {
+    reminderEnabledByTime.value = { ...loadedPlayer.reminders }
+  }
+}, { immediate: true })
+
+/* Persist The Reminder Switches To The Server. */
+async function saveReminders() {
+  applyPlayerSnapshot(await $fetch<PlayerSnapshot>('/api/player', { method: 'PATCH', body: { reminders: reminderEnabledByTime.value } }))
 }
 
-/* Save Automatically Whenever A Reminder Switch Changes. */
-watch(reminderEnabledByTime, saveRemindersLocally, { deep: true })
-
 /* Confirm That The Reminders Are Saved Locally, Without Claiming Notifications Work. */
-function confirmRemindersSaved() {
-  saveRemindersLocally()
+async function confirmRemindersSaved() {
+  await saveReminders()
   toast.add({
     title: 'Pengingat tersimpan',
     description: 'Pilihan waktu tersimpan di perangkat ini. Notifikasi sungguhan belum dibuat, jadi pengingat belum akan berbunyi.',

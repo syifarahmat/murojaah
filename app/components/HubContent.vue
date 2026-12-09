@@ -3,17 +3,6 @@ import { DEVELOPMENT_UNLOCK_ALL } from '~/utils/developmentunlock'
 import { JUZ_SUMMARY_LIST } from '~/utils/juzmetadata'
 import { LEVEL_WORD_BY_NUMBER } from '~/utils/level'
 
-/* Surah Metadata Shape Returned By The All Surahs List Endpoint. */
-interface SurahMetadata {
-  number: number
-  nameArabic: string
-  nameLatin: string
-  meaningId: string
-  ayahCount: number
-  revelationPlace: string
-  juz: number
-}
-
 /* Game Mode Values Accepted By The Arena Route Query. */
 type GameMode = 'arrangeayah' | 'arrangemeaning'
 
@@ -74,6 +63,7 @@ const iqroVolumeList: IqroVolume[] = [
 ]
 
 /* Fetch The 114 Surah Metadata Entries From The Server Endpoint. */
+const { player } = usePlayer()
 const { data: surahMetadataList, pending: isSurahListLoading, error: surahListError } = await useFetch<SurahMetadata[]>('/api/quran/surahs')
 
 /* Active Tab Comes From The Tab Query Parameter, Defaulting To Surat. */
@@ -295,7 +285,7 @@ function openUpsellDialog() {
               <UIcon name="i-lucide-lock-open" class="size-3.5 text-emerald-700 dark:text-emerald-400" aria-label="Surah terbuka" />
               <!-- Rating Renders On Client Only To Avoid Hydration Mismatch. -->
               <ClientOnly>
-                <UInputRating :model-value="0" :length="3" readonly color="warning" size="sm" :ui="{ icon: 'fill-amber-500 text-amber-500' }" aria-label="Belum ada bintang" />
+                <UInputRating :model-value="player?.bestStarsBySurah[surahMetadata.number] ?? 0" :length="3" readonly color="warning" size="sm" :ui="{ icon: 'fill-amber-500 text-amber-500' }" :aria-label="`Bintang surah ${player?.bestStarsBySurah[surahMetadata.number] ?? 0} dari 3`" />
                 <template #fallback>
                   <span class="inline-flex items-center gap-0.5" aria-label="Belum ada bintang"><UIcon v-for="starIndex in 3" :key="starIndex" name="i-lucide-star" class="size-4 text-muted" /></span>
                 </template>

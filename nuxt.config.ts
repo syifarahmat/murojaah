@@ -1,4 +1,7 @@
+/* Single Page App Because Every Page Except Login Needs A Logged In Player And Nothing Needs Search Indexing. */
 export default defineNuxtConfig({
+  ssr: false,
+
   modules: [
     '@nuxt/ui'
   ],
@@ -17,10 +20,6 @@ export default defineNuxtConfig({
     public: {
       siteUrl: 'http://localhost:3000'
     }
-  },
-
-  routeRules: {
-    '/': { prerender: true }
   },
 
   compatibilityDate: '2026-06-30'
