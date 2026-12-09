@@ -73,11 +73,10 @@ export function advanceStreak(player: PlayerRow, today: string): { streakCount: 
   return { streakCount: 1, streakFreezeCount: player.streakFreezeCount, lastPlayedDate: today }
 }
 
-/* Best Stars Per Surah From Saved Sessions, The Ceiling For Star Rewards Of That Surah. */
-export function getBestStarsBySurah(playerId: string): Record<number, number> {
-  const rows = database.select({ surahNumber: gameSessions.surahNumber, bestStars: sql<number>`max(${gameSessions.starsEarned})` })
-    .from(gameSessions).where(eq(gameSessions.playerId, playerId)).groupBy(gameSessions.surahNumber).all()
-  return Object.fromEntries(rows.map((row) => [row.surahNumber, row.bestStars]))
+/* Best Stars Per Surah, Mode, And Level From Saved Sessions, The Ceiling For Star Rewards Of That Combination. */
+export function getBestStarRecords(playerId: string): StarRecord[] {
+  return database.select({ surah: gameSessions.surahNumber, mode: gameSessions.mode, level: gameSessions.level, stars: sql<number>`max(${gameSessions.starsEarned})` })
+    .from(gameSessions).where(eq(gameSessions.playerId, playerId)).groupBy(gameSessions.surahNumber, gameSessions.mode, gameSessions.level).all()
 }
 
 /* Facts Used To Evaluate Reward Cards, Taken From Completed Sessions Only. */
@@ -118,7 +117,7 @@ export function buildPlayerSnapshot(player: PlayerRow): PlayerSnapshot {
     reminders: JSON.parse(player.reminders) as Record<string, boolean>,
     ownedItems: JSON.parse(player.ownedItems) as string[],
     collectedCardKeys: database.select({ cardKey: playerCards.cardKey }).from(playerCards).where(eq(playerCards.playerId, player.id)).orderBy(desc(playerCards.id)).all().map((card) => card.cardKey),
-    bestStarsBySurah: getBestStarsBySurah(player.id)
+    starRecords: getBestStarRecords(player.id)
   }
 }
 

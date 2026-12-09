@@ -118,12 +118,7 @@ async function syncNow() {
   toast.add({ title: 'Progres sudah terbaru', description: 'Semua data tersimpan di akun kamu.', color: 'success', icon: 'i-lucide-cloud-check' })
 }
 
-/* Log Out, Clear The Shared Player State, And Go Back To The Login Page Without Reloading. */
-async function logOut() {
-  await $fetch('/api/auth/logout', { method: 'POST' })
-  clearNuxtData('player')
-  await navigateTo('/login')
-}
+const logOut = useLogOut()
 
 /* Explain Honestly That Offline Download Management Needs An Account Too. */
 function explainOfflineDownloadsUnavailable() {

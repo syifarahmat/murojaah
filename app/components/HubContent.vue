@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { DEVELOPMENT_UNLOCK_ALL } from '~/utils/developmentunlock'
-import { JUZ_SUMMARY_LIST } from '~/utils/juzmetadata'
+import { FREE_JUZ_NUMBER, JUZ_SUMMARY_LIST } from '~/utils/juzmetadata'
 import { LEVEL_WORD_BY_NUMBER } from '~/utils/level'
 
 /* Game Mode Values Accepted By The Arena Route Query. */
@@ -136,15 +136,46 @@ function openGameSetup(surahMetadata: SurahMetadata) {
   isGameSetupOpen.value = true
 }
 
-/* Play Link Follows The Arena Route Contract For Each Mode. */
-const playLink = computed(() => {
-  const surahNumber = selectedSurah.value?.number ?? TOTAL_SURAH_COUNT
-  const levelWord = LEVEL_WORD_BY_NUMBER[selectedLevel.value] ?? 'beginner'
-  if (selectedGameMode.value === 'arrangemeaning') {
-    return `/play/arrangemeaning/?surah=${surahNumber}&level=${levelWord}`
+/* Arena Route For One Surah, Mode, And Level, Each Mode Has Its Own Path. */
+function buildPlayLink(surahNumber: number, mode: string, level: number): string {
+  return `/play/${mode}/?surah=${surahNumber}&level=${LEVEL_WORD_BY_NUMBER[level] ?? 'beginner'}`
+}
+
+/* Play Link Follows The Arena Route Contract For The Chosen Mode And Level. */
+const playLink = computed(() => buildPlayLink(selectedSurah.value?.number ?? TOTAL_SURAH_COUNT, selectedGameMode.value, selectedLevel.value))
+
+/* Dashboard Figures Load From The Server Every Time The Marka Tab Opens. */
+const { data: dashboard, refresh: refreshDashboard } = useFetch<PlayerDashboard>('/api/player/dashboard', { key: 'playerDashboard', immediate: false })
+watch(activeHubTab, (openedTab) => {
+  if (openedTab === 'marka') {
+    refreshDashboard()
   }
-  return `/play/?surah=${surahNumber}&sub_session=1&mode=arrangeayah&level=${levelWord}`
-})
+}, { immediate: true })
+
+/* Headline Figures Of The Dashboard, Stars And Streak Come From The Player Snapshot And The Rest From The Dashboard Endpoint. */
+const dashboardStatCards = computed(() => [
+  { label: 'Bintang', icon: 'i-lucide-star', value: player.value?.stars ?? 0 },
+  { label: 'Surat Tuntas', icon: 'i-lucide-circle-check', value: dashboard.value?.completedSurahCount ?? 0 },
+  { label: 'Akurasi', icon: 'i-lucide-target', value: `${dashboard.value?.accuracyPercent ?? 0} persen` },
+  { label: 'Hari Istiqomah', icon: 'i-lucide-flame', value: player.value?.streakCount ?? 0 }
+])
+
+/* Display Labels For Modes, Levels, Surahs, And Dates In The Dashboard. */
+const MODE_LABEL: Record<string, string> = { arrangeayah: 'Susun Ayat', arrangemeaning: 'Susun Arti' }
+function getLevelName(level: number): string {
+  return levelChoiceList.find((levelChoice) => levelChoice.level === level)?.name ?? ''
+}
+function getSurahName(surahNumber: number): string {
+  return surahMetadataList.value?.find((surahMetadata) => surahMetadata.number === surahNumber)?.nameLatin ?? `Surat ${surahNumber}`
+}
+function formatSessionDate(isoDate: string): string {
+  return new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(isoDate))
+}
+
+/* Juz Progress Rows, Juz 30 Always Shown And Other Juz Only After Their First Star. */
+const juzProgressRows = computed(() => JUZ_SUMMARY_LIST
+  .map((juzSummary) => ({ juzSummary, averageStars: getAverageStarsOfJuz(player.value?.starRecords, juzSummary.surahStart, juzSummary.surahEnd) }))
+  .filter((row) => row.averageStars > 0 || row.juzSummary.juz === FREE_JUZ_NUMBER))
 
 /* Unlock Upsell Dialog State For Locked Surahs And Locked Juz. */
 const isUpsellOpen = ref(false)
@@ -193,12 +224,12 @@ function openUpsellDialog() {
         :key="hubTab.value"
         :color="activeHubTab === hubTab.value ? 'primary' : 'neutral'"
         :variant="activeHubTab === hubTab.value ? 'solid' : 'ghost'"
-        class="arena-tactile-tab flex-1 font-display"
+        class="arena-tactile-tab min-w-0 flex-1 font-display"
         role="tab"
         :aria-selected="activeHubTab === hubTab.value"
         @click="switchHubTab(hubTab.value)"
       >
-        {{ hubTab.label }}
+        <span class="truncate">{{ hubTab.label }}</span>
       </UButton>
     </div>
 
@@ -214,7 +245,7 @@ function openUpsellDialog() {
             Surat 114 · An-Nas
           </p>
         </div>
-        <UButton to="/play/?surah=114&sub_session=1&mode=arrangeayah&level=beginner" class="arena-tactile-button arena-tactile-button-emerald" trailing-icon="i-lucide-chevron-right">
+        <UButton to="/play/arrangeayah/?surah=114&level=beginner" class="arena-tactile-button arena-tactile-button-emerald" trailing-icon="i-lucide-chevron-right">
           Mulai
         </UButton>
       </div>
@@ -283,13 +314,7 @@ function openUpsellDialog() {
             <span>Juz {{ surahMetadata.juz }} · {{ surahMetadata.ayahCount }} ayat</span>
             <span class="flex flex-col items-end gap-1">
               <UIcon name="i-lucide-lock-open" class="size-3.5 text-emerald-700 dark:text-emerald-400" aria-label="Surah terbuka" />
-              <!-- Rating Renders On Client Only To Avoid Hydration Mismatch. -->
-              <ClientOnly>
-                <UInputRating :model-value="player?.bestStarsBySurah[surahMetadata.number] ?? 0" :length="3" readonly color="warning" size="sm" :ui="{ icon: 'fill-amber-500 text-amber-500' }" :aria-label="`Bintang surah ${player?.bestStarsBySurah[surahMetadata.number] ?? 0} dari 3`" />
-                <template #fallback>
-                  <span class="inline-flex items-center gap-0.5" aria-label="Belum ada bintang"><UIcon v-for="starIndex in 3" :key="starIndex" name="i-lucide-star" class="size-4 text-muted" /></span>
-                </template>
-              </ClientOnly>
+              <StarRatingDisplay :stars="Math.round(getAverageStarsOfSurah(player?.starRecords, surahMetadata.number))" :label="`Rata rata bintang surat ${getAverageStarsOfSurah(player?.starRecords, surahMetadata.number).toFixed(1)} dari 3`" />
             </span>
           </span>
           <span v-else class="flex items-center justify-between gap-2 text-xs font-bold text-muted">
@@ -335,45 +360,79 @@ function openUpsellDialog() {
       </div>
     </div>
 
-    <!-- Marka And Progress Tab, Honest Empty State, No Invented Progress. -->
-    <div v-else-if="activeHubTab === 'marka'">
-      <div class="arena-tactile-card p-6 text-center">
-        <UIcon name="i-lucide-bookmark" class="mx-auto size-10 text-muted" />
-        <p class="font-display mt-3 text-xl font-bold">
-          Belum ada progres
-        </p>
-        <p class="mx-auto mt-1 max-w-md text-sm font-semibold text-muted">
-          Mainkan surah pertama untuk melihat bintang, marka, dan progres di sini.
-        </p>
-        <div class="mx-auto mt-5 grid max-w-md grid-cols-3 gap-3">
-          <div class="rounded-2xl bg-elevated p-3 ring-1 ring-inset ring-accented">
-            <p class="font-display text-2xl font-bold tabular-nums">
-              0
-            </p>
-            <p class="mt-0.5 text-xs font-bold text-muted">
-              Bintang
-            </p>
-          </div>
-          <div class="rounded-2xl bg-elevated p-3 ring-1 ring-inset ring-accented">
-            <p class="font-display text-2xl font-bold tabular-nums">
-              0
-            </p>
-            <p class="mt-0.5 text-xs font-bold text-muted">
-              Surah Tuntas
-            </p>
-          </div>
-          <div class="rounded-2xl bg-elevated p-3 ring-1 ring-inset ring-accented">
-            <p class="font-display text-2xl font-bold tabular-nums">
-              0
-            </p>
-            <p class="mt-0.5 text-xs font-bold text-muted">
-              Hari Istiqomah
-            </p>
-          </div>
+    <!-- Marka And Progress Tab, Real Dashboard Figures Computed By The Server. -->
+    <div v-else-if="activeHubTab === 'marka'" class="space-y-4">
+      <div class="grid grid-cols-2 gap-3 min-[600px]:grid-cols-4">
+        <div v-for="statCard in dashboardStatCards" :key="statCard.label" class="arena-tactile-card p-4 text-center">
+          <UIcon :name="statCard.icon" class="mx-auto size-5 text-muted" />
+          <p class="font-display mt-1 text-2xl font-bold tabular-nums">
+            {{ statCard.value }}
+          </p>
+          <p class="mt-0.5 text-xs font-bold text-muted">
+            {{ statCard.label }}
+          </p>
         </div>
-        <UButton class="arena-tactile-button arena-tactile-button-emerald mt-5" @click="switchHubTab('surat')">
-          Mulai Murojaah
-        </UButton>
+      </div>
+
+      <!-- Unfinished Sessions, Resume Where The Player Stopped. -->
+      <div v-if="dashboard?.unfinishedSessions.length" class="arena-tactile-card arena-tactile-card-emerald p-4">
+        <p class="font-display text-lg font-bold">
+          Lanjutkan Hafalan
+        </p>
+        <ul class="mt-2 space-y-2">
+          <li v-for="unfinishedSession in dashboard.unfinishedSessions" :key="`${unfinishedSession.surah}-${unfinishedSession.mode}-${unfinishedSession.level}`" class="flex items-center justify-between gap-2">
+            <span class="min-w-0 truncate text-sm font-bold">
+              {{ getSurahName(unfinishedSession.surah) }} ~ {{ MODE_LABEL[unfinishedSession.mode] ?? unfinishedSession.mode }} Level {{ unfinishedSession.level }}
+            </span>
+            <UButton :to="buildPlayLink(unfinishedSession.surah, unfinishedSession.mode, unfinishedSession.level)" size="md" class="arena-tactile-button arena-tactile-button-emerald shrink-0" trailing-icon="i-lucide-chevron-right">
+              Lanjutkan
+            </UButton>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Juz Progress, Average Stars Per Juz. -->
+      <div class="arena-tactile-card p-4">
+        <p class="font-display text-lg font-bold">
+          Progres per Juz
+        </p>
+        <ul class="mt-3 space-y-3">
+          <li v-for="progressRow in juzProgressRows" :key="progressRow.juzSummary.juz">
+            <div class="flex items-center justify-between gap-2 text-sm font-bold">
+              <span>Juz {{ progressRow.juzSummary.juz }} ~ {{ progressRow.juzSummary.name }}</span>
+              <span class="tabular-nums text-muted">{{ progressRow.averageStars.toLocaleString('id-ID', { maximumFractionDigits: 1 }) }} dari 3 bintang</span>
+            </div>
+            <UProgress :model-value="Math.round((progressRow.averageStars / 3) * 100)" :max="100" color="success" size="md" class="mt-1" :aria-label="`Progres juz ${progressRow.juzSummary.juz}`" />
+          </li>
+        </ul>
+      </div>
+
+      <!-- Recent Sessions, Newest First. -->
+      <div class="arena-tactile-card p-4">
+        <p class="font-display text-lg font-bold">
+          Riwayat Sesi Terakhir
+        </p>
+        <ul v-if="dashboard?.recentSessions.length" class="mt-2 divide-y divide-default">
+          <li v-for="recentSession in dashboard.recentSessions" :key="recentSession.id" class="flex items-center justify-between gap-2 py-2">
+            <span class="min-w-0">
+              <span class="block truncate text-sm font-bold">{{ recentSession.surahNameLatin }} ~ {{ MODE_LABEL[recentSession.mode] ?? recentSession.mode }} Level {{ recentSession.level }}</span>
+              <span class="block text-xs font-semibold text-muted">{{ formatSessionDate(recentSession.createdAt) }} ~ {{ recentSession.isCompleted ? 'Selesai' : 'Belum selesai' }}</span>
+            </span>
+            <span class="flex shrink-0 flex-col items-end gap-0.5">
+              <StarRatingDisplay :stars="recentSession.starsEarned" :label="`Bintang sesi ${recentSession.starsEarned} dari 3`" />
+              <span class="text-xs font-bold tabular-nums text-muted">Skor {{ recentSession.score }}</span>
+            </span>
+          </li>
+        </ul>
+        <div v-else class="py-4 text-center">
+          <UIcon name="i-lucide-bookmark" class="mx-auto size-8 text-muted" />
+          <p class="mt-2 text-sm font-semibold text-muted">
+            Belum ada sesi tersimpan. Mainkan surat pertama untuk melihat progres di sini.
+          </p>
+          <UButton class="arena-tactile-button arena-tactile-button-emerald mt-3" @click="switchHubTab('surat')">
+            Mulai Murojaah
+          </UButton>
+        </div>
       </div>
     </div>
 
@@ -432,6 +491,7 @@ function openUpsellDialog() {
                 <span class="flex flex-col items-center leading-tight">
                   <span class="font-display font-bold">Level {{ levelChoice.level }}</span>
                   <span class="text-xs font-semibold">{{ levelChoice.name }}</span>
+                  <StarRatingDisplay class="mt-1" :stars="getBestStars(player?.starRecords, selectedSurah?.number ?? 0, selectedGameMode, levelChoice.level)" size-class="size-3.5" :label="`Bintang level ${levelChoice.level} ${getBestStars(player?.starRecords, selectedSurah?.number ?? 0, selectedGameMode, levelChoice.level)} dari 3`" />
                 </span>
               </UButton>
             </div>

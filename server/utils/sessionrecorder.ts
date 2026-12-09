@@ -1,8 +1,9 @@
 import { and, eq } from 'drizzle-orm'
-import { MAXIMUM_HINTS_PER_SESSION, MAXIMUM_STARS_PER_SURAH } from '../../shared/utils/gameconstants'
+import { MAXIMUM_HINTS_PER_SESSION, MAXIMUM_STARS_PER_LEVEL } from '../../shared/utils/gameconstants'
+import { getBestStars } from '../../shared/utils/starstats'
 import { gameSessions, players, sessionProgress } from '../database/schema'
 import { database } from './database'
-import { advanceStreak, formatPlayerDate, getBestStarsBySurah, unlockEarnedCards, type PlayerRow } from './playerstate'
+import { advanceStreak, formatPlayerDate, getBestStarRecords, unlockEarnedCards, type PlayerRow } from './playerstate'
 import { loadSurahDetail } from './qurandata'
 import { replaySession } from './gamescoring'
 
@@ -119,9 +120,9 @@ export async function saveArenaSession(player: PlayerRow, request: SaveSessionRe
   })
   return database.transaction((transaction) => {
     transaction.delete(sessionProgress).where(progressMatches(player.id, request)).run()
-    /* Stars Reward Only The Improvement Over The Best Earlier Result Of This Surah, So Replays Cannot Farm Stars. */
-    const bestEarlierStars = getBestStarsBySurah(player.id)[request.surah] ?? 0
-    const starsAwarded = Math.max(0, Math.min(MAXIMUM_STARS_PER_SURAH, replay.starsEarned) - bestEarlierStars)
+    /* Stars Reward Only The Improvement Over The Best Earlier Result Of This Surah, Mode, And Level, So Replays Cannot Farm Stars. */
+    const bestEarlierStars = getBestStars(getBestStarRecords(player.id), request.surah, request.mode, request.level)
+    const starsAwarded = Math.max(0, Math.min(MAXIMUM_STARS_PER_LEVEL, replay.starsEarned) - bestEarlierStars)
     const inserted = transaction.insert(gameSessions).values({
       playerId: player.id,
       surahNumber: request.surah,

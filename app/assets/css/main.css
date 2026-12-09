@@ -685,15 +685,9 @@ body {
   justify-content: space-between;
   gap: 12px;
   padding: 5px 4px;
-  border-bottom: 2px solid var(--reference-border-subtle);
   max-height: 80px;
   overflow: hidden;
-  transition: max-height 0.25s ease, opacity 0.25s ease, padding-top 0.25s ease, padding-bottom 0.25s ease, border-width 0.25s ease;
-}
-
-/* Arena Header Bar, Dark Navy Surface With Bottom Border. */
-.dark .arena-header-bar {
-  border-bottom-color: #334155;
+  transition: max-height 0.25s ease, opacity 0.25s ease, padding-top 0.25s ease, padding-bottom 0.25s ease;
 }
 
 /* Arena Header Bar Hidden, Collapses Away While The Board Scrolls Up. */
@@ -701,7 +695,6 @@ body {
   max-height: 0;
   padding-top: 0;
   padding-bottom: 0;
-  border-bottom-width: 0;
   opacity: 0;
 }
 
@@ -712,7 +705,6 @@ body {
     max-height: 80px;
     padding-top: 5px;
     padding-bottom: 5px;
-    border-bottom-width: 2px;
     opacity: 1;
   }
 }
@@ -724,6 +716,9 @@ body {
   font-weight: 700;
   color: var(--reference-ink);
   line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Arena Header Subtitle, Mode And Level In Muted Ink. */
@@ -731,6 +726,9 @@ body {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--reference-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Arena Header Button, Light Secondary Tactile Button. */
@@ -754,6 +752,26 @@ body {
 
 /* Arena Header Button, Dark Secondary Tactile Button. */
 .dark .arena-header-button {
+  border-color: #334155;
+  background: #1f2937;
+  color: #f8fafc;
+}
+
+/* Header Stats Box, One Static Bordered Box Holding Streak, Stars, And Lives, Same Surface As The Header Buttons. */
+.arena-header-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 5px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--reference-border-subtle);
+  background: var(--reference-surface);
+  color: var(--reference-ink);
+}
+
+/* Header Stats Box, Dark Surface. */
+.dark .arena-header-stats {
   border-color: #334155;
   background: #1f2937;
   color: #f8fafc;
@@ -850,36 +868,37 @@ body {
   vertical-align: middle;
 }
 
-/* Ayah Number Circle, Green Ring With Arabic Indic Numeral. */
+/* Ayah Number Marker, Eight Pointed Star Rosette With An Inner Ring Around The Arabic Indic Numeral. */
 .arena-ayah-number-circle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 38px;
-  height: 38px;
-  padding: 0 6px;
-  margin-inline: 4px;
-  border-radius: 50%;
-  background: #d1fae5;
-  border: 2.5px solid #10b981;
+  width: 44px;
+  height: 44px;
+  margin: -3px 4px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpolygon points='22.00,1.50 28.00,7.50 36.50,7.50 36.50,16.00 42.50,22.00 36.50,28.00 36.50,36.50 28.00,36.50 22.00,42.50 16.00,36.50 7.50,36.50 7.50,28.00 1.50,22.00 7.50,16.00 7.50,7.50 16.00,7.50' fill='%23d1fae5' stroke='%2310b981' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='22' cy='22' r='14' fill='none' stroke='%2310b981' stroke-width='1.2'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   color: var(--reference-ink);
-  font-size: 1.12rem;
-  font-weight: 700;
+  font-family: var(--font-sans), 'Segoe UI', Tahoma, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
   vertical-align: middle;
 }
 
 /* Ayah Number Circle, Dark Surface With White Numeral. */
 .dark .arena-ayah-number-circle {
-  background: #283548;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpolygon points='22.00,1.50 28.00,7.50 36.50,7.50 36.50,16.00 42.50,22.00 36.50,28.00 36.50,36.50 28.00,36.50 22.00,42.50 16.00,36.50 7.50,36.50 7.50,28.00 1.50,22.00 7.50,16.00 7.50,7.50 16.00,7.50' fill='%23283548' stroke='%2310b981' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='22' cy='22' r='14' fill='none' stroke='%2310b981' stroke-width='1.2'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   color: #f8fafc;
 }
 
 /* Translation Bar Below The Mushaf Board, Badge And Ayah Meaning. */
 .arena-translation-bar {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
-  padding: 3px 4px;
+  padding: 6px 8px;
   background: var(--reference-mushaf);
   border: 2px solid var(--reference-border-subtle);
   border-radius: 14px;
@@ -1323,6 +1342,13 @@ html.dark *::-webkit-scrollbar-thumb:hover {
   overflow: hidden;
 }
 
+/* Site Header Panel Stays Pinned To The Top While The Page Scrolls, Above All Page Content. */
+.site-header-panel {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
 /* Arena Panel And Site Header Content Stays Above The Floating Decor Shapes. */
 .arena-top > *:not(.arena-panel-decor),
 .arena-bottom > *:not(.arena-panel-decor),
@@ -1453,6 +1479,51 @@ html.dark *::-webkit-scrollbar-thumb:hover {
   .arena-stats-row {
     gap: 6px;
     flex-wrap: nowrap;
+  }
+  /* Phone Sizing, Slightly Smaller Arabic In The Mushaf Board And The Answer Chips. */
+  .arena-board-word.font-quran,
+  .arena-mushaf-board .font-quran.text-3xl {
+    font-size: 1.5rem;
+  }
+  .arena-basmalah {
+    font-size: 1.6rem;
+  }
+  .arena-ayah-number-circle {
+    width: 38px;
+    height: 38px;
+    font-size: 0.95rem;
+  }
+  .arena-word-chip .arena-word-chip-text {
+    font-size: 1.5rem;
+  }
+  /* Translation Bar Badge, Number Only Circle Pinned On The Top Edge Like The Hint Count Badge. */
+  .arena-translation-bar {
+    position: relative;
+  }
+  .arena-translation-badge {
+    position: absolute;
+    top: -9px;
+    right: 8px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    background: #ffffff;
+    border: 2px solid #111827;
+    color: #111827;
+    font-size: 0.7rem;
+    line-height: 1;
+  }
+  .dark .arena-translation-badge {
+    background: #ffffff;
+    border-color: #111827;
+    color: #111827;
+  }
+  .arena-translation-badge-label {
+    display: none;
   }
   /* Arena Translation And Instruction, Shrinkable Text Next To Fixed Controls. */
   .arena-translation-text {

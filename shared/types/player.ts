@@ -1,3 +1,11 @@
+/* Best Stars Of One Surah, Mode, And Level Combination. */
+export interface StarRecord {
+  surah: number
+  mode: string
+  level: number
+  stars: number
+}
+
 /* Player Shape Returned To The Client, One Source For Header, Shop, Arena, And Profile. */
 export interface PlayerSnapshot {
   email: string
@@ -14,7 +22,7 @@ export interface PlayerSnapshot {
   reminders: Record<string, boolean>
   ownedItems: string[]
   collectedCardKeys: string[]
-  bestStarsBySurah: Record<number, number>
+  starRecords: StarRecord[]
 }
 
 /* Result Returned To The Arena After A Session Is Saved. */
@@ -45,4 +53,36 @@ export interface ArenaProgress {
   correctCount: number
   wrongCount: number
   perfectAyahCount: number
+}
+
+/* One Saved Session Line In The Dashboard History. */
+export interface DashboardSessionSummary {
+  id: string
+  surah: number
+  surahNameLatin: string
+  mode: string
+  level: number
+  score: number
+  starsEarned: number
+  isCompleted: boolean
+  createdAt: string
+}
+
+/* One Unfinished Arena Session The Player Can Resume. */
+export interface DashboardUnfinishedSession {
+  surah: number
+  mode: string
+  level: number
+}
+
+/* Player Dashboard Figures, Every Number Is Computed By The Server From Saved Sessions. */
+export interface PlayerDashboard {
+  totalSessionCount: number
+  completedSessionCount: number
+  completedSurahCount: number
+  accuracyPercent: number
+  highestScore: number
+  perfectAyahTotal: number
+  recentSessions: DashboardSessionSummary[]
+  unfinishedSessions: DashboardUnfinishedSession[]
 }

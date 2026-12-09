@@ -1,6 +1,13 @@
 <script setup lang="ts">
-import { JUZ_SUMMARY_LIST, FREE_JUZ_NUMBER } from '~/utils/juzmetadata'
+import { JUZ_SUMMARY_LIST, FREE_JUZ_NUMBER, type JuzSummary } from '~/utils/juzmetadata'
 import { DEVELOPMENT_UNLOCK_ALL } from '~/utils/developmentunlock'
+
+const { player } = usePlayer()
+
+/* Average Stars Of One Juz Card From The Shared Star Statistics. */
+function getAverageStarsOfCard(juzSummary: JuzSummary): number {
+  return getAverageStarsOfJuz(player.value?.starRecords, juzSummary.surahStart, juzSummary.surahEnd)
+}
 
 /* Unlock Upsell Dialog State For Locked Juz Cards. */
 const isUpsellOpen = ref(false)
@@ -32,16 +39,13 @@ function openUpsellDialog() {
             <span class="block text-xs font-semibold text-muted">Surat {{ juzSummary.surahStart }} sampai {{ juzSummary.surahEnd }}</span>
           </span>
           <span class="flex items-center justify-between gap-2 text-xs font-bold text-muted">
-            <span>{{ juzSummary.ayahCount }} ayat</span>
+            <span class="flex flex-col gap-0.5">
+              <span>{{ juzSummary.ayahCount }} ayat</span>
+              <span class="tabular-nums">Rata rata {{ getAverageStarsOfCard(juzSummary).toLocaleString('id-ID', { maximumFractionDigits: 1 }) }} bintang</span>
+            </span>
             <span class="flex flex-col items-end gap-1">
               <UIcon name="i-lucide-lock-open" class="size-3.5 text-emerald-700 dark:text-emerald-400" />
-              <!-- Rating Renders On Client Only To Avoid Hydration Mismatch. -->
-              <ClientOnly>
-                <UInputRating :model-value="0" :length="3" readonly color="warning" size="sm" :ui="{ icon: 'fill-amber-500 text-amber-500' }" aria-label="Belum ada bintang" />
-                <template #fallback>
-                  <span class="inline-flex items-center gap-0.5" aria-label="Belum ada bintang"><UIcon v-for="starIndex in 3" :key="starIndex" name="i-lucide-star" class="size-4 text-muted" /></span>
-                </template>
-              </ClientOnly>
+              <StarRatingDisplay :stars="Math.round(getAverageStarsOfCard(juzSummary))" :label="`Rata rata bintang juz ${getAverageStarsOfCard(juzSummary).toFixed(1)} dari 3`" />
             </span>
           </span>
         </NuxtLink>

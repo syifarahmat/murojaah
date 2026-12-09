@@ -20,6 +20,7 @@ interface ArenaGuideStep {
 type ArenaGamePhase = 'playing' | 'ayahCompleted' | 'failed' | 'finished'
 
 const AYAH_TRANSITION_DELAY_MILLISECONDS = 1400
+const AUDIO_END_PAUSE_MILLISECONDS = 500
 const WRONG_CHIP_SHAKE_DURATION_MILLISECONDS = 600
 const FLYING_REWARD_ANIMATION_DURATION_MILLISECONDS = 500
 const FLYING_REWARD_TARGET_SCALE = 0.9
@@ -95,7 +96,7 @@ const wrongChunkTimer = ref<ReturnType<typeof setTimeout> | null>(null)
 const audioElement = ref<HTMLAudioElement | null>(null)
 const isGuideVisible = ref(true)
 const guideStepIndex = ref(0)
-const isSoundEnabled = ref(true)
+const isSoundEnabled = ref(false)
 const isTajweedEnabled = ref(true)
 
 /* Theme Switch, Shared Colour Mode Preference With The Painted Transition. */
@@ -306,15 +307,37 @@ function completeCurrentAyah() {
     nextTick(() => scrollBoardToCurrentAyah())
   }
   completedChunkCount.value += targetAyah.artiChunks.length
-  playFullAyahAudio()
+  const isAudioPlaying = playFullAyahAudio()
   if (currentAyahIndex.value >= targetSurah.ayahs.length - 1) {
     gamePhase.value = 'finished'
     return
   }
   gamePhase.value = 'ayahCompleted'
+  /* Wait For The Full Ayah Audio To End, Or Use The Short Delay When No Audio Plays. */
+  isAudioPlaying.then((hasStarted) => {
+    if (!hasStarted) {
+      scheduleNextAyah(AYAH_TRANSITION_DELAY_MILLISECONDS)
+    }
+  })
+}
+
+/* Move To The Next Ayah After The Given Delay, Replacing Any Pending Transition. */
+function scheduleNextAyah(delayMilliseconds: number) {
+  if (ayahTransitionTimer.value) {
+    clearTimeout(ayahTransitionTimer.value)
+  }
   ayahTransitionTimer.value = setTimeout(() => {
-    setupCurrentAyah(currentAyahIndex.value + 1)
-  }, AYAH_TRANSITION_DELAY_MILLISECONDS)
+    if (gamePhase.value === 'ayahCompleted') {
+      setupCurrentAyah(currentAyahIndex.value + 1)
+    }
+  }, delayMilliseconds)
+}
+
+/* Advance To The Next Ayah Once The Full Ayah Audio Has Finished Playing. */
+function handleAudioEnded() {
+  if (gamePhase.value === 'ayahCompleted') {
+    scheduleNextAyah(AUDIO_END_PAUSE_MILLISECONDS)
+  }
 }
 
 /* Wait Until Audio Metadata Is Ready Before Seeking To A Start Position. */
@@ -330,21 +353,22 @@ function waitForAudioMetadata() {
   })
 }
 
-/* Play Audio From One Second Offset, Falling Back To The Remote Source On Local Failure. */
-async function playAudioFromSeconds(startSeconds: number) {
+/* Play Audio From One Second Offset, Falling Back To The Remote Source On Local Failure, Resolving True When Playback Started. */
+async function playAudioFromSeconds(startSeconds: number, isForced = false): Promise<boolean> {
   const targetAudioElement = audioElement.value
   const targetAyah = currentAyah.value
-  if (!targetAudioElement || !targetAyah || !isSoundEnabled.value) {
-    return
+  if (!targetAudioElement || !targetAyah || !(isSoundEnabled.value || isForced)) {
+    return false
   }
   try {
     await waitForAudioMetadata()
     targetAudioElement.currentTime = startSeconds
     await targetAudioElement.play()
+    return true
   }
   catch (audioPlaybackError) {
     if (audioFallbackToRemoteSourceActive.value) {
-      return
+      return false
     }
     audioFallbackToRemoteSourceActive.value = true
     audioSourceUrl.value = targetAyah.audioUrl
@@ -352,13 +376,13 @@ async function playAudioFromSeconds(startSeconds: number) {
     targetAudioElement.load()
     await waitForAudioMetadata()
     targetAudioElement.currentTime = startSeconds
-    await targetAudioElement.play().catch(() => undefined)
+    return targetAudioElement.play().then(() => true, () => false)
   }
 }
 
 /* Play The Whole Current Ayah Audio From The Beginning. */
-function playFullAyahAudio() {
-  playAudioFromSeconds(0)
+function playFullAyahAudio(isForced = false) {
+  return playAudioFromSeconds(0, isForced)
 }
 
 /* Switch To The Remote Audio Source When The Local File Fails To Load. */
@@ -530,12 +554,15 @@ function handleSoundToggle() {
   isSoundEnabled.value = !isSoundEnabled.value
   if (!isSoundEnabled.value) {
     stopAyahAudio()
+    if (gamePhase.value === 'ayahCompleted') {
+      scheduleNextAyah(AYAH_TRANSITION_DELAY_MILLISECONDS)
+    }
   }
 }
 
 /* Play The Whole Current Ayah Audio From The Qari Header Button. */
 function handleListenRequest() {
-  playFullAyahAudio()
+  playFullAyahAudio(true)
 }
 
 /* Scrollable Mushaf Board Container, The Only Scrolling Region In The Arena. */
@@ -722,6 +749,7 @@ onUnmounted(() => {
       preload="auto"
       class="hidden"
       @error="handleAudioError"
+      @ended="handleAudioEnded"
     />
 
     <!-- Loading State While The Surah Is Fetched. -->
@@ -877,13 +905,7 @@ onUnmounted(() => {
             Masya Allah, Surah Selesai
           </h2>
           <div class="mt-4 flex justify-center gap-1">
-            <!-- Rating Renders On Client Only To Avoid Hydration Mismatch. -->
-            <ClientOnly>
-              <UInputRating :model-value="earnedStars" :length="3" readonly color="warning" class="gap-1" :ui="{ item: 'size-12', icon: 'size-12 fill-amber-500 text-amber-500', emptyIcon: 'text-[#b7d2c6] dark:text-[#475569]' }" aria-label="Bintang yang didapat" />
-              <template #fallback>
-                <span class="inline-flex items-center gap-1" aria-label="Bintang yang didapat"><UIcon v-for="starIndex in 3" :key="starIndex" name="i-lucide-star" :class="starIndex <= earnedStars ? 'size-12 fill-amber-500 text-amber-500' : 'size-12 text-[#b7d2c6] dark:text-[#475569]'" /></span>
-              </template>
-            </ClientOnly>
+            <StarRatingDisplay :stars="earnedStars" size-class="size-12" label="Bintang yang didapat" />
           </div>
           <p class="mt-3 text-muted">
             Kamu mendapat {{ earnedStars }} dari 3 bintang dan hadiah 1 nyawa
@@ -995,7 +1017,7 @@ onUnmounted(() => {
         <!-- Translation Assembly Line For The Ayah Currently Being Played. -->
         <div ref="translationBarElement" class="arena-translation-bar arena-translation-bar-arti">
           <span class="arena-translation-badge">
-            Ayat {{ currentAyah.number }}
+            <span class="arena-translation-badge-label">Ayat&nbsp;</span>{{ currentAyah.number }}
           </span>
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">

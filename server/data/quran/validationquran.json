@@ -11,50 +11,56 @@
     "audio_per_word": "File wbw/ Quran.com Per Kata (audio_url Relatif + audio_url_full CDN, Qari Kata-Per-Kata). Potongan Audio Ayat Alafasy Via Segments (audio_from_ms/audio_to_ms Per Kata, audio_source = audio_url Ayat) Tetap Disimpan Sebagai Fallback Untuk Kata Yang File wbw-Nya 404 (Ditandai wbw_missing: true, Dicek Via HEAD Saat Build)."
   },
   "totals": {
-    "surahs": 77,
-    "ayahs": 5672,
-    "words": 75121,
-    "arti_chunks": 52986,
-    "words_with_wbw_audio": 70685,
-    "words_wbw_missing": 4436,
+    "surahs": 114,
+    "ayahs": 6236,
+    "words": 77429,
+    "words_with_wbw_audio": 72973,
+    "words_wbw_missing": 4456,
     "words_wbw_unchecked": 0,
-    "words_with_audio_timing": 75121,
+    "words_with_audio_timing": 77429,
     "words_timing_missing": 0,
+    "arti_chunks": 52986,
     "words_timing_interpolated": 40,
     "words_timing_repaired": 21,
     "words_segments_merged": 3
   },
+  "builds": [
+    {
+      "first_surah": 1,
+      "last_surah": 77,
+      "generated_at": "2026-12-04T23:23:43.772Z",
+      "totals": {
+        "surahs": 77,
+        "ayahs": 5672,
+        "words": 75121,
+        "arti_chunks": 52986,
+        "words_with_wbw_audio": 70685,
+        "words_wbw_missing": 4436,
+        "words_wbw_unchecked": 0,
+        "words_with_audio_timing": 75121,
+        "words_timing_missing": 0,
+        "words_timing_interpolated": 40,
+        "words_timing_repaired": 21,
+        "words_segments_merged": 3
+      }
+    },
+    {
+      "first_surah": 78,
+      "last_surah": 114,
+      "generated_at": "2026-12-04T23:14:25.292Z",
+      "totals": {
+        "surahs": 37,
+        "ayahs": 564,
+        "words": 2308,
+        "words_with_wbw_audio": 2288,
+        "words_wbw_missing": 20,
+        "words_wbw_unchecked": 0,
+        "words_with_audio_timing": 2308,
+        "words_timing_missing": 0
+      }
+    }
+  ],
   "issues": [
-    {
-      "surah": 2,
-      "ayah": 20,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 6 tanpa segment upstream: timing 6280-6290 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 2,
-      "ayah": 71,
-      "type": "TANZIL_MISMATCH",
-      "detail": "Tanzil (tanpa basmalah) != text_uthmani Quran.com (setelah normalisasi)"
-    },
-    {
-      "surah": 2,
-      "ayah": 164,
-      "type": "SEGMENT_TIMING_REPAIRED",
-      "detail": "kata posisi 22: segment upstream 20770-20760 ms diperbaiki jadi 20760-20770 ms"
-    },
-    {
-      "surah": 2,
-      "ayah": 187,
-      "type": "TANZIL_MISMATCH",
-      "detail": "Tanzil (tanpa basmalah) != text_uthmani Quran.com (setelah normalisasi)"
-    },
-    {
-      "surah": 2,
-      "ayah": 249,
-      "type": "SEGMENT_TIMING_REPAIRED",
-      "detail": "kata posisi 49: segment upstream 45680-45680 ms diperbaiki jadi 45680-45690 ms"
-    },
     {
       "surah": 2,
       "ayah": 2,
@@ -102,6 +108,12 @@
       "ayah": 19,
       "type": "WBW_404",
       "detail": "kata posisi 19 (بِٱلْكَـٰفِرِينَ): wbw/002_019_020.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 2,
+      "ayah": 20,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 6 tanpa segment upstream: timing 6280-6290 ms diinterpolasi dari celah antar segment"
     },
     {
       "surah": 2,
@@ -402,6 +414,12 @@
       "ayah": 69,
       "type": "WBW_404",
       "detail": "kata posisi 18 (ٱلنَّـٰظِرِينَ): wbw/002_069_019.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 2,
+      "ayah": 71,
+      "type": "TANZIL_MISMATCH",
+      "detail": "Tanzil (tanpa basmalah) != text_uthmani Quran.com (setelah normalisasi)"
     },
     {
       "surah": 2,
@@ -1221,6 +1239,12 @@
     },
     {
       "surah": 2,
+      "ayah": 164,
+      "type": "SEGMENT_TIMING_REPAIRED",
+      "detail": "kata posisi 22: segment upstream 20770-20760 ms diperbaiki jadi 20760-20770 ms"
+    },
+    {
+      "surah": 2,
       "ayah": 165,
       "type": "WBW_404",
       "detail": "kata posisi 30 (شَدِيدُ): wbw/002_165_032.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -1404,6 +1428,12 @@
       "ayah": 186,
       "type": "WBW_404",
       "detail": "kata posisi 17 (يَرْشُدُونَ): wbw/002_186_019.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 2,
+      "ayah": 187,
+      "type": "TANZIL_MISMATCH",
+      "detail": "Tanzil (tanpa basmalah) != text_uthmani Quran.com (setelah normalisasi)"
     },
     {
       "surah": 2,
@@ -2248,6 +2278,12 @@
     {
       "surah": 2,
       "ayah": 249,
+      "type": "SEGMENT_TIMING_REPAIRED",
+      "detail": "kata posisi 49: segment upstream 45680-45680 ms diperbaiki jadi 45680-45690 ms"
+    },
+    {
+      "surah": 2,
+      "ayah": 249,
       "type": "WBW_404",
       "detail": "kata posisi 58 (وَٱللَّهُ): wbw/002_249_062.mp3 HTTP 404 — fallback segmen Alafasy"
     },
@@ -2847,18 +2883,6 @@
     },
     {
       "surah": 3,
-      "ayah": 22,
-      "type": "SEGMENT_TIMING_REPAIRED",
-      "detail": "kata posisi 10: segment upstream 10800-10790 ms diperbaiki jadi 10790-10800 ms"
-    },
-    {
-      "surah": 3,
-      "ayah": 153,
-      "type": "SEGMENT_TIMING_REPAIRED",
-      "detail": "kata posisi 20: segment upstream 32550-32530 ms diperbaiki jadi 32530-32550 ms"
-    },
-    {
-      "surah": 3,
       "ayah": 4,
       "type": "WBW_404",
       "detail": "kata posisi 17 (ذُو): wbw/003_004_019.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -3018,6 +3042,12 @@
       "ayah": 20,
       "type": "WBW_404",
       "detail": "kata posisi 26 (بِٱلْعِبَادِ): wbw/003_020_030.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 3,
+      "ayah": 22,
+      "type": "SEGMENT_TIMING_REPAIRED",
+      "detail": "kata posisi 10: segment upstream 10800-10790 ms diperbaiki jadi 10790-10800 ms"
     },
     {
       "surah": 3,
@@ -3742,6 +3772,12 @@
     {
       "surah": 3,
       "ayah": 153,
+      "type": "SEGMENT_TIMING_REPAIRED",
+      "detail": "kata posisi 20: segment upstream 32550-32530 ms diperbaiki jadi 32530-32550 ms"
+    },
+    {
+      "surah": 3,
+      "ayah": 153,
       "type": "WBW_404",
       "detail": "kata posisi 24 (بِمَا): wbw/003_153_026.mp3 HTTP 404 — fallback segmen Alafasy"
     },
@@ -4137,30 +4173,6 @@
     },
     {
       "surah": 4,
-      "ayah": 18,
-      "type": "TANZIL_MISMATCH",
-      "detail": "Tanzil (tanpa basmalah) != text_uthmani Quran.com (setelah normalisasi)"
-    },
-    {
-      "surah": 4,
-      "ayah": 39,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 11 tanpa segment upstream: timing 11110-11120 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 4,
-      "ayah": 78,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 26 tanpa segment upstream: timing 28880-28890 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 4,
-      "ayah": 143,
-      "type": "SEGMENT_TIMING_REPAIRED",
-      "detail": "kata posisi 4: segment upstream 3090-3080 ms diperbaiki jadi 3080-3090 ms"
-    },
-    {
-      "surah": 4,
       "ayah": 1,
       "type": "WBW_404",
       "detail": "kata posisi 27 (عَلَيْكُمْ): wbw/004_001_029.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -4380,6 +4392,12 @@
       "ayah": 17,
       "type": "WBW_404",
       "detail": "kata posisi 20 (حَكِيمًۭا): wbw/004_017_021.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 4,
+      "ayah": 18,
+      "type": "TANZIL_MISMATCH",
+      "detail": "Tanzil (tanpa basmalah) != text_uthmani Quran.com (setelah normalisasi)"
     },
     {
       "surah": 4,
@@ -4618,6 +4636,12 @@
     {
       "surah": 4,
       "ayah": 39,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 11 tanpa segment upstream: timing 11110-11120 ms diinterpolasi dari celah antar segment"
+    },
+    {
+      "surah": 4,
+      "ayah": 39,
       "type": "WBW_404",
       "detail": "kata posisi 15 (عَلِيمًا): wbw/004_039_016.mp3 HTTP 404 — fallback segmen Alafasy"
     },
@@ -4800,6 +4824,12 @@
       "ayah": 77,
       "type": "WBW_404",
       "detail": "kata posisi 48 (فَتِيلًا): wbw/004_077_050.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 4,
+      "ayah": 78,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 26 tanpa segment upstream: timing 28880-28890 ms diinterpolasi dari celah antar segment"
     },
     {
       "surah": 4,
@@ -5422,6 +5452,12 @@
     {
       "surah": 4,
       "ayah": 143,
+      "type": "SEGMENT_TIMING_REPAIRED",
+      "detail": "kata posisi 4: segment upstream 3090-3080 ms diperbaiki jadi 3080-3090 ms"
+    },
+    {
+      "surah": 4,
+      "ayah": 143,
       "type": "WBW_404",
       "detail": "kata posisi 16 (سَبِيلًۭا): wbw/004_143_017.mp3 HTTP 404 — fallback segmen Alafasy"
     },
@@ -5691,24 +5727,6 @@
     },
     {
       "surah": 5,
-      "ayah": 4,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 17 tanpa segment upstream: timing 20300-20310 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 5,
-      "ayah": 4,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 27 tanpa segment upstream: timing 33990-34000 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 5,
-      "ayah": 52,
-      "type": "JOIN_MISMATCH",
-      "detail": "gabungan kata != text_uthmani Quran.com (setelah normalisasi)"
-    },
-    {
-      "surah": 5,
       "ayah": 1,
       "type": "WBW_404",
       "detail": "kata posisi 22 (مَا): wbw/005_001_024.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -5772,6 +5790,18 @@
       "ayah": 3,
       "type": "WBW_404",
       "detail": "kata posisi 61 (رَّحِيمٌۭ): wbw/005_003_066.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 5,
+      "ayah": 4,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 17 tanpa segment upstream: timing 20300-20310 ms diinterpolasi dari celah antar segment"
+    },
+    {
+      "surah": 5,
+      "ayah": 4,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 27 tanpa segment upstream: timing 33990-34000 ms diinterpolasi dari celah antar segment"
     },
     {
       "surah": 5,
@@ -6330,6 +6360,12 @@
       "ayah": 51,
       "type": "WBW_404",
       "detail": "kata posisi 22 (ٱلظَّـٰلِمِينَ): wbw/005_051_026.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 5,
+      "ayah": 52,
+      "type": "JOIN_MISMATCH",
+      "detail": "gabungan kata != text_uthmani Quran.com (setelah normalisasi)"
     },
     {
       "surah": 5,
@@ -6927,30 +6963,6 @@
     },
     {
       "surah": 6,
-      "ayah": 50,
-      "type": "SEGMENT_TIMING_REPAIRED",
-      "detail": "kata posisi 1: segment upstream 200-50 ms diperbaiki jadi 50-200 ms"
-    },
-    {
-      "surah": 6,
-      "ayah": 58,
-      "type": "SEGMENT_TIMING_REPAIRED",
-      "detail": "kata posisi 2: segment upstream 890-890 ms diperbaiki jadi 890-900 ms"
-    },
-    {
-      "surah": 6,
-      "ayah": 90,
-      "type": "SEGMENT_TIMING_REPAIRED",
-      "detail": "kata posisi 8: segment upstream 10890-10880 ms diperbaiki jadi 10880-10890 ms"
-    },
-    {
-      "surah": 6,
-      "ayah": 104,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 3 tanpa segment upstream: timing 3550-3560 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 6,
       "ayah": 1,
       "type": "WBW_404",
       "detail": "kata posisi 14 (يَعْدِلُونَ): wbw/006_001_015.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -7264,6 +7276,12 @@
     {
       "surah": 6,
       "ayah": 50,
+      "type": "SEGMENT_TIMING_REPAIRED",
+      "detail": "kata posisi 1: segment upstream 200-50 ms diperbaiki jadi 50-200 ms"
+    },
+    {
+      "surah": 6,
+      "ayah": 50,
       "type": "WBW_404",
       "detail": "kata posisi 27 (أَفَلَا): wbw/006_050_030.mp3 HTTP 404 — fallback segmen Alafasy"
     },
@@ -7332,6 +7350,12 @@
       "ayah": 57,
       "type": "WBW_404",
       "detail": "kata posisi 22 (ٱلْفَـٰصِلِينَ): wbw/006_057_026.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 6,
+      "ayah": 58,
+      "type": "SEGMENT_TIMING_REPAIRED",
+      "detail": "kata posisi 2: segment upstream 890-890 ms diperbaiki jadi 890-900 ms"
     },
     {
       "surah": 6,
@@ -7594,6 +7618,12 @@
     {
       "surah": 6,
       "ayah": 90,
+      "type": "SEGMENT_TIMING_REPAIRED",
+      "detail": "kata posisi 8: segment upstream 10890-10880 ms diperbaiki jadi 10880-10890 ms"
+    },
+    {
+      "surah": 6,
+      "ayah": 90,
       "type": "WBW_404",
       "detail": "kata posisi 14 (إِلَّا): wbw/006_090_017.mp3 HTTP 404 — fallback segmen Alafasy"
     },
@@ -7776,6 +7806,12 @@
       "ayah": 103,
       "type": "WBW_404",
       "detail": "kata posisi 9 (ٱلْخَبِيرُ): wbw/006_103_010.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 6,
+      "ayah": 104,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 3 tanpa segment upstream: timing 3550-3560 ms diinterpolasi dari celah antar segment"
     },
     {
       "surah": 6,
@@ -8391,36 +8427,6 @@
     },
     {
       "surah": 7,
-      "ayah": 38,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 13 tanpa segment upstream: timing 12360-12370 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 7,
-      "ayah": 40,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 19 tanpa segment upstream: timing 24590-24600 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 7,
-      "ayah": 43,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 8 tanpa segment upstream: timing 6880-6885 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 7,
-      "ayah": 43,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 9 tanpa segment upstream: timing 6885-6890 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 7,
-      "ayah": 161,
-      "type": "TANZIL_MISMATCH",
-      "detail": "Tanzil (tanpa basmalah) != text_uthmani Quran.com (setelah normalisasi)"
-    },
-    {
-      "surah": 7,
       "ayah": 3,
       "type": "WBW_404",
       "detail": "kata posisi 14 (تَذَكَّرُونَ): wbw/007_003_015.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -8602,6 +8608,12 @@
     {
       "surah": 7,
       "ayah": 38,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 13 tanpa segment upstream: timing 12360-12370 ms diinterpolasi dari celah antar segment"
+    },
+    {
+      "surah": 7,
+      "ayah": 38,
       "type": "WBW_404",
       "detail": "kata posisi 38 (وَلَـٰكِن): wbw/007_038_041.mp3 HTTP 404 — fallback segmen Alafasy"
     },
@@ -8620,6 +8632,12 @@
     {
       "surah": 7,
       "ayah": 40,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 19 tanpa segment upstream: timing 24590-24600 ms diinterpolasi dari celah antar segment"
+    },
+    {
+      "surah": 7,
+      "ayah": 40,
       "type": "WBW_404",
       "detail": "kata posisi 23 (ٱلْمُجْرِمِينَ): wbw/007_040_024.mp3 HTTP 404 — fallback segmen Alafasy"
     },
@@ -8634,6 +8652,18 @@
       "ayah": 42,
       "type": "WBW_404",
       "detail": "kata posisi 15 (خَـٰلِدُونَ): wbw/007_042_016.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 7,
+      "ayah": 43,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 8 tanpa segment upstream: timing 6880-6885 ms diinterpolasi dari celah antar segment"
+    },
+    {
+      "surah": 7,
+      "ayah": 43,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 9 tanpa segment upstream: timing 6885-6890 ms diinterpolasi dari celah antar segment"
     },
     {
       "surah": 7,
@@ -9340,6 +9370,12 @@
     {
       "surah": 7,
       "ayah": 161,
+      "type": "TANZIL_MISMATCH",
+      "detail": "Tanzil (tanpa basmalah) != text_uthmani Quran.com (setelah normalisasi)"
+    },
+    {
+      "surah": 7,
+      "ayah": 161,
       "type": "WBW_404",
       "detail": "kata posisi 20 (ٱلْمُحْسِنِينَ): wbw/007_161_021.mp3 HTTP 404 — fallback segmen Alafasy"
     },
@@ -9654,12 +9690,6 @@
       "ayah": 203,
       "type": "WBW_404",
       "detail": "kata posisi 23 (يُؤْمِنُونَ): wbw/007_203_025.mp3 HTTP 404 — fallback segmen Alafasy"
-    },
-    {
-      "surah": 8,
-      "ayah": 66,
-      "type": "TANZIL_MISMATCH",
-      "detail": "Tanzil (tanpa basmalah) != text_uthmani Quran.com (setelah normalisasi)"
     },
     {
       "surah": 8,
@@ -10036,6 +10066,12 @@
     {
       "surah": 8,
       "ayah": 66,
+      "type": "TANZIL_MISMATCH",
+      "detail": "Tanzil (tanpa basmalah) != text_uthmani Quran.com (setelah normalisasi)"
+    },
+    {
+      "surah": 8,
+      "ayah": 66,
       "type": "WBW_404",
       "detail": "kata posisi 24 (وَٱللَّهُ): wbw/008_066_027.mp3 HTTP 404 — fallback segmen Alafasy"
     },
@@ -10128,18 +10164,6 @@
       "ayah": 75,
       "type": "WBW_404",
       "detail": "kata posisi 22 (عَلِيمٌۢ): wbw/008_075_024.mp3 HTTP 404 — fallback segmen Alafasy"
-    },
-    {
-      "surah": 9,
-      "ayah": 60,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 18 tanpa segment upstream: timing 25620-25630 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 9,
-      "ayah": 92,
-      "type": "SEGMENT_TIMING_REPAIRED",
-      "detail": "kata posisi 9: segment upstream 7680-7680 ms diperbaiki jadi 7680-7690 ms"
     },
     {
       "surah": 9,
@@ -10564,6 +10588,12 @@
     {
       "surah": 9,
       "ayah": 60,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 18 tanpa segment upstream: timing 25620-25630 ms diinterpolasi dari celah antar segment"
+    },
+    {
+      "surah": 9,
+      "ayah": 60,
       "type": "WBW_404",
       "detail": "kata posisi 20 (وَٱللَّهُ): wbw/009_060_023.mp3 HTTP 404 — fallback segmen Alafasy"
     },
@@ -10830,6 +10860,12 @@
       "ayah": 91,
       "type": "WBW_404",
       "detail": "kata posisi 26 (رَّحِيمٌۭ): wbw/009_091_028.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 9,
+      "ayah": 92,
+      "type": "SEGMENT_TIMING_REPAIRED",
+      "detail": "kata posisi 9: segment upstream 7680-7680 ms diperbaiki jadi 7680-7690 ms"
     },
     {
       "surah": 9,
@@ -11160,18 +11196,6 @@
       "ayah": 1,
       "type": "SEGMENT_MERGED",
       "detail": "kata posisi 5: 2 segment digabung (segment posisi melebihi jumlah kata), timing 7490-11670 ms"
-    },
-    {
-      "surah": 10,
-      "ayah": 51,
-      "type": "TANZIL_MISMATCH",
-      "detail": "Tanzil (tanpa basmalah) != text_uthmani Quran.com (setelah normalisasi)"
-    },
-    {
-      "surah": 10,
-      "ayah": 91,
-      "type": "TANZIL_MISMATCH",
-      "detail": "Tanzil (tanpa basmalah) != text_uthmani Quran.com (setelah normalisasi)"
     },
     {
       "surah": 10,
@@ -11584,6 +11608,12 @@
     {
       "surah": 10,
       "ayah": 51,
+      "type": "TANZIL_MISMATCH",
+      "detail": "Tanzil (tanpa basmalah) != text_uthmani Quran.com (setelah normalisasi)"
+    },
+    {
+      "surah": 10,
+      "ayah": 51,
       "type": "WBW_404",
       "detail": "kata posisi 11 (تَسْتَعْجِلُونَ): wbw/010_051_012.mp3 HTTP 404 — fallback segmen Alafasy"
     },
@@ -11799,6 +11829,12 @@
     },
     {
       "surah": 10,
+      "ayah": 91,
+      "type": "TANZIL_MISMATCH",
+      "detail": "Tanzil (tanpa basmalah) != text_uthmani Quran.com (setelah normalisasi)"
+    },
+    {
+      "surah": 10,
       "ayah": 92,
       "type": "WBW_404",
       "detail": "kata posisi 14 (لَغَـٰفِلُونَ): wbw/010_092_015.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -11901,72 +11937,6 @@
     },
     {
       "surah": 11,
-      "ayah": 13,
-      "type": "JOIN_MISMATCH",
-      "detail": "gabungan kata != text_uthmani Quran.com (setelah normalisasi)"
-    },
-    {
-      "surah": 11,
-      "ayah": 21,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 2 tanpa segment upstream: timing 3380-3381 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 11,
-      "ayah": 21,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 3 tanpa segment upstream: timing 3381-3382 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 11,
-      "ayah": 21,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 4 tanpa segment upstream: timing 3382-3383 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 11,
-      "ayah": 21,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 5 tanpa segment upstream: timing 3383-3384 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 11,
-      "ayah": 21,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 6 tanpa segment upstream: timing 3384-3385 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 11,
-      "ayah": 21,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 7 tanpa segment upstream: timing 3385-3386 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 11,
-      "ayah": 21,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 8 tanpa segment upstream: timing 3386-3387 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 11,
-      "ayah": 29,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 10 tanpa segment upstream: timing 9630-9635 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 11,
-      "ayah": 29,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 11 tanpa segment upstream: timing 9635-9640 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 11,
-      "ayah": 69,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 8 tanpa segment upstream: timing 9490-9500 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 11,
       "ayah": 1,
       "type": "WBW_404",
       "detail": "kata posisi 10 (خَبِيرٍ): wbw/011_001_011.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -12046,6 +12016,12 @@
     {
       "surah": 11,
       "ayah": 13,
+      "type": "JOIN_MISMATCH",
+      "detail": "gabungan kata != text_uthmani Quran.com (setelah normalisasi)"
+    },
+    {
+      "surah": 11,
+      "ayah": 13,
       "type": "WBW_404",
       "detail": "kata posisi 18 (صَـٰدِقِينَ): wbw/011_013_019.mp3 HTTP 404 — fallback segmen Alafasy"
     },
@@ -12111,6 +12087,48 @@
     },
     {
       "surah": 11,
+      "ayah": 21,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 2 tanpa segment upstream: timing 3380-3381 ms diinterpolasi dari celah antar segment"
+    },
+    {
+      "surah": 11,
+      "ayah": 21,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 3 tanpa segment upstream: timing 3381-3382 ms diinterpolasi dari celah antar segment"
+    },
+    {
+      "surah": 11,
+      "ayah": 21,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 4 tanpa segment upstream: timing 3382-3383 ms diinterpolasi dari celah antar segment"
+    },
+    {
+      "surah": 11,
+      "ayah": 21,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 5 tanpa segment upstream: timing 3383-3384 ms diinterpolasi dari celah antar segment"
+    },
+    {
+      "surah": 11,
+      "ayah": 21,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 6 tanpa segment upstream: timing 3384-3385 ms diinterpolasi dari celah antar segment"
+    },
+    {
+      "surah": 11,
+      "ayah": 21,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 7 tanpa segment upstream: timing 3385-3386 ms diinterpolasi dari celah antar segment"
+    },
+    {
+      "surah": 11,
+      "ayah": 21,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 8 tanpa segment upstream: timing 3386-3387 ms diinterpolasi dari celah antar segment"
+    },
+    {
+      "surah": 11,
       "ayah": 23,
       "type": "WBW_404",
       "detail": "kata posisi 14 (خَـٰلِدُونَ): wbw/011_023_015.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -12132,6 +12150,18 @@
       "ayah": 26,
       "type": "WBW_404",
       "detail": "kata posisi 11 (أَلِيمٍۢ): wbw/011_026_012.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 11,
+      "ayah": 29,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 10 tanpa segment upstream: timing 9630-9635 ms diinterpolasi dari celah antar segment"
+    },
+    {
+      "surah": 11,
+      "ayah": 29,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 11 tanpa segment upstream: timing 9635-9640 ms diinterpolasi dari celah antar segment"
     },
     {
       "surah": 11,
@@ -12414,6 +12444,12 @@
       "ayah": 68,
       "type": "WBW_404",
       "detail": "kata posisi 12 (لِّثَمُودَ): wbw/011_068_014.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 11,
+      "ayah": 69,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 8 tanpa segment upstream: timing 9490-9500 ms diinterpolasi dari celah antar segment"
     },
     {
       "surah": 11,
@@ -12777,30 +12813,6 @@
     },
     {
       "surah": 12,
-      "ayah": 51,
-      "type": "TANZIL_MISMATCH",
-      "detail": "Tanzil (tanpa basmalah) != text_uthmani Quran.com (setelah normalisasi)"
-    },
-    {
-      "surah": 12,
-      "ayah": 53,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 4 tanpa segment upstream: timing 6960-6970 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 12,
-      "ayah": 59,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 12 tanpa segment upstream: timing 12530-12540 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 12,
-      "ayah": 92,
-      "type": "SEGMENT_TIMING_REPAIRED",
-      "detail": "kata posisi 2: segment upstream 1040-1040 ms diperbaiki jadi 1040-1050 ms"
-    },
-    {
-      "surah": 12,
       "ayah": 1,
       "type": "WBW_404",
       "detail": "kata posisi 5 (ٱلْمُبِينِ): wbw/012_001_006.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -13108,6 +13120,12 @@
     {
       "surah": 12,
       "ayah": 51,
+      "type": "TANZIL_MISMATCH",
+      "detail": "Tanzil (tanpa basmalah) != text_uthmani Quran.com (setelah normalisasi)"
+    },
+    {
+      "surah": 12,
+      "ayah": 51,
       "type": "WBW_404",
       "detail": "kata posisi 28 (لَمِنَ): wbw/012_051_030.mp3 HTTP 404 — fallback segmen Alafasy"
     },
@@ -13116,6 +13134,12 @@
       "ayah": 51,
       "type": "WBW_404",
       "detail": "kata posisi 29 (ٱلصَّـٰدِقِينَ): wbw/012_051_031.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 12,
+      "ayah": 53,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 4 tanpa segment upstream: timing 6960-6970 ms diinterpolasi dari celah antar segment"
     },
     {
       "surah": 12,
@@ -13158,6 +13182,12 @@
       "ayah": 56,
       "type": "WBW_404",
       "detail": "kata posisi 17 (ٱلْمُحْسِنِينَ): wbw/012_056_019.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 12,
+      "ayah": 59,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 12 tanpa segment upstream: timing 12530-12540 ms diinterpolasi dari celah antar segment"
     },
     {
       "surah": 12,
@@ -13366,6 +13396,12 @@
     {
       "surah": 12,
       "ayah": 92,
+      "type": "SEGMENT_TIMING_REPAIRED",
+      "detail": "kata posisi 2: segment upstream 1040-1040 ms diperbaiki jadi 1040-1050 ms"
+    },
+    {
+      "surah": 12,
+      "ayah": 92,
       "type": "WBW_404",
       "detail": "kata posisi 10 (أَرْحَمُ): wbw/012_092_012.mp3 HTTP 404 — fallback segmen Alafasy"
     },
@@ -13497,24 +13533,6 @@
     },
     {
       "surah": 13,
-      "ayah": 11,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 34 tanpa segment upstream: timing 40580-40590 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 13,
-      "ayah": 16,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 6 tanpa segment upstream: timing 3750-3760 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 13,
-      "ayah": 31,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 46 tanpa segment upstream: timing 54010-54020 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 13,
       "ayah": 1,
       "type": "WBW_404",
       "detail": "kata posisi 14 (لَا): wbw/013_001_016.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -13630,6 +13648,12 @@
     {
       "surah": 13,
       "ayah": 11,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 34 tanpa segment upstream: timing 40580-40590 ms diinterpolasi dari celah antar segment"
+    },
+    {
+      "surah": 13,
+      "ayah": 11,
       "type": "WBW_404",
       "detail": "kata posisi 33 (دُونِهِۦ): wbw/013_011_036.mp3 HTTP 404 — fallback segmen Alafasy"
     },
@@ -13656,6 +13680,12 @@
       "ayah": 14,
       "type": "WBW_404",
       "detail": "kata posisi 27 (ضَلَـٰلٍۢ): wbw/013_014_029.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 13,
+      "ayah": 16,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 6 tanpa segment upstream: timing 3750-3760 ms diinterpolasi dari celah antar segment"
     },
     {
       "surah": 13,
@@ -13770,6 +13800,12 @@
       "ayah": 30,
       "type": "WBW_404",
       "detail": "kata posisi 28 (مَتَابِ): wbw/013_030_029.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 13,
+      "ayah": 31,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 46 tanpa segment upstream: timing 54010-54020 ms diinterpolasi dari celah antar segment"
     },
     {
       "surah": 13,
@@ -13935,18 +13971,6 @@
     },
     {
       "surah": 14,
-      "ayah": 21,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 31 tanpa segment upstream: timing 53490-53495 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 14,
-      "ayah": 21,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 32 tanpa segment upstream: timing 53495-53500 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 14,
       "ayah": 1,
       "type": "WBW_404",
       "detail": "kata posisi 16 (ٱلْحَمِيدِ): wbw/014_001_017.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -14094,6 +14118,18 @@
       "ayah": 19,
       "type": "WBW_404",
       "detail": "kata posisi 14 (جَدِيدٍۢ): wbw/014_019_015.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 14,
+      "ayah": 21,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 31 tanpa segment upstream: timing 53490-53495 ms diinterpolasi dari celah antar segment"
+    },
+    {
+      "surah": 14,
+      "ayah": 21,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 32 tanpa segment upstream: timing 53495-53500 ms diinterpolasi dari celah antar segment"
     },
     {
       "surah": 14,
@@ -15027,12 +15063,6 @@
     },
     {
       "surah": 17,
-      "ayah": 100,
-      "type": "SEGMENT_TIMING_REPAIRED",
-      "detail": "kata posisi 2: segment upstream 790-790 ms diperbaiki jadi 790-800 ms"
-    },
-    {
-      "surah": 17,
       "ayah": 1,
       "type": "WBW_404",
       "detail": "kata posisi 21 (ٱلْبَصِيرُ): wbw/017_001_022.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -15502,6 +15532,12 @@
     {
       "surah": 17,
       "ayah": 100,
+      "type": "SEGMENT_TIMING_REPAIRED",
+      "detail": "kata posisi 2: segment upstream 790-790 ms diperbaiki jadi 790-800 ms"
+    },
+    {
+      "surah": 17,
+      "ayah": 100,
       "type": "WBW_404",
       "detail": "kata posisi 14 (قَتُورًۭا): wbw/017_100_015.mp3 HTTP 404 — fallback segmen Alafasy"
     },
@@ -15540,12 +15576,6 @@
       "ayah": 111,
       "type": "WBW_404",
       "detail": "kata posisi 21 (تَكْبِيرًۢا): wbw/017_111_022.mp3 HTTP 404 — fallback segmen Alafasy"
-    },
-    {
-      "surah": 18,
-      "ayah": 42,
-      "type": "SEGMENT_TIMING_REPAIRED",
-      "detail": "kata posisi 7: segment upstream 6180-6180 ms diperbaiki jadi 6180-6190 ms"
     },
     {
       "surah": 18,
@@ -15768,6 +15798,12 @@
       "ayah": 39,
       "type": "WBW_404",
       "detail": "kata posisi 19 (وَوَلَدًۭا): wbw/018_039_020.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 18,
+      "ayah": 42,
+      "type": "SEGMENT_TIMING_REPAIRED",
+      "detail": "kata posisi 7: segment upstream 6180-6180 ms diperbaiki jadi 6180-6190 ms"
     },
     {
       "surah": 18,
@@ -16227,12 +16263,6 @@
     },
     {
       "surah": 20,
-      "ayah": 71,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 25 tanpa segment upstream: timing 35990-36000 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 20,
       "ayah": 8,
       "type": "WBW_404",
       "detail": "kata posisi 8 (ٱلْحُسْنَىٰ): wbw/020_008_009.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -16338,6 +16368,12 @@
       "ayah": 69,
       "type": "WBW_404",
       "detail": "kata posisi 16 (أَتَىٰ): wbw/020_069_018.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 20,
+      "ayah": 71,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 25 tanpa segment upstream: timing 35990-36000 ms diinterpolasi dari celah antar segment"
     },
     {
       "surah": 20,
@@ -16563,12 +16599,6 @@
     },
     {
       "surah": 21,
-      "ayah": 31,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 5 tanpa segment upstream: timing 4370-4380 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 21,
       "ayah": 3,
       "type": "WBW_404",
       "detail": "kata posisi 14 (وَأَنتُمْ): wbw/021_003_016.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -16674,6 +16704,12 @@
       "ayah": 30,
       "type": "WBW_404",
       "detail": "kata posisi 18 (يُؤْمِنُونَ): wbw/021_030_020.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 21,
+      "ayah": 31,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 5 tanpa segment upstream: timing 4370-4380 ms diinterpolasi dari celah antar segment"
     },
     {
       "surah": 21,
@@ -18549,18 +18585,6 @@
     },
     {
       "surah": 27,
-      "ayah": 20,
-      "type": "SEGMENT_TIMING_REPAIRED",
-      "detail": "kata posisi 6: segment upstream 4080-4080 ms diperbaiki jadi 4080-4090 ms"
-    },
-    {
-      "surah": 27,
-      "ayah": 26,
-      "type": "JOIN_MISMATCH",
-      "detail": "gabungan kata != text_uthmani Quran.com (setelah normalisasi)"
-    },
-    {
-      "surah": 27,
       "ayah": 1,
       "type": "WBW_404",
       "detail": "kata posisi 6 (مُّبِينٍ): wbw/027_001_007.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -18612,6 +18636,18 @@
       "ayah": 16,
       "type": "WBW_404",
       "detail": "kata posisi 18 (ٱلْمُبِينُ): wbw/027_016_020.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 27,
+      "ayah": 20,
+      "type": "SEGMENT_TIMING_REPAIRED",
+      "detail": "kata posisi 6: segment upstream 4080-4080 ms diperbaiki jadi 4080-4090 ms"
+    },
+    {
+      "surah": 27,
+      "ayah": 26,
+      "type": "JOIN_MISMATCH",
+      "detail": "gabungan kata != text_uthmani Quran.com (setelah normalisasi)"
     },
     {
       "surah": 27,
@@ -20403,12 +20439,6 @@
     },
     {
       "surah": 33,
-      "ayah": 35,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 16 tanpa segment upstream: timing 25530-25540 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 33,
       "ayah": 1,
       "type": "WBW_404",
       "detail": "kata posisi 13 (حَكِيمًۭا): wbw/033_001_014.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -20655,6 +20685,12 @@
     },
     {
       "surah": 33,
+      "ayah": 35,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 16 tanpa segment upstream: timing 25530-25540 ms diinterpolasi dari celah antar segment"
+    },
+    {
+      "surah": 33,
       "ayah": 36,
       "type": "WBW_404",
       "detail": "kata posisi 24 (مُّبِينًۭا): wbw/033_036_025.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -20889,24 +20925,6 @@
     },
     {
       "surah": 34,
-      "ayah": 30,
-      "type": "SEGMENT_TIMING_REPAIRED",
-      "detail": "kata posisi 1: segment upstream 30-30 ms diperbaiki jadi 30-40 ms"
-    },
-    {
-      "surah": 34,
-      "ayah": 45,
-      "type": "SEGMENT_TIMING_REPAIRED",
-      "detail": "kata posisi 8: segment upstream 6190-6180 ms diperbaiki jadi 6180-6190 ms"
-    },
-    {
-      "surah": 34,
-      "ayah": 52,
-      "type": "SEGMENT_TIMING_REPAIRED",
-      "detail": "kata posisi 7: segment upstream 7850-7830 ms diperbaiki jadi 7830-7850 ms"
-    },
-    {
-      "surah": 34,
       "ayah": 1,
       "type": "WBW_404",
       "detail": "kata posisi 17 (ٱلْخَبِيرُ): wbw/034_001_018.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -21117,6 +21135,12 @@
     },
     {
       "surah": 34,
+      "ayah": 30,
+      "type": "SEGMENT_TIMING_REPAIRED",
+      "detail": "kata posisi 1: segment upstream 30-30 ms diperbaiki jadi 30-40 ms"
+    },
+    {
+      "surah": 34,
       "ayah": 31,
       "type": "WBW_404",
       "detail": "kata posisi 32 (مُؤْمِنِينَ): wbw/034_031_033.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -21178,6 +21202,12 @@
     {
       "surah": 34,
       "ayah": 45,
+      "type": "SEGMENT_TIMING_REPAIRED",
+      "detail": "kata posisi 8: segment upstream 6190-6180 ms diperbaiki jadi 6180-6190 ms"
+    },
+    {
+      "surah": 34,
+      "ayah": 45,
       "type": "WBW_404",
       "detail": "kata posisi 14 (نَكِيرِ): wbw/034_045_015.mp3 HTTP 404 — fallback segmen Alafasy"
     },
@@ -21228,6 +21258,12 @@
       "ayah": 50,
       "type": "WBW_404",
       "detail": "kata posisi 16 (قَرِيبٌۭ): wbw/034_050_018.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 34,
+      "ayah": 52,
+      "type": "SEGMENT_TIMING_REPAIRED",
+      "detail": "kata posisi 7: segment upstream 7850-7830 ms diperbaiki jadi 7830-7850 ms"
     },
     {
       "surah": 34,
@@ -21771,12 +21807,6 @@
     },
     {
       "surah": 37,
-      "ayah": 130,
-      "type": "SEGMENT_MERGED",
-      "detail": "kata posisi 3: 2 segment digabung (segment posisi melebihi jumlah kata), timing 3090-6290 ms"
-    },
-    {
-      "surah": 37,
       "ayah": 9,
       "type": "WBW_404",
       "detail": "kata posisi 4 (وَاصِبٌ): wbw/037_009_005.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -21846,6 +21876,12 @@
       "ayah": 113,
       "type": "WBW_404",
       "detail": "kata posisi 10 (مُبِينٌۭ): wbw/037_113_011.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 37,
+      "ayah": 130,
+      "type": "SEGMENT_MERGED",
+      "detail": "kata posisi 3: 2 segment digabung (segment posisi melebihi jumlah kata), timing 3090-6290 ms"
     },
     {
       "surah": 37,
@@ -22581,18 +22617,6 @@
     },
     {
       "surah": 40,
-      "ayah": 29,
-      "type": "SEGMENT_TIMING_REPAIRED",
-      "detail": "kata posisi 20: segment upstream 20480-20480 ms diperbaiki jadi 20480-20490 ms"
-    },
-    {
-      "surah": 40,
-      "ayah": 64,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 16 tanpa segment upstream: timing 20520-20530 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 40,
       "ayah": 3,
       "type": "WBW_404",
       "detail": "kata posisi 13 (إِلَيْهِ): wbw/040_003_015.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -22756,6 +22780,12 @@
     {
       "surah": 40,
       "ayah": 29,
+      "type": "SEGMENT_TIMING_REPAIRED",
+      "detail": "kata posisi 20: segment upstream 20480-20480 ms diperbaiki jadi 20480-20490 ms"
+    },
+    {
+      "surah": 40,
+      "ayah": 29,
       "type": "WBW_404",
       "detail": "kata posisi 26 (ٱلرَّشَادِ): wbw/040_029_027.mp3 HTTP 404 — fallback segmen Alafasy"
     },
@@ -22908,6 +22938,12 @@
       "ayah": 62,
       "type": "WBW_404",
       "detail": "kata posisi 12 (تُؤْفَكُونَ): wbw/040_062_013.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 40,
+      "ayah": 64,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 16 tanpa segment upstream: timing 20520-20530 ms diinterpolasi dari celah antar segment"
     },
     {
       "surah": 40,
@@ -24477,12 +24513,6 @@
     },
     {
       "surah": 48,
-      "ayah": 16,
-      "type": "SEGMENT_TIMING_REPAIRED",
-      "detail": "kata posisi 1: segment upstream 30-30 ms diperbaiki jadi 30-40 ms"
-    },
-    {
-      "surah": 48,
       "ayah": 4,
       "type": "WBW_404",
       "detail": "kata posisi 18 (عَلِيمًا): wbw/048_004_020.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -24582,6 +24612,12 @@
       "ayah": 15,
       "type": "WBW_404",
       "detail": "kata posisi 31 (قَلِيلًۭا): wbw/048_015_035.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 48,
+      "ayah": 16,
+      "type": "SEGMENT_TIMING_REPAIRED",
+      "detail": "kata posisi 1: segment upstream 30-30 ms diperbaiki jadi 30-40 ms"
     },
     {
       "surah": 48,
@@ -24891,24 +24927,6 @@
     },
     {
       "surah": 50,
-      "ayah": 30,
-      "type": "SEGMENT_TIMING_REPAIRED",
-      "detail": "kata posisi 8: segment upstream 7440-7410 ms diperbaiki jadi 7410-7440 ms"
-    },
-    {
-      "surah": 50,
-      "ayah": 34,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 4 tanpa segment upstream: timing 10380-10390 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 50,
-      "ayah": 34,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 5 tanpa segment upstream: timing 10390-10400 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 50,
       "ayah": 1,
       "type": "WBW_404",
       "detail": "kata posisi 3 (ٱلْمَجِيدِ): wbw/050_001_004.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -24972,6 +24990,24 @@
       "ayah": 27,
       "type": "WBW_404",
       "detail": "kata posisi 10 (بَعِيدٍۢ): wbw/050_027_011.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 50,
+      "ayah": 30,
+      "type": "SEGMENT_TIMING_REPAIRED",
+      "detail": "kata posisi 8: segment upstream 7440-7410 ms diperbaiki jadi 7410-7440 ms"
+    },
+    {
+      "surah": 50,
+      "ayah": 34,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 4 tanpa segment upstream: timing 10380-10390 ms diinterpolasi dari celah antar segment"
+    },
+    {
+      "surah": 50,
+      "ayah": 34,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 5 tanpa segment upstream: timing 10390-10400 ms diinterpolasi dari celah antar segment"
     },
     {
       "surah": 50,
@@ -26097,18 +26133,6 @@
     },
     {
       "surah": 61,
-      "ayah": 14,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 15 tanpa segment upstream: timing 23930-23940 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 61,
-      "ayah": 14,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 21 tanpa segment upstream: timing 33700-33710 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 61,
       "ayah": 1,
       "type": "WBW_404",
       "detail": "kata posisi 11 (ٱلْحَكِيمُ): wbw/061_001_012.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -26160,6 +26184,18 @@
       "ayah": 13,
       "type": "WBW_404",
       "detail": "kata posisi 9 (ٱلْمُؤْمِنِينَ): wbw/061_013_011.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 61,
+      "ayah": 14,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 15 tanpa segment upstream: timing 23930-23940 ms diinterpolasi dari celah antar segment"
+    },
+    {
+      "surah": 61,
+      "ayah": 14,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 21 tanpa segment upstream: timing 33700-33710 ms diinterpolasi dari celah antar segment"
     },
     {
       "surah": 61,
@@ -26439,12 +26475,6 @@
     },
     {
       "surah": 65,
-      "ayah": 11,
-      "type": "SEGMENT_INTERPOLATED",
-      "detail": "kata posisi 14 tanpa segment upstream: timing 17000-17010 ms diinterpolasi dari celah antar segment"
-    },
-    {
-      "surah": 65,
       "ayah": 1,
       "type": "WBW_404",
       "detail": "kata posisi 37 (ٱللَّهَ): wbw/065_001_042.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -26574,6 +26604,12 @@
       "ayah": 10,
       "type": "WBW_404",
       "detail": "kata posisi 16 (ذِكْرًۭا): wbw/065_010_018.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 65,
+      "ayah": 11,
+      "type": "SEGMENT_INTERPOLATED",
+      "detail": "kata posisi 14 tanpa segment upstream: timing 17000-17010 ms diinterpolasi dari celah antar segment"
     },
     {
       "surah": 65,
@@ -26853,12 +26889,6 @@
     },
     {
       "surah": 71,
-      "ayah": 25,
-      "type": "TANZIL_MISMATCH",
-      "detail": "Tanzil (tanpa basmalah) != text_uthmani Quran.com (setelah normalisasi)"
-    },
-    {
-      "surah": 71,
       "ayah": 4,
       "type": "WBW_404",
       "detail": "kata posisi 17 (كُنتُمْ): wbw/071_004_019.mp3 HTTP 404 — fallback segmen Alafasy"
@@ -26874,6 +26904,12 @@
       "ayah": 24,
       "type": "WBW_404",
       "detail": "kata posisi 8 (ضَلَـٰلًۭا): wbw/071_024_009.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 71,
+      "ayah": 25,
+      "type": "TANZIL_MISMATCH",
+      "detail": "Tanzil (tanpa basmalah) != text_uthmani Quran.com (setelah normalisasi)"
     },
     {
       "surah": 72,
@@ -27096,6 +27132,132 @@
       "ayah": 38,
       "type": "WBW_404",
       "detail": "kata posisi 5 (وَٱلْأَوَّلِينَ): wbw/077_038_006.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 78,
+      "ayah": 37,
+      "type": "WBW_404",
+      "detail": "kata posisi 10 (خِطَابًۭا): wbw/078_037_011.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 78,
+      "ayah": 38,
+      "type": "WBW_404",
+      "detail": "kata posisi 14 (صَوَابًۭا): wbw/078_038_015.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 78,
+      "ayah": 39,
+      "type": "WBW_404",
+      "detail": "kata posisi 9 (مَـَٔابًا): wbw/078_039_010.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 79,
+      "ayah": 27,
+      "type": "WBW_404",
+      "detail": "kata posisi 6 (بَنَىٰهَا): wbw/079_027_007.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 80,
+      "ayah": 25,
+      "type": "JOIN_MISMATCH",
+      "detail": "gabungan kata != text_uthmani Quran.com (setelah normalisasi)"
+    },
+    {
+      "surah": 82,
+      "ayah": 19,
+      "type": "WBW_404",
+      "detail": "kata posisi 9 (لِّلَّهِ): wbw/082_019_010.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 83,
+      "ayah": 14,
+      "type": "WBW_404",
+      "detail": "kata posisi 7 (كَانُوا۟): wbw/083_014_009.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 83,
+      "ayah": 14,
+      "type": "WBW_404",
+      "detail": "kata posisi 8 (يَكْسِبُونَ): wbw/083_014_010.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 83,
+      "ayah": 26,
+      "type": "WBW_404",
+      "detail": "kata posisi 6 (ٱلْمُتَنَـٰفِسُونَ): wbw/083_026_007.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 85,
+      "ayah": 9,
+      "type": "WBW_404",
+      "detail": "kata posisi 10 (شَهِيدٌ): wbw/085_009_011.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 85,
+      "ayah": 11,
+      "type": "WBW_404",
+      "detail": "kata posisi 14 (ٱلْكَبِيرُ): wbw/085_011_015.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 87,
+      "ayah": 7,
+      "type": "WBW_404",
+      "detail": "kata posisi 9 (يَخْفَىٰ): wbw/087_007_010.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 89,
+      "ayah": 17,
+      "type": "WBW_404",
+      "detail": "kata posisi 5 (ٱلْيَتِيمَ): wbw/089_017_006.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 89,
+      "ayah": 23,
+      "type": "WBW_404",
+      "detail": "kata posisi 9 (ٱلذِّكْرَىٰ): wbw/089_023_010.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 98,
+      "ayah": 5,
+      "type": "WBW_404",
+      "detail": "kata posisi 16 (ٱلْقَيِّمَةِ): wbw/098_005_017.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 98,
+      "ayah": 6,
+      "type": "WBW_404",
+      "detail": "kata posisi 16 (ٱلْبَرِيَّةِ): wbw/098_006_017.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 98,
+      "ayah": 8,
+      "type": "WBW_404",
+      "detail": "kata posisi 20 (خَشِىَ): wbw/098_008_022.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 98,
+      "ayah": 8,
+      "type": "WBW_404",
+      "detail": "kata posisi 21 (رَبَّهُۥ): wbw/098_008_023.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 100,
+      "ayah": 9,
+      "type": "WBW_404",
+      "detail": "kata posisi 7 (ٱلْقُبُورِ): wbw/100_009_008.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 104,
+      "ayah": 4,
+      "type": "WBW_404",
+      "detail": "kata posisi 4 (ٱلْحُطَمَةِ): wbw/104_004_005.mp3 HTTP 404 — fallback segmen Alafasy"
+    },
+    {
+      "surah": 110,
+      "ayah": 3,
+      "type": "WBW_404",
+      "detail": "kata posisi 7 (تَوَّابًۢا): wbw/110_003_008.mp3 HTTP 404 — fallback segmen Alafasy"
     }
   ]
 }

@@ -46,7 +46,7 @@ import { enrichSurahNumbers } from './addtajweedtoquran.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RAW_TANZIL = path.join(ROOT, 'server/data/quran/raw/quranuthmani.txt');
 const QURAN_DATA_DIRECTORY = path.join(ROOT, 'server/data/quran');
-const REPORT_PATH = path.join(ROOT, 'server/data/quran/validationjuz129.json');
+const REPORT_PATH = path.join(ROOT, 'server/data/quran/validationquran.json');
 
 const QC = 'https://api.quran.com/api/v4';
 const AUDIO_CDN = 'https://audio.qurancdn.com/';
@@ -604,7 +604,23 @@ async function main() {
     },
     issues,
   };
-  await writeFile(REPORT_PATH, JSON.stringify(report, null, 2) + '\n', 'utf8');
+  /* Merge Into The Existing Report: Keep Other Surahs' Issues And Builds, Replace Only The Range Just Rebuilt. */
+  const previousReport = await readFile(REPORT_PATH, 'utf8').then(JSON.parse, () => null);
+  const isRebuilt = (surah) => surah >= FIRST_SURAH && surah <= LAST_SURAH;
+  const builds = [
+    ...(previousReport?.builds ?? []).filter((build) => !(isRebuilt(build.first_surah) && isRebuilt(build.last_surah))),
+    { first_surah: FIRST_SURAH, last_surah: LAST_SURAH, generated_at: report.generated_at, totals: report.totals },
+  ].sort((firstBuild, secondBuild) => firstBuild.first_surah - secondBuild.first_surah);
+  const mergedTotals = {};
+  for (const build of builds) for (const [key, value] of Object.entries(build.totals)) mergedTotals[key] = (mergedTotals[key] ?? 0) + value;
+  const mergedReport = {
+    ...report,
+    totals: mergedTotals,
+    builds,
+    issues: [...(previousReport?.issues ?? []).filter((issue) => !isRebuilt(issue.surah)), ...issues]
+      .sort((firstIssue, secondIssue) => firstIssue.surah - secondIssue.surah || (firstIssue.ayah ?? 0) - (secondIssue.ayah ?? 0)),
+  };
+  await writeFile(REPORT_PATH, JSON.stringify(mergedReport, null, 2) + '\n', 'utf8');
 
   // Close The wbw Verification HTTP/2 Session So The Process Can Exit
   // (An Open Session Holds The Node Event Loop Open).

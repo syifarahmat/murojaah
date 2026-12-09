@@ -668,7 +668,7 @@ app/
 ├── layouts/default.vue     # Header: logo, bintang/nyawa/streak, toggle tema
 ├── pages/index.vue         # Hub Juz 30: kartu 37 surah
 ├── pages/juz/30.vue        # Detail surah: daftar ayat + arti per kata
-└── pages/play/index.vue    # Arena Susun Ayat / Susun Arti (rute /play/)
+└── pages/play/arrangeayah.vue + arrangemeaning.vue  # Arena Susun Ayat dan Susun Arti (rute /play/arrangeayah/ dan /play/arrangemeaning/)
 server/
 ├── api/quran/juz30.get.ts      # GET /api/quran/juz30 — ringkasan 37 surah
 ├── api/quran/surah/[n].get.ts  # GET /api/quran/surah/{78..114} — 1 surah lengkap

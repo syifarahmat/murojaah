@@ -48,15 +48,13 @@ const arenaGuideStepList: ArenaGuideStep[] = [
   { title: 'Susun kata pertamamu', text: 'Ketuk kata di bagian bawah yang cocok dengan kotak emas di papan Mushaf.' }
 ]
 
-/* Route Query Parameters Drive Surah, Mode, And Level. */
+/* Route Query Parameters Drive Surah And Level, The Mode Is Part Of The Path. */
 const route = useRoute()
 const selectedSurahNumber = computed(() => {
   const parsedSurahNumber = Number(route.query.surah)
   return Number.isNaN(parsedSurahNumber) ? 114 : parsedSurahNumber
 })
 const selectedLevel = computed(() => parseLevelQuery(route.query.level))
-const selectedMode = computed(() => typeof route.query.mode === 'string' ? route.query.mode : 'arrangeayah')
-const isArrangeAyahMode = computed(() => selectedMode.value === 'arrangeayah')
 
 /* Fetch The Selected Surah From The Server Endpoint. */
 const { data: surahDetail, pending: isSurahLoading, error: surahError } = await useFetch<SurahDetail>(() => `/api/quran/surah/${selectedSurahNumber.value}`)
@@ -106,7 +104,7 @@ const isGuideVisible = ref(true)
 const guideStepIndex = ref(0)
 const isTranslationToggleActive = ref(true)
 const isTajweedEnabled = ref(true)
-const isSoundEnabled = ref(true)
+const isSoundEnabled = ref(false)
 
 /* Theme Switch, Shared Colour Mode Preference With The Painted Transition. */
 const { isDarkModeActive, toggleThemePainted } = useThemeTransition()
@@ -459,10 +457,10 @@ function waitForAudioMetadata() {
 }
 
 /* Play Audio From One Second Offset, Falling Back To The Remote Source On Local Failure. */
-async function playAudioFromSeconds(startSeconds: number) {
+async function playAudioFromSeconds(startSeconds: number, isForced = false) {
   const targetAudioElement = audioElement.value
   const targetAyah = currentAyah.value
-  if (!targetAudioElement || !targetAyah || !isSoundEnabled.value) {
+  if (!targetAudioElement || !targetAyah || !(isSoundEnabled.value || isForced)) {
     return
   }
   try {
@@ -574,7 +572,7 @@ async function playWordAudio(selectedWord: SurahWord) {
 }
 
 /* Play The Whole Current Ayah Audio From The Beginning. */
-async function playFullAyahAudio() {
+async function playFullAyahAudio(isForced = false) {
   clearWordSliceStopTimer()
   sliceEndTimeSeconds.value = null
   pendingWordSlice.value = null
@@ -586,7 +584,7 @@ async function playFullAyahAudio() {
   if (targetAyah) {
     await pointAudioAtSource(audioFallbackToRemoteSourceActive.value ? targetAyah.audioUrl : (targetAyah.audioLocalPath ?? targetAyah.audioUrl))
   }
-  playAudioFromSeconds(0)
+  playAudioFromSeconds(0, isForced)
 }
 
 /* Pause Playback Only If The Word Slice Timer Missed Its End. */
@@ -867,7 +865,7 @@ function handleSoundToggle() {
 
 /* Play The Whole Current Ayah Audio From The Qari Header Button. */
 function handleQariRequest() {
-  playFullAyahAudio()
+  playFullAyahAudio(true)
 }
 
 /* Scrollable Mushaf Board Container, The Only Scrolling Region In The Arena. */
@@ -1075,15 +1073,6 @@ onUnmounted(() => {
       description="Nomor surah tidak ditemukan di Juz 30."
     />
 
-    <!-- Notice When The Requested Mode Is Not Susun Ayat. -->
-    <UAlert
-      v-else-if="!isArrangeAyahMode"
-      class="mt-6"
-      color="info"
-      title="Mode Susun Arti belum dibuat"
-      description="Prototipe arena ini baru menyediakan mode Susun Ayat, mode Susun Arti menyusul."
-    />
-
     <!-- Playable Arena For One Surah In Susun Ayat Mode. -->
     <div v-else class="arena-layout">
       <!-- Fixed Top Region, Header And Stats Stay Above The Board. -->
@@ -1233,13 +1222,7 @@ onUnmounted(() => {
             Masya Allah, Surah Selesai
           </h2>
           <div class="mt-4 flex justify-center gap-1">
-            <!-- Rating Renders On Client Only To Avoid Hydration Mismatch. -->
-            <ClientOnly>
-              <UInputRating :model-value="earnedStars" :length="3" readonly color="warning" class="gap-1" :ui="{ item: 'size-12', icon: 'size-12 fill-amber-500 text-amber-500', emptyIcon: 'text-[#b7d2c6] dark:text-[#475569]' }" aria-label="Bintang yang didapat" />
-              <template #fallback>
-                <span class="inline-flex items-center gap-1" aria-label="Bintang yang didapat"><UIcon v-for="starIndex in 3" :key="starIndex" name="i-lucide-star" :class="starIndex <= earnedStars ? 'size-12 fill-amber-500 text-amber-500' : 'size-12 text-[#b7d2c6] dark:text-[#475569]'" /></span>
-              </template>
-            </ClientOnly>
+            <StarRatingDisplay :stars="earnedStars" size-class="size-12" label="Bintang yang didapat" />
           </div>
           <p class="mt-3 text-muted">
             Kamu mendapat {{ earnedStars }} dari 3 bintang dan hadiah 1 nyawa
@@ -1352,7 +1335,7 @@ onUnmounted(() => {
         <!-- Translation Bar For The Ayah Currently Being Played. -->
         <div v-if="isTranslationToggleActive" ref="translationBarElement" class="arena-translation-bar">
           <span class="arena-translation-badge">
-            Ayat {{ currentAyah.number }}
+            <span class="arena-translation-badge-label">Ayat&nbsp;</span>{{ currentAyah.number }}
           </span>
           <p v-if="isTranslationVisible" class="arena-translation-text">
             {{ currentAyah.translationId }}
