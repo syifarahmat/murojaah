@@ -20,7 +20,7 @@
   "packageManager": "pnpm@10.34.9",
   "private": true,
   "scripts": {
-    "build": "nuxt build",
+    "build": "nuxt build && node scripts/copydeploy.mjs",
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push",
     "dev": "nuxt dev",
