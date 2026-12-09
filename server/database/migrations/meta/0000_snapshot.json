@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "4f7b5107-0f0f-4381-ba39-62d498c042e9",
+  "id": "3478b64d-23ae-4254-b64c-22e56663c126",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "game_sessions": {
@@ -111,6 +111,14 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
+        },
+        "play_duration": {
+          "name": "play_duration",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
         },
         "is_completed": {
           "name": "is_completed",
@@ -260,6 +268,14 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
+        },
+        "is_administrator": {
+          "name": "is_administrator",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
         },
         "stars": {
           "name": "stars",
@@ -458,6 +474,14 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
+        },
+        "play_duration": {
+          "name": "play_duration",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
         },
         "events": {
           "name": "events",

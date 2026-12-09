@@ -1,10 +1,7 @@
 <script setup lang="ts">
 /* Juz List Page, Thirty Juz Cards Shared With The Hub Juz Tab. */
 const juzListDescription = 'Juz 30 gratis dimainkan, Juz 1 sampai 29 dibuka dengan paket Buka Seluruh 30 Juz.'
-useSeoMeta({
-  title: 'Daftar 30 Juz ~ Murojaah',
-  description: juzListDescription
-})
+usePageMeta('Daftar 30 Juz', juzListDescription)
 </script>
 
 <template>

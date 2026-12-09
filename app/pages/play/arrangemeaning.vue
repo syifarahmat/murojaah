@@ -1,4 +1,5 @@
 <script setup lang="ts">
+usePageMeta('Susun Arti', 'Susun frasa terjemahan ayat Al-Quran sesuai urutannya sambil bermain.')
 import { parseLevelQuery } from '~/utils/level'
 
 definePageMeta({ layout: 'arena' })

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+usePageMeta('Iqro Jilid', 'Belajar membaca huruf hijaiyah lewat Iqro jilid 1 sampai 6.')
 /* Page Counts Per Volume: Volume One Has 31 Pages, Volumes Two To Six Have 30 Each. */
 const pageCountByVolume: Record<number, number> = {
   1: 31,

@@ -28,7 +28,8 @@
     "preview": "nuxt preview",
     "typecheck": "nuxt typecheck",
     "db:migrate": "drizzle-kit migrate",
-    "db:reset": "node scripts/resetdatabase.mjs"
+    "db:reset": "node scripts/resetdatabase.mjs",
+    "db:seed": "tsx server/database/seed.ts"
   },
   "type": "module"
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useHead({ title: 'Koleksi Kartu Hadiah ~ Murojaah' })
+usePageMeta('Koleksi Kartu Hadiah', 'Kumpulkan kartu hadiah dengan menuntaskan surat dan mengumpulkan bintang.')
 
 /* Reward Card Shape From The Server, Collected Only When Its Own Rule Is Met. */
 interface RewardCard {

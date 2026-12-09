@@ -1,4 +1,5 @@
 <script setup lang="ts">
+usePageMeta('Uji Hafalan', 'Setor hafalan per ayat lewat mikrofon dan ulangi dengan tikrar.')
 /* Tikrar Repetition Mode, Loop Repeats The Ayah Until Stopped. */
 type TikrarMode = '3' | '5' | '10' | 'loop'
 

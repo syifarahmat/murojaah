@@ -1,5 +1,5 @@
 import { and, eq } from 'drizzle-orm'
-import { MAXIMUM_HINTS_PER_SESSION, MAXIMUM_STARS_PER_LEVEL } from '../../shared/utils/gameconstants'
+import { ACTIVE_PLAY_GAP_LIMIT_SECONDS, MAXIMUM_HINTS_PER_SESSION, MAXIMUM_STARS_PER_LEVEL } from '../../shared/utils/gameconstants'
 import { getBestStars } from '../../shared/utils/starstats'
 import { gameSessions, players, sessionProgress } from '../database/schema'
 import { database } from './database'
@@ -31,6 +31,11 @@ export function validateSaveSessionRequest(body: Record<string, unknown>): SaveS
     throw createError({ statusCode: 422, statusMessage: 'Catatan ketukan tidak valid' })
   }
   return { surah: surah as number, mode, level: level as number, events }
+}
+
+/* Seconds Of Active Play Since The Last Save, Capped So A Player Who Walks Away Does Not Inflate Play Time. */
+function measureActiveGapSeconds(lastSavedAt: Date): number {
+  return Math.min(ACTIVE_PLAY_GAP_LIMIT_SECONDS, Math.max(0, Math.floor((Date.now() - lastSavedAt.getTime()) / 1000)))
 }
 
 /* Units Per Ayah Are Words In Arrange Ayah Mode And Meaning Chunks In Arrange Meaning Mode. */
@@ -92,7 +97,7 @@ export async function saveArenaProgress(player: PlayerRow, request: SaveSessionR
     return
   }
   if (savedProgress) {
-    database.update(sessionProgress).set({ events: request.events }).where(eq(sessionProgress.id, savedProgress.id)).run()
+    database.update(sessionProgress).set({ events: request.events, playDuration: savedProgress.playDuration + measureActiveGapSeconds(savedProgress.updatedAt) }).where(eq(sessionProgress.id, savedProgress.id)).run()
     return
   }
   database.insert(sessionProgress).values({ playerId: player.id, surahNumber: request.surah, mode: request.mode, level: request.level, startingLives, hintAllowance, events: request.events }).run()
@@ -138,6 +143,7 @@ export async function saveArenaSession(player: PlayerRow, request: SaveSessionRe
       perfectAyahCount: replay.perfectAyahCount,
       starsEarned: replay.starsEarned,
       starsAwarded,
+      playDuration: savedProgress ? savedProgress.playDuration + measureActiveGapSeconds(savedProgress.updatedAt) : 0,
       isCompleted: replay.isCompleted
     }).returning({ id: gameSessions.id }).get()
     const extraHintsUsed = Math.max(0, replay.hintCount - MAXIMUM_HINTS_PER_SESSION)

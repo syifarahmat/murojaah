@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useHead({ title: 'Toko dan Power Up ~ Murojaah' })
+usePageMeta('Toko dan Power Up', 'Tukar bintang dengan nyawa, bantuan, dan power up untuk hafalanmu.')
 
 /* Paid Package Shape, One Time QRIS Purchase From The Shop Catalogue. */
 interface PaidPackage {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+usePageMeta('Iqro', 'Belajar membaca huruf hijaiyah lewat Iqro jilid 1 sampai 6.')
 /* Iqro Volume With Its Number And Page Count. */
 interface IqroVolume {
   jilid: number

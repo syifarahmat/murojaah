@@ -1,4 +1,5 @@
 <script setup lang="ts">
+usePageMeta('Detail Surat Juz 30', 'Baca ayat, terjemahan, dan arti per kata surat Juz 30.')
 /* Surah Number Comes From The Query Parameter, Defaulting To An-Nas When Missing. */
 const route = useRoute()
 const selectedSurahNumber = computed(() => Number(route.query.surah) || 114)

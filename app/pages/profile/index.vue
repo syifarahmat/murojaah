@@ -1,4 +1,5 @@
 <script setup lang="ts">
+usePageMeta('Profil', 'Atur karakter, suara, dan akun Murojaah kamu.')
 /* Bot Color Option With A Display Name And A Hex Swatch Value. */
 interface BotColorOption {
   label: string

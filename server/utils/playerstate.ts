@@ -104,6 +104,7 @@ export function unlockEarnedCards(player: PlayerRow): string[] {
 export function buildPlayerSnapshot(player: PlayerRow): PlayerSnapshot {
   return {
     email: player.email,
+    isAdministrator: player.isAdministrator,
     stars: player.stars,
     lives: player.lives,
     maximumLives: MAXIMUM_LIVES,

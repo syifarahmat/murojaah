@@ -15,6 +15,8 @@ export const players = sqliteTable('players', {
   /* Account Credentials, Every Player Registers With Email And Password, No Email Verification By Decision. */
   email: text('email').notNull().unique(),
   passwordHash: text('password_hash').notNull(),
+  /* Administrator Flag, Set Only By The Seed Script, No Registration Route Can Grant It. */
+  isAdministrator: integer('is_administrator', { mode: 'boolean' }).notNull().default(false),
   stars: integer('stars').notNull().default(0),
   lifetimeStars: integer('lifetime_stars').notNull().default(0),
   lives: integer('lives').notNull().default(5),
@@ -54,6 +56,8 @@ export const gameSessions = sqliteTable('game_sessions', {
   starsEarned: integer('stars_earned').notNull(),
   /* Stars Actually Added To The Balance, Only The Improvement Over The Best Earlier Result Of The Same Surah. */
   starsAwarded: integer('stars_awarded').notNull(),
+  /* Active Play Time In Seconds, Measured By The Server From The Gaps Between Progress Saves, Never Sent By The Client. */
+  playDuration: integer('play_duration').notNull().default(0),
   isCompleted: integer('is_completed', { mode: 'boolean' }).notNull(),
   ...auditColumns
 }, (sessionTable) => [
@@ -94,6 +98,8 @@ export const sessionProgress = sqliteTable('session_progress', {
   /* Lives And Hint Allowance Fixed When The Session Began, So Replaying The Log Always Gives The Same State. */
   startingLives: integer('starting_lives').notNull(),
   hintAllowance: integer('hint_allowance').notNull(),
+  /* Active Play Time In Seconds Accumulated Over Every Save Of This Unfinished Session. */
+  playDuration: integer('play_duration').notNull().default(0),
   events: text('events').notNull(),
   ...auditColumns
 }, (progressTable) => [

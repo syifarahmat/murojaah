@@ -1,4 +1,5 @@
 <script setup lang="ts">
+usePageMeta('Pengingat', 'Atur waktu pengingat murojaah harian setelah salat.')
 /* Reminder Time Option With A Prayer Time Label And A Clock Time. */
 interface ReminderOption {
   label: string

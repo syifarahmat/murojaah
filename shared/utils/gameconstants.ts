@@ -8,6 +8,8 @@ export const LIVES_REWARD_PER_FINISHED_SESSION = 1
 export const MAXIMUM_STARS_PER_LEVEL = 3
 export const FLAWLESS_STAR_COUNT = 3
 export const REWARD_CARD_STAR_TARGET = 5
+/* Longest Gap Between Two Saves That Still Counts As Play Time, A Longer Gap Means The Player Walked Away. */
+export const ACTIVE_PLAY_GAP_LIMIT_SECONDS = 30
 
 /* Arena Event Codes Sent By The Client, One Character Per Tap In Tap Order. */
 export const ARENA_EVENT_CORRECT = 'c'

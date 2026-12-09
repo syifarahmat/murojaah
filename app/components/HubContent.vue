@@ -157,7 +157,8 @@ const dashboardStatCards = computed(() => [
   { label: 'Bintang', icon: 'i-lucide-star', value: player.value?.stars ?? 0 },
   { label: 'Surat Tuntas', icon: 'i-lucide-circle-check', value: dashboard.value?.completedSurahCount ?? 0 },
   { label: 'Akurasi', icon: 'i-lucide-target', value: `${dashboard.value?.accuracyPercent ?? 0} persen` },
-  { label: 'Hari Istiqomah', icon: 'i-lucide-flame', value: player.value?.streakCount ?? 0 }
+  { label: 'Hari Istiqomah', icon: 'i-lucide-flame', value: player.value?.streakCount ?? 0 },
+  { label: 'Waktu Bermain', icon: 'i-lucide-clock', value: formatPlayDuration(dashboard.value?.totalPlayDuration ?? 0) }
 ])
 
 /* Display Labels For Modes, Levels, Surahs, And Dates In The Dashboard. */
@@ -362,7 +363,7 @@ function openUpsellDialog() {
 
     <!-- Marka And Progress Tab, Real Dashboard Figures Computed By The Server. -->
     <div v-else-if="activeHubTab === 'marka'" class="space-y-4">
-      <div class="grid grid-cols-2 gap-3 min-[600px]:grid-cols-4">
+      <div class="grid grid-cols-2 gap-3 min-[600px]:grid-cols-3">
         <div v-for="statCard in dashboardStatCards" :key="statCard.label" class="arena-tactile-card p-4 text-center">
           <UIcon :name="statCard.icon" class="mx-auto size-5 text-muted" />
           <p class="font-display mt-1 text-2xl font-bold tabular-nums">
@@ -416,7 +417,7 @@ function openUpsellDialog() {
           <li v-for="recentSession in dashboard.recentSessions" :key="recentSession.id" class="flex items-center justify-between gap-2 py-2">
             <span class="min-w-0">
               <span class="block truncate text-sm font-bold">{{ recentSession.surahNameLatin }} ~ {{ MODE_LABEL[recentSession.mode] ?? recentSession.mode }} Level {{ recentSession.level }}</span>
-              <span class="block text-xs font-semibold text-muted">{{ formatSessionDate(recentSession.createdAt) }} ~ {{ recentSession.isCompleted ? 'Selesai' : 'Belum selesai' }}</span>
+              <span class="block text-xs font-semibold text-muted">{{ formatSessionDate(recentSession.createdAt) }} ~ {{ recentSession.isCompleted ? 'Selesai' : 'Belum selesai' }} ~ {{ formatPlayDuration(recentSession.playDuration) }}</span>
             </span>
             <span class="flex shrink-0 flex-col items-end gap-0.5">
               <StarRatingDisplay :stars="recentSession.starsEarned" :label="`Bintang sesi ${recentSession.starsEarned} dari 3`" />
@@ -489,7 +490,7 @@ function openUpsellDialog() {
                 @click="selectedLevel = levelChoice.level"
               >
                 <span class="flex flex-col items-center leading-tight">
-                  <span class="font-display font-bold">Level {{ levelChoice.level }}</span>
+                  <span class="font-display font-bold">Level</span>
                   <span class="text-xs font-semibold">{{ levelChoice.name }}</span>
                   <StarRatingDisplay class="mt-1" :stars="getBestStars(player?.starRecords, selectedSurah?.number ?? 0, selectedGameMode, levelChoice.level)" size-class="size-3.5" :label="`Bintang level ${levelChoice.level} ${getBestStars(player?.starRecords, selectedSurah?.number ?? 0, selectedGameMode, levelChoice.level)} dari 3`" />
                 </span>

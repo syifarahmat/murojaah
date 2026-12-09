@@ -739,7 +739,10 @@ inkremental per perubahan skema.
 
 * Teks, terjemahan, kata, dan audio Quran dibaca dari JSON di
   `server/data/quran/` oleh `server/utils/qurandata.ts`. Database
-  hanya berisi data pemain, jadi tidak ada seeder.
+  hanya berisi data pemain, jadi tidak ada seeder Quran. Satu-satunya
+  seed adalah akun administrator awal di `server/database/seed.ts`
+  (`pnpm db:seed`), dengan kata sandi dari environment
+  `ADMIN_SEED_PASSWORD`, bukan tertulis di kode.
 * Dilarang meletakkan `ALTER TABLE` mentah atau blok try-catch
   skema darurat di dalam server route atau plugin.
 
@@ -926,7 +929,7 @@ bawah `_`. Gunakan `/` untuk hierarki:
 ```
 
 Rute Murojaah yang sudah ada mengikuti aturan ini:
-`/`, `/juz/30`, `/play`, `/hub`, `/tahfiz`, `/shop`, `/cards`,
+`/`, `/login`, `/register`, `/juz/30`, `/play`, `/hub`, `/tahfiz`, `/shop`, `/cards`,
 `/ranking`, `/transactions`, `/profile`.
 
 ## 19.2 Query Parameter Hanya untuk State

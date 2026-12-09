@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useHead({ title: 'Peringkat dan Statistik ~ Murojaah' })
+usePageMeta('Peringkat dan Statistik', 'Lihat skor, akurasi, combo, dan istiqomah belajarmu.')
 
 /* Ranking Payload From The Server, Aggregated From Saved Sessions Only. */
 interface RankingPayload {

@@ -9,6 +9,7 @@ export interface StarRecord {
 /* Player Shape Returned To The Client, One Source For Header, Shop, Arena, And Profile. */
 export interface PlayerSnapshot {
   email: string
+  isAdministrator: boolean
   stars: number
   lives: number
   maximumLives: number
@@ -64,6 +65,7 @@ export interface DashboardSessionSummary {
   level: number
   score: number
   starsEarned: number
+  playDuration: number
   isCompleted: boolean
   createdAt: string
 }
@@ -83,6 +85,7 @@ export interface PlayerDashboard {
   accuracyPercent: number
   highestScore: number
   perfectAyahTotal: number
+  totalPlayDuration: number
   recentSessions: DashboardSessionSummary[]
   unfinishedSessions: DashboardUnfinishedSession[]
 }

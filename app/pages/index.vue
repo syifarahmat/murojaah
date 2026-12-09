@@ -1,9 +1,6 @@
 <script setup lang="ts">
 /* Home Route Renders The Same Hub As The Hub Route. */
-useSeoMeta({
-  title: 'Hub Belajar Iqro dan 30 Juz ~ Murojaah',
-  description: 'Belajar menghafal Al-Quran Juz 30 dengan cara bermain, gratis Iqro 1 sampai 6 dan Juz 30.'
-})
+usePageMeta('Hub Belajar Iqro dan 30 Juz', 'Belajar menghafal Al-Quran Juz 30 dengan cara bermain, gratis Iqro 1 sampai 6 dan Juz 30.')
 </script>
 
 <template>

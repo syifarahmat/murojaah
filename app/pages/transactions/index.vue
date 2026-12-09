@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useHead({ title: 'Riwayat Transaksi ~ Murojaah' })
+usePageMeta('Riwayat Transaksi', 'Riwayat penukaran dan perolehan bintang kamu.')
 
 /* Transaction Row Shape From The Server, Stars Are Negative When Spent. */
 interface TransactionRow {
